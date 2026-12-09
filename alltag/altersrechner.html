@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Altersrechner online – Exaktes Alter berechnen | rechnify.at</title>
-  <meta name="description" content="Berechne dein exaktes Alter in Jahren, Monaten, Wochen und Tagen. Finde heraus, an welchem Wochentag du geboren wurdest." />
+  <title>Altersrechner: Alter in Jahren, Monaten &amp; Tagen berechnen</title>
+  <meta name="description" content="Alter exakt berechnen: Jahre, Monate, Tage, Wochen und Geburts-Wochentag. Mit Zieldatum und Tagen bis zum nächsten Geburtstag. Kostenlos, ohne Anmeldung." />
   <link rel="canonical" href="https://rechnify.at/alltag/altersrechner.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="alternate" hreflang="de-AT" href="https://rechnify.at/alltag/altersrechner.html" />
@@ -12,8 +12,8 @@
 
   
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Altersrechner | rechnify.at" />
-  <meta property="og:description" content="Wie alt bist du ganz genau? Berechne dein Alter in Tagen und erfahre deinen Geburts-Wochentag." />
+  <meta property="og:title" content="Altersrechner: Alter in Jahren, Monaten &amp; Tagen berechnen" />
+  <meta property="og:description" content="Alter exakt berechnen: Jahre, Monate, Tage, Wochen und Geburts-Wochentag. Mit Zieldatum und Tagen bis zum nächsten Geburtstag. Kostenlos, ohne Anmeldung." />
   <meta property="og:url" content="https://rechnify.at/alltag/altersrechner.html" />
   <meta property="og:image" content="https://rechnify.at/assets/images/og-share.png" />
   <meta property="og:image:alt" content="rechnify.at Logo" />
@@ -86,6 +86,9 @@
     .stat-val { font-size: 20px; font-weight: bold; color: var(--text); }
     .stat-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; }
     @media(max-width: 500px) { .stats-grid { grid-template-columns: 1fr; } }
+    .ex-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    .ex-table th, .ex-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .ex-table th { background: var(--soft-row); font-weight: 700; }
   </style>
 
   <script type="application/ld+json">
@@ -93,12 +96,68 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Altersrechner",
-    "description": "Exakter Altersrechner in Jahren, Monaten, Wochen und Tagen.",
+    "description": "Alter exakt berechnen: Jahre, Monate, Tage, Wochen und Geburts-Wochentag. Mit Zieldatum und Tagen bis zum nächsten Geburtstag. Kostenlos, ohne Anmeldung.",
     "url": "https://rechnify.at/alltag/altersrechner.html",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "Any",
     "inLanguage": "de-AT",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wie berechne ich mein Alter in Jahren, Monaten und Tagen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gib dein Geburtsdatum ein, das Zieldatum ist standardmäßig heute. Der Rechner zählt zuerst die vollen Jahre und Monate seit der Geburt und dann die Resttage. Fehlt der Geburtstag im Zielmonat (zum Beispiel der 31. in einem Monat mit 30 Tagen), zählt der letzte Tag dieses Monats, so wie es auch das Gesetz für Fristen vorsieht (§ 902 ABGB). Schaltjahre sind berücksichtigt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie viele Tage alt bin ich?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die Tage seit der Geburt zählt der Rechner kalendergenau, inklusive aller Schalttage. Beispiel: Wer am 15. Mai 1995 geboren wurde, ist am 1. Jänner 2027 genau 11.554 Tage alt (31 Jahre, 7 Monate, 17 Tage), das sind 1.650 volle Wochen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wann ist man in Österreich volljährig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Minderjährig sind Personen, die das 18. Lebensjahr noch nicht vollendet haben (§ 21 ABGB). Die Volljährigkeit beginnt daher mit Vollendung des 18. Lebensjahres. Unter 14 Jahren gelten Minderjährige zusätzlich als unmündig. Trage dein Geburtsdatum ein und setze als Zieldatum deinen 18. Geburtstag, um den Wochentag zu sehen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ab welchem Alter gibt es in Österreich die Alterspension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Das Regelpensionsalter beträgt 65 Jahre. Für Frauen wird es seit 1. Jänner 2024 schrittweise von 60 auf 65 angehoben, betroffen sind die Geburtsjahrgänge 1964 bis 1968 in Halbjahresschritten. Frauen, die ab dem 1. Juli 1968 geboren sind, gehen mit 65 in Alterspension (Quelle: Pensionsversicherung, Stand 01.12.2026). Deine voraussichtliche Pension kannst du mit dem Pensionsrechner schätzen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "An welchem Wochentag wurde ich geboren?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Der Rechner zeigt den Wochentag deines Geburtsdatums automatisch an. Beispiel: Der 15. Mai 1995 war ein Montag."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie wird ein Geburtstag am 29. Februar gezählt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Jahren ohne Schaltjahr zählt der Rechner den 29. Februar als 28. Februar. Wer am 29. Februar 2000 geboren wurde, ist daher am 28. Februar 2027 genau 27 Jahre alt."
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -140,8 +199,8 @@
   <main class="site-main">
     
     <div class="page-hero" style="padding-top:10px;">
-      <h1 style="margin-bottom:8px;">Altersrechner</h1>
-      <p class="subtitle">Wie alt bist du exakt? Berechne dein Alter in Tagen, Wochen und Monaten.</p>
+      <h1 style="margin-bottom:8px;">Altersrechner: Alter exakt berechnen</h1>
+      <p class="subtitle">Wie alt bist du genau? Alter in Jahren, Monaten, Wochen und Tagen, mit Geburts-Wochentag und Tagen bis zum nächsten Geburtstag.</p>
     </div>
 
     <!-- CALCULATOR -->
@@ -195,16 +254,55 @@
 
     <!-- SEO CONTENT -->
     <section class="content-section">
-      <h2>Warum ein Altersrechner?</h2>
-      <p>Es ist einfach, sein Alter in vollen Jahren zu kennen. Doch weißt du auch, wie viele tausend Tage du schon auf dieser Welt verbringst? Oder an welchem Wochentag du genau geboren wurdest? Mit diesem Rechner findest du es in Sekundenschnelle heraus.</p>
-      
-      <h3>Historische Ereignisse und Jubiläen</h3>
-      <p>Ein Altersrechner hilft nicht nur bei der Bestimmung des eigenen Alters, sondern auch bei der Berechnung von historischen Zeitspannen. So kannst du ganz einfach ermitteln, wie viel Zeit zwischen zwei Ereignissen (z. B. der Mondlandung und dem Fall der Berliner Mauer) vergangen ist.</p>
+      <h2>Beispiele: So rechnet der Altersrechner</h2>
+      <p>Der Rechner zählt volle Jahre und Monate seit der Geburt und dann die Resttage. Fehlt der Geburtstag im Zielmonat, zählt der letzte Tag des Monats.</p>
+      <div style="overflow-x:auto;">
+      <table class="ex-table">
+        <thead><tr><th>Geboren</th><th>Stichtag</th><th>Alter</th><th>Tage gesamt</th></tr></thead>
+        <tbody>
+          <tr><td>15.05.1995 (Montag)</td><td>01.01.2027</td><td>31 Jahre, 7 Monate, 17 Tage</td><td>11.554</td></tr>
+          <tr><td>31.01.1990</td><td>01.03.2027</td><td>37 Jahre, 1 Monat, 1 Tag</td><td>13.543</td></tr>
+          <tr><td>29.02.2000</td><td>28.02.2027</td><td>27 Jahre</td><td>9.861</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="text-muted" style="font-size:13px;">In Jahren ohne Schaltjahr zählt der Rechner den 29. Februar als 28. Februar.</p>
 
-      <h3>Wie viele Wochen hat ein Jahr?</h3>
-      <p>Ein reguläres Jahr hat 365 Tage und exakt 52,14 Wochen. Ein Schaltjahr, das alle 4 Jahre stattfindet (wie 2024 oder 2028), hat 366 Tage und dementsprechend 52,28 Wochen. Unser Rechner berücksichtigt alle Schaltjahre bei der exakten Berechnung der Tage!</p>
+      <h2>Wie viele Wochen hat ein Jahr?</h2>
+      <p>Ein reguläres Jahr hat 365 Tage und rund 52,14 Wochen. Ein Schaltjahr (wie 2028) hat 366 Tage und rund 52,29 Wochen. Schaltjahre sind alle durch 4 teilbaren Jahre, ausgenommen Jahrhundertjahre, die nicht durch 400 teilbar sind (2100 ist keines). Der Rechner berücksichtigt alle Schalttage.</p>
+
+      <h2>Zeitspannen zwischen zwei Daten</h2>
+      <p>Mit dem Zieldatum rechnest du auch Zeitspannen aus, zum Beispiel wie lange ein Ereignis zurückliegt oder wie alt du an einem bestimmten Stichtag bist oder warst.</p>
     </section>
 
+    <section class="content-section">
+      <h2>Häufige Fragen zum Alter</h2>
+      <details style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin-bottom:12px;">
+        <summary style="font-weight:700; cursor:pointer;">Wie berechne ich mein Alter in Jahren, Monaten und Tagen?</summary>
+        <p style="margin:10px 0 0; line-height:1.5;">Gib dein Geburtsdatum ein, das Zieldatum ist standardmäßig heute. Der Rechner zählt zuerst die vollen Jahre und Monate seit der Geburt und dann die Resttage. Fehlt der Geburtstag im Zielmonat (zum Beispiel der 31. in einem Monat mit 30 Tagen), zählt der letzte Tag dieses Monats, so wie es auch das Gesetz für Fristen vorsieht (§ 902 ABGB). Schaltjahre sind berücksichtigt.</p>
+      </details>
+      <details style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin-bottom:12px;">
+        <summary style="font-weight:700; cursor:pointer;">Wie viele Tage alt bin ich?</summary>
+        <p style="margin:10px 0 0; line-height:1.5;">Die Tage seit der Geburt zählt der Rechner kalendergenau, inklusive aller Schalttage. Beispiel: Wer am 15. Mai 1995 geboren wurde, ist am 1. Jänner 2027 genau <strong>11.554 Tage</strong> alt (31 Jahre, 7 Monate, 17 Tage), das sind 1.650 volle Wochen.</p>
+      </details>
+      <details style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin-bottom:12px;">
+        <summary style="font-weight:700; cursor:pointer;">Wann ist man in Österreich volljährig?</summary>
+        <p style="margin:10px 0 0; line-height:1.5;">Minderjährig sind Personen, die das 18. Lebensjahr noch nicht vollendet haben (§ 21 ABGB). Die Volljährigkeit beginnt daher mit Vollendung des 18. Lebensjahres. Unter 14 Jahren gelten Minderjährige zusätzlich als unmündig. Trage dein Geburtsdatum ein und setze als Zieldatum deinen 18. Geburtstag, um den Wochentag zu sehen.</p>
+      </details>
+      <details style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin-bottom:12px;">
+        <summary style="font-weight:700; cursor:pointer;">Ab welchem Alter gibt es in Österreich die Alterspension?</summary>
+        <p style="margin:10px 0 0; line-height:1.5;">Das Regelpensionsalter beträgt 65 Jahre. Für Frauen wird es seit 1. Jänner 2024 schrittweise von 60 auf 65 angehoben, betroffen sind die Geburtsjahrgänge 1964 bis 1968 in Halbjahresschritten. Frauen, die ab dem 1. Juli 1968 geboren sind, gehen mit 65 in Alterspension (Quelle: Pensionsversicherung, Stand 01.12.2026). Deine voraussichtliche Pension kannst du mit dem <a href="/finanzen/pensionsrechner.html">Pensionsrechner</a> schätzen.</p>
+      </details>
+      <details style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin-bottom:12px;">
+        <summary style="font-weight:700; cursor:pointer;">An welchem Wochentag wurde ich geboren?</summary>
+        <p style="margin:10px 0 0; line-height:1.5;">Der Rechner zeigt den Wochentag deines Geburtsdatums automatisch an. Beispiel: Der 15. Mai 1995 war ein Montag.</p>
+      </details>
+      <details style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin-bottom:12px;">
+        <summary style="font-weight:700; cursor:pointer;">Wie wird ein Geburtstag am 29. Februar gezählt?</summary>
+        <p style="margin:10px 0 0; line-height:1.5;">In Jahren ohne Schaltjahr zählt der Rechner den 29. Februar als 28. Februar. Wer am 29. Februar 2000 geboren wurde, ist daher am 28. Februar 2027 genau 27 Jahre alt.</p>
+      </details>
+      <p class="text-muted" style="font-size:13px; margin-top:16px;">Quellen: <a href="https://www.jusline.at/gesetz/abgb/paragraf/21" rel="noopener">§ 21 ABGB</a>, <a href="https://www.pv.at/web/pension/pension-fuer-frauen" rel="noopener">Pensionsversicherung: Pension für Frauen</a>, <a href="https://www.jusline.at/gesetz/abgb/paragraf/902" rel="noopener">§ 902 ABGB</a>. Allgemeine Information, keine Rechtsberatung.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -227,75 +325,71 @@
     document.addEventListener('DOMContentLoaded', () => {
       const birthDate = document.getElementById('birthDate');
       const targetDate = document.getElementById('targetDate');
-      
-      // Default dates
+      const $ = (id) => document.getElementById(id);
+      const DAY = 86400000;
+
+      // Default: heute (lokales Datum, nicht UTC)
       const today = new Date();
-      targetDate.value = today.toISOString().split('T')[0];
+      const pad = (n) => String(n).padStart(2, '0');
+      targetDate.value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
       if (!birthDate.value) {
         birthDate.value = '1995-05-15';
       }
-      
+
       const weekdays = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+      const months = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+      const parse = (v) => { const [y, m, d] = v.split('-').map(Number); return { y, m, d }; };
+      const utc = (y, m, d) => new Date(Date.UTC(y, m, d)); // m: 0-basiert
+      // Monate addieren; fehlt der Tag im Zielmonat, gilt der Monatsletzte (§ 902 ABGB)
+      const addMonths = (b, n) => {
+        const r = utc(b.y, b.m - 1 + n, 1);
+        const last = utc(r.getUTCFullYear(), r.getUTCMonth() + 1, 0).getUTCDate();
+        r.setUTCDate(Math.min(b.d, last));
+        return r;
+      };
+      const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+      const fmtLong = (d) => `${weekdays[d.getUTCDay()]}, ${d.getUTCDate()}. ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+      const reset = (msg) => {
+        $('resExact').textContent = msg;
+        ['resWeekday', 'resNextBirthday', 'resDaysUntil', 'resTotalMonths', 'resTotalWeeks', 'resTotalDays'].forEach(id => { $(id).textContent = '–'; });
+      };
 
       const calculate = () => {
         if (!birthDate.value || !targetDate.value) return;
-        
-        let d1 = new Date(birthDate.value);
-        let d2 = new Date(targetDate.value);
-        
-        // If birth is after target, swap or show error
-        if (d1 > d2) {
-          document.getElementById('resExact').textContent = 'Fehler: Geburt nach Ziel-Datum!';
-          return;
-        }
-        
-        const bDay = d1.getDay();
-        document.getElementById('resWeekday').textContent = weekdays[bDay];
 
-        // Exact age in years, months, days
-        let years = d2.getFullYear() - d1.getFullYear();
-        let months = d2.getMonth() - d1.getMonth();
-        let days = d2.getDate() - d1.getDate();
+        const b = parse(birthDate.value);
+        const t = parse(targetDate.value);
+        const d1 = utc(b.y, b.m - 1, b.d);
+        const d2 = utc(t.y, t.m - 1, t.d);
 
-        if (days < 0) {
-          months--;
-          // Days in previous month
-          const prevMonth = new Date(d2.getFullYear(), d2.getMonth(), 0).getDate();
-          days += prevMonth;
-        }
-        
-        if (months < 0) {
-          years--;
-          months += 12;
-        }
+        if (d1 > d2) { reset('Fehler: Geburt nach Ziel-Datum!'); return; }
 
-        let exactStr = [];
-        if (years > 0) exactStr.push(`${years} ${years === 1 ? 'Jahr' : 'Jahre'}`);
-        if (months > 0) exactStr.push(`${months} ${months === 1 ? 'Monat' : 'Monate'}`);
-        if (days > 0 || exactStr.length === 0) exactStr.push(`${days} ${days === 1 ? 'Tag' : 'Tage'}`);
-        
-        document.getElementById('resExact').textContent = exactStr.join(', ');
+        $('resWeekday').textContent = weekdays[d1.getUTCDay()];
 
-        // Next birthday from target date
-        let nextBday = new Date(d2.getFullYear(), d1.getMonth(), d1.getDate());
-        if (nextBday <= d2) nextBday = new Date(d2.getFullYear() + 1, d1.getMonth(), d1.getDate());
-        const daysUntil = Math.ceil((nextBday - d2) / (1000 * 3600 * 24));
-        document.getElementById('resNextBirthday').textContent = nextBday.toLocaleDateString('de-AT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        document.getElementById('resDaysUntil').textContent = daysUntil.toLocaleString('de-AT');
+        // Volle Monate seit der Geburt (Tag fehlt im Zielmonat: Monatsletzter)
+        let totM = (t.y - b.y) * 12 + (t.m - b.m);
+        if (addMonths(b, totM) > d2) totM--;
+        const years = Math.floor(totM / 12);
+        const months_ = totM % 12;
+        const days = Math.round((d2 - addMonths(b, totM)) / DAY);
 
-        // Totals
-        const timeDiff = Math.abs(d2.getTime() - d1.getTime());
-        const totalDays = Math.floor(timeDiff / (1000 * 3600 * 24));
-        const totalWeeks = Math.floor(totalDays / 7);
-        
-        // Total months approx (years * 12 + diff in months)
-        let totM = (d2.getFullYear() - d1.getFullYear()) * 12 + (d2.getMonth() - d1.getMonth());
-        if (d2.getDate() < d1.getDate()) totM--;
-        if (totM < 0) totM = 0;
+        const parts = [];
+        if (years > 0) parts.push(plural(years, 'Jahr', 'Jahre'));
+        if (months_ > 0) parts.push(plural(months_, 'Monat', 'Monate'));
+        if (days > 0 || parts.length === 0) parts.push(plural(days, 'Tag', 'Tage'));
+        $('resExact').textContent = parts.join(', ');
 
-        document.getElementById('resTotalDays').textContent = totalDays.toLocaleString('de-AT');
-        document.getElementById('resTotalWeeks').textContent = totalWeeks.toLocaleString('de-AT');
-        document.getElementById('resTotalMonths').textContent = totM.toLocaleString('de-AT');
+        // Nächster Geburtstag nach dem Ziel-Datum
+        let nextAge = years + 1;
+        let nextBday = addMonths(b, nextAge * 12);
+        if (nextBday <= d2) { nextAge++; nextBday = addMonths(b, nextAge * 12); }
+        $('resNextBirthday').textContent = `${fmtLong(nextBday)} (${nextAge}. Geburtstag)`;
+        $('resDaysUntil').textContent = Math.round((nextBday - d2) / DAY).toLocaleString('de-DE');
+
+        const totalDays = Math.round((d2 - d1) / DAY);
+        $('resTotalDays').textContent = totalDays.toLocaleString('de-DE');
+        $('resTotalWeeks').textContent = Math.floor(totalDays / 7).toLocaleString('de-DE');
+        $('resTotalMonths').textContent = totM.toLocaleString('de-DE');
       };
 
       birthDate.addEventListener('input', calculate);
