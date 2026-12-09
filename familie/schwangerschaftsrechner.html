@@ -412,8 +412,8 @@
     });
 
     // Default to today for inputs
-    document.getElementById('lastPeriod').value = new Date().toISOString().split('T')[0];
-    document.getElementById('knownDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('lastPeriod').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    document.getElementById('knownDate').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
     document.getElementById('calculate').addEventListener('click', () => {
       let egtDate;

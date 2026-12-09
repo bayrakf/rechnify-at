@@ -609,7 +609,7 @@
       const now = new Date();
       const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
       logMonth.value = ym;
-      logDate.value = now.toISOString().slice(0, 10);
+      logDate.value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
       const loadLog = () => JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
       const saveLog = (entries) => localStorage.setItem(LOG_KEY, JSON.stringify(entries));
