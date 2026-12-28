@@ -109,6 +109,9 @@ document.addEventListener('click', (e) => {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
+// Zugeklappte Abschnitte sollen mitgedruckt werden.
+window.addEventListener('beforeprint', () => document.querySelectorAll('details.more').forEach((d) => { d.open = true; }));
+
 function initMobileNav() {
   const hamburger = document.getElementById('hamburger');
   const nav = document.getElementById('siteNav');

@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arbeitszeitrechner Österreich | rechnify.at</title>
   <meta name="description" content="Kostenloser Arbeitszeitrechner: Berechne deine tägliche Arbeitszeit, Pausen und Überstunden. 100% lokal im Browser – kein Login, keine Datenspeicherung." />
@@ -137,27 +139,34 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
 </head>
-<body>
+<body class="v2">
 
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
-        <picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture>
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
         <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
       <nav class="site-nav" id="siteNav">
-        <a href="/">🏠 Start</a>
-        <a href="/arbeitszeit/" class="active">⏰ Arbeitszeit</a>
-        <a href="/ueber-uns.html">Über uns</a>
-        <a href="/kontakt.html">Kontakt</a>
+        <a href="/">Start</a>
+        <a href="/finanzen/">Finanzen</a>
+        <a href="/arbeitszeit/" class="active">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
       <div class="header-actions">
         <div class="country-toggle-group" id="countryToggleGroup">
-          <button class="country-pill active" data-country="at" title="Österreich" type="button">🇦🇹 AT</button>
-          <button class="country-pill" data-country="de" title="Deutschland" type="button">🇩🇪 DE</button>
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
         </div>
-        <button class="btn-icon" id="darkModeToggle" aria-label="Dunkelmodus aktivieren" type="button">🌙</button>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
         <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -176,7 +185,6 @@
   <main class="site-main">
     
     <div class="page-hero" style="padding-top:10px;">
-      <div class="calc-icon">🕐</div>
       <h1 style="margin-bottom:8px;">Arbeitszeitrechner Österreich</h1>
       <p class="subtitle">Tagesarbeitszeit, automatische Mittagspause, Saldo und empfohlene Gehen-Zeit schnell nachvollziehbar berechnen. 100% kostenlos und datenschutzfreundlich.</p>
     </div>
@@ -269,7 +277,7 @@
               <strong style="display:block; margin-bottom:8px;">Wochenübersicht</strong>
               <div id="historyContent" class="text-muted text-sm">Noch keine gespeicherten Tagesdaten vorhanden.</div>
               <div style="margin-top: 16px; text-align: right;">
-                <button id="clearHistory" class="btn danger small" type="button" style="padding: 6px 12px; font-size: 12px;">🗑️ Alle gespeicherten Daten löschen</button>
+                <button id="clearHistory" class="btn danger small" type="button" style="padding: 6px 12px; font-size: 12px;">Alle gespeicherten Daten löschen</button>
               </div>
             </div>
 
@@ -349,13 +357,13 @@
       <h3>Weitere nützliche Tools</h3>
       <div class="related-tools-grid">
         <a href="/arbeitszeit/ueberstundenrechner.html" class="related-tool-link">
-          <span class="rtl-icon">📈</span> Überstundenrechner
+          Überstundenrechner
         </a>
         <a href="/arbeitszeit/urlaubstage-rechner.html" class="related-tool-link">
-          <span class="rtl-icon">🏖️</span> Urlaubstage
+          Urlaubstage
         </a>
         <a href="/finanzen/mwst-rechner.html" class="related-tool-link">
-          <span class="rtl-icon">🧾</span> MwSt-Rechner
+          MwSt-Rechner
         </a>
       </div>
     </section>
@@ -363,12 +371,12 @@
   
       
       <!-- Passende Rechner -->
-      <div class="related-tools" style="margin-top: 32px; padding: 24px; background: white; border-radius: 12px; border: 1px solid var(--border);">
-        <h3 style="margin-top: 0;">🔗 Passende Rechner</h3>
+      <div class="related-tools" style="margin-top: 32px; padding: 24px; background: var(--color-paper); border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="margin-top: 0;">Passende Rechner</h3>
         <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
-          <li><a href="/finanzen/gehaltsrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Brutto-Netto Gehaltsrechner</a></li>
-          <li><a href="/arbeitszeit/stundenlohn-rechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Stundenlohn-Rechner</a></li>
-          <li><a href="/arbeitszeit/urlaubstage-rechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Urlaubstage-Rechner</a></li>
+          <li><a href="/finanzen/gehaltsrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Brutto-Netto Gehaltsrechner</a></li>
+          <li><a href="/arbeitszeit/stundenlohn-rechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Stundenlohn-Rechner</a></li>
+          <li><a href="/arbeitszeit/urlaubstage-rechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Urlaubstage-Rechner</a></li>
         </ul>
       </div>
 </main>
@@ -379,7 +387,7 @@
         <div class="footer-brand">
           <span class="site-logo-text">rechnify<span>.at</span></span>
           <p>Kostenlose Online-Rechner und Tools für Österreich. Alle Berechnungen laufen direkt in deinem Browser.</p>
-          <span class="footer-privacy-badge">🔒 100% Datenschutz – lokal im Browser</span>
+          <span class="footer-privacy-badge">100% Datenschutz – lokal im Browser</span>
         </div>
         <div class="footer-col">
           <h3>Tools</h3>
@@ -415,7 +423,7 @@
 
   <!-- GLOBAL SCRIPT -->
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
 
@@ -673,7 +681,7 @@
 
       // Premium Feature: Arbeitszeitgesetz-Wächter
       if (currentWorked > 10 * 60) {
-        warnings.push(`🚨 <strong style="color:var(--danger)">Premium-Gesetzes-Wächter:</strong> Du hast über 10 Stunden Netto-Arbeitszeit erreicht. Dies verstößt in den meisten Fällen gegen die zulässige Höchstarbeitszeit laut österreichischem AZG!`);
+        warnings.push(`<strong style="color:var(--danger)">Premium-Gesetzes-Wächter:</strong> Du hast über 10 Stunden Netto-Arbeitszeit erreicht. Dies verstößt in den meisten Fällen gegen die zulässige Höchstarbeitszeit laut österreichischem AZG!`);
       }
 
       return {
@@ -776,7 +784,7 @@
           <p><strong>Abgeschlossene Arbeitszeit:</strong> ${minutesToText(calc.completedWorked)}</p>
           <p><strong>Noch zu arbeiten:</strong> ${minutesToText(Math.max(0, -calc.saldo))}</p>
           <p><strong>Rechnerische Gehen-Zeit:</strong> <span class="text-success" style="font-size:18px;">${formatTime(calc.plannedLeaveTime)} Uhr</span></p>
-          ${leaveInPast || calc.saldo >= 0 ? '<p class="text-success mt-16">✅ Soll-Arbeitszeit ist aktuell erreicht oder überschritten.</p>' : ''}
+          ${leaveInPast || calc.saldo >= 0 ? '<p class="text-success mt-16">Soll-Arbeitszeit ist aktuell erreicht oder überschritten.</p>' : ''}
           ${warningHtml}
           ${rowsHtml}
         `;
@@ -789,7 +797,7 @@
           <p><strong>Eingetragene Pause:</strong> ${minutesToText(calc.breakMinutes)}</p>
           <p><strong>Automatischer Pausenabzug:</strong> ${minutesToText(calc.autoBreakDeduction)}</p>
           <p><strong>Saldo:</strong> <span class="${calc.saldo >= 0 ? 'text-success' : 'text-warning'}">${minutesToText(calc.saldo)}</span></p>
-          ${calc.saldo < 0 ? `<p class="text-warning mt-16">Es fehlen noch ${minutesToText(Math.abs(calc.saldo))}.</p>` : '<p class="text-success mt-16">✅ Soll-Arbeitszeit erreicht.</p>'}
+          ${calc.saldo < 0 ? `<p class="text-warning mt-16">Es fehlen noch ${minutesToText(Math.abs(calc.saldo))}.</p>` : '<p class="text-success mt-16">Soll-Arbeitszeit erreicht.</p>'}
           ${warningHtml}
           ${rowsHtml}
         `;
@@ -924,7 +932,7 @@
       navigator.clipboard.writeText(lines.join('\n')).then(() => {
         const msg = document.createElement('p');
         msg.className = 'text-success mt-16';
-        msg.textContent = '✅ Ergebnis wurde in die Zwischenablage kopiert.';
+        msg.textContent = 'Ergebnis wurde in die Zwischenablage kopiert.';
         $('result').insertAdjacentElement('afterbegin', msg);
         setTimeout(() => msg.remove(), 3000);
       }).catch(() => alert(lines.join('\n')));

@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mietkauf vs Miete Rechner | rechnify.at</title>
   <meta name="description" content="Vergleiche laufende Miete mit Kauf/Kredit über dieselbe Laufzeit. Mathe only — keine Förderungen erfunden." />
@@ -37,25 +39,39 @@
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Miete vs Kauf (Kredit)", "description": "Vergleiche laufende Miete mit Kauf/Kredit über dieselbe Laufzeit. Mathe only — keine Förderungen erfunden.", "url": "https://rechnify.at/finanzen/mietkauf-vs-miete.html", "operatingSystem": "All", "applicationCategory": "FinanceApplication", "browserRequirements": "Requires JavaScript. Requires HTML5.", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "EUR"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://rechnify.at/"}, {"@type": "ListItem", "position": 2, "name": "Finanzen", "item": "https://rechnify.at/finanzen/"}, {"@type": "ListItem", "position": 3, "name": "Miete vs Kauf (Kredit)", "item": "https://rechnify.at/finanzen/mietkauf-vs-miete.html"}]}</script>
+  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
 </head>
-<body>
-  <header class="site-header"><div class="header-inner">
-    <a href="/" class="site-logo"><picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture><span class="site-logo-text">rechnify<span>.at</span></span></a>
-      <nav class="site-nav" id="siteNav" aria-label="Hauptnavigation">
-        <a href="/">🏠 Start</a>
-        <a href="/finanzen/">💶 Finanzen</a>
-        <a href="/arbeitszeit/">⏰ Arbeitszeit</a>
-        <a href="/familie/">👶 Familie</a>
-        <a href="/mathematik/">📐 Mathematik</a>
-        <a href="/alltag/">⚖️ Alltag</a>
+<body class="v2">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
+        <span class="site-logo-text">rechnify<span>.at</span></span>
+      </a>
+      <nav class="site-nav" id="siteNav">
+        <a href="/">Start</a>
+        <a href="/finanzen/" class="active">Finanzen</a>
+        <a href="/arbeitszeit/">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
       <div class="header-actions">
-        <button class="btn-icon" id="darkModeToggle" aria-label="Dunkelmodus aktivieren" type="button">🌙</button>
+        <div class="country-toggle-group" id="countryToggleGroup">
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
+        </div>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
         <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
           <span></span><span></span><span></span>
         </button>
       </div>
-    </div></header>
+    </div>
+  </header>
   <main class="site-main">
     <div class="page-hero" style="padding-top:10px"><h1 style="margin-bottom:8px">Miete vs Kauf (Kredit)</h1>
     <p class="subtitle">Vergleiche, was du über dieselbe Laufzeit an Miete zahlst und was ein Kauf mit Kredit kostet.</p></div>
@@ -125,7 +141,7 @@
     </div>
   </footer>
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
   <script src="/assets/js/calc-tools.js"></script>

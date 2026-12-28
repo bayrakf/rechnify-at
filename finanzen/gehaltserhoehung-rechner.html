@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gehaltserhöhung Rechner Österreich 2026 | rechnify.at</title>
   <meta name="description" content="Berechne kostenlos, wie viel Netto von deiner Gehaltserhöhung in Österreich übrig bleibt. Vorher-Nachher-Vergleich inkl. Lohnsteuer & SV." />
@@ -55,7 +57,7 @@
     .diff-display .diff-val { font-size: 38px; font-weight: 800; color: var(--primary); margin: 8px 0; }
 
     .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .comparison-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .comparison-card { background: var(--color-paper); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .comparison-card h4 { margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 
     .details-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
@@ -106,26 +108,34 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
 </head>
-<body>
+<body class="v2">
 
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
-        <picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture>
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
         <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
       <nav class="site-nav" id="siteNav">
-        <a href="/">🏠 Start</a>
-        <a href="/arbeitszeit/">⏰ Arbeitszeit</a>
-        <a href="/familie/">👶 Familie</a>
+        <a href="/">Start</a>
+        <a href="/finanzen/" class="active">Finanzen</a>
+        <a href="/arbeitszeit/">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
       <div class="header-actions">
         <div class="country-toggle-group" id="countryToggleGroup">
-          <button class="country-pill active" data-country="at" title="Österreich" type="button">🇦🇹 AT</button>
-          <button class="country-pill" data-country="de" title="Deutschland" type="button">🇩🇪 DE</button>
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
         </div>
-        <button class="btn-icon" id="darkModeToggle" aria-label="Dunkelmodus aktivieren" type="button">🌙</button>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
         <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -139,7 +149,6 @@
         
         <div class="cockpit-header">
           <div class="cockpit-header-main">
-            <span style="font-size: 1.6rem; line-height: 1;">📈</span>
             <div>
               <h1>Gehaltserhöhung Rechner Österreich 2026</h1>
               <p>Finde heraus, wie viel Netto-Plus dir von deiner Bruttogehaltserhöhung in Österreich wirklich bleibt.</p>
@@ -239,7 +248,6 @@
 
               <!-- Premium Girokonto Affiliate Box -->
               <div class="affiliate-banner" style="margin-top: 16px;">
-                <div class="icon">💳</div>
                 <div class="content">
                   <strong>Mehr Netto vom Brutto behalten?</strong><br/>
                   Wechsle zu einem gebührenfreien Girokonto in Österreich und spare bis zu 150 € Kontoführung pro Jahr!
@@ -261,16 +269,18 @@
   
       
       <!-- Passende Rechner -->
-      <div class="related-tools" style="margin-top: 32px; padding: 24px; background: white; border-radius: 12px; border: 1px solid var(--border);">
-        <h3 style="margin-top: 0;">🔗 Passende Rechner</h3>
+      <div class="related-tools" style="margin-top: 32px; padding: 24px; background: var(--color-paper); border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="margin-top: 0;">Passende Rechner</h3>
         <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
-          <li><a href="/finanzen/gehaltsrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Brutto-Netto Gehaltsrechner</a></li>
-          <li><a href="/arbeitszeit/ueberstundenrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Überstundenrechner (inkl. Steuerfreibetrag)</a></li>
-          <li><a href="/finanzen/pendlerrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Pendlerrechner (Österreich)</a></li>
-          <li><a href="/finanzen/familienbonus-rechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Familienbonus Plus Rechner</a></li>
+          <li><a href="/finanzen/gehaltsrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Brutto-Netto Gehaltsrechner</a></li>
+          <li><a href="/arbeitszeit/ueberstundenrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Überstundenrechner (inkl. Steuerfreibetrag)</a></li>
+          <li><a href="/finanzen/pendlerrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Pendlerrechner (Österreich)</a></li>
+          <li><a href="/finanzen/familienbonus-rechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Familienbonus Plus Rechner</a></li>
         </ul>
       </div>
 </main>
+
+  <a class="net-bar" href="#resNetMonthlyDiff" data-mirror="resNetMonthlyDiff">Reales monatliches Netto-Plus <strong>--</strong><span class="net-bar-cta">Details<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></span></a>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -298,7 +308,7 @@
   </footer>
 
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
   <script>
@@ -433,7 +443,7 @@
       const inflationLoss = oldCalc.totalNetYear * assumedInflation;
       const realNetDiff = netYearlyDiff - inflationLoss;
       let inflationHtml = `<div style="margin-top: 20px; padding: 12px; background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 8px; color: #e65100; font-size: 14px;">
-        <strong>📉 Inflations-Wahrheit (Premium Info)</strong><br/>
+        <strong>Inflations-Wahrheit (Premium Info)</strong><br/>
         Bei einer angenommenen Inflation von 3,5% verliert dein bisheriges Nettogehalt jährlich ca. <strong>${inflationLoss.toLocaleString('de-AT', {maximumFractionDigits: 0})} €</strong> an Kaufkraft.<br/>
         Deine <strong>reale, kaufkraftbereinigte Erhöhung</strong> beträgt somit ca. <strong>${realNetDiff.toLocaleString('de-AT', {maximumFractionDigits: 0})} €</strong> netto im Jahr.
       </div>`;
