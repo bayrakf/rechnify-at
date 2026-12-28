@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO -->
@@ -43,441 +45,11 @@
   <meta name="theme-color" content="#1858C7" />
 
   <!-- Critical: tokens only. Display font async. Body = system until font loads. -->
-  <link rel="stylesheet" href="/tokens.css?v=1.2" />
-  <link rel="stylesheet" href="/assets/css/global.css?v=3.1" media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet" href="/assets/css/global.css?v=3.1" />
-  </noscript>
+  <link rel="stylesheet" href="/tokens.css?v=1.3" />
+  <link rel="stylesheet" href="/assets/css/global.css?v=3.2" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=1" />
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <style>
-    /* Hallmark · macrostructure: Bento Grid · genre: modern-minimal · design-system: design.md · designed-as-app
-     * theme: Cobalt · tone: utilitarian-precise · anchor hue: cobalt 255°
-     * Pre-emit critique: P5 H5 E5 S5 R5 V4 */
-
-    /* ── Reset (index scope) ──────────────────────────────────────── */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      overflow-x: clip;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: var(--c-paper);
-      color: var(--c-ink);
-      line-height: 1.6;
-      overflow-x: clip;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    body.dark {
-      background: var(--c-paper);
-    }
-
-    /* ── APP HEADER BAR (Anchored, crisp 1px border — Stripe/Linear register) ── */
-    .pill-nav {
-      position: sticky;
-      top: 0;
-      left: 0;
-      width: 100%;
-      max-width: 100%;
-      transform: none;
-      z-index: 200;
-      background: color-mix(in oklch, var(--c-paper) 92%, transparent);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--c-rule);
-      box-shadow: none;
-    }
-
-    .pill-nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--sp4);
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      padding: 10px 20px;
-      box-shadow: none;
-    }
-
-    .pill-logo {
-      display: flex;
-      align-items: center;
-      gap: var(--sp2);
-      text-decoration: none;
-      color: var(--c-ink);
-      font-family: var(--f-display);
-      font-weight: 700;
-      font-size: .95rem;
-      white-space: nowrap;
-    }
-
-    .pill-logo img {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      flex-shrink: 0;
-      object-fit: contain;
-      background: var(--c-paper);
-    }
-
-    .pill-logo span {
-      font-family: var(--f-display);
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      color: var(--c-ink);
-    }
-
-    .pill-country {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      background: var(--c-paper2);
-      border: 1px solid var(--c-rule);
-      border-radius: var(--r-sm);
-      padding: 3px;
-    }
-
-    .c-btn {
-      all: unset;
-      cursor: pointer;
-      padding: 5px 13px;
-      border-radius: var(--r-sm);
-      font-size: .78rem;
-      font-weight: 600;
-      font-family: var(--f-display);
-      color: var(--c-ink2);
-      transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
-      white-space: nowrap;
-    }
-
-    .c-btn:focus-visible {
-      outline: 2px solid var(--c-accent);
-      outline-offset: 2px;
-    }
-
-    .c-btn.active[data-c="at"] {
-      background: var(--color-at-bg);
-      color: var(--color-at);
-    }
-
-    .c-btn.active[data-c="de"] {
-      background: var(--color-de-bg);
-      color: var(--color-de);
-    }
-
-    .pill-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--sp2);
-    }
-
-    .dark-btn {
-      all: unset;
-      cursor: pointer;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: .95rem;
-      background: var(--c-paper2);
-      border: 1px solid var(--c-rule);
-      transition: background var(--dur) var(--ease-out);
-    }
-
-    .dark-btn:hover {
-      background: var(--c-paper3);
-    }
-
-    .dark-btn:focus-visible {
-      outline: 2px solid var(--c-accent);
-    }
-
-    /* ── HERO ─────────────────────────────────────────────────────── */
-    .hero {
-      min-height: 72svh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 24px 88px;
-      position: relative;
-    }
-
-    .hero-brand {
-      font-family: var(--f-display);
-      font-weight: 700;
-      font-size: clamp(3.6rem, 12vw, 7.5rem);
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      color: var(--c-ink);
-      margin: 0 0 var(--sp4);
-      overflow-wrap: anywhere;
-      min-width: 0;
-      animation: hero-in 700ms var(--ease-out) both;
-    }
-
-    .hero-brand .dot {
-      color: var(--c-accent);
-    }
-
-    .hero-h1 {
-      font-family: var(--f-display);
-      font-style: normal;
-      font-weight: 600;
-      font-size: clamp(1.15rem, 2.8vw, 1.55rem);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      color: var(--c-ink2);
-      margin: 0 0 var(--sp5);
-      max-width: 28ch;
-      animation: hero-in 700ms var(--ease-out) 80ms both;
-    }
-
-    .hero-sub {
-      font-size: clamp(0.95rem, 2vw, 1.1rem);
-      color: var(--c-ink2);
-      max-width: 34rem;
-      line-height: 1.65;
-      margin: 0 0 var(--sp10);
-      animation: hero-in 700ms var(--ease-out) 140ms both;
-    }
-
-    .hero-btns {
-      display: flex;
-      align-items: center;
-      gap: var(--sp3);
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: hero-in 700ms var(--ease-out) 200ms both;
-    }
-
-    @keyframes hero-in {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .btn-p {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--sp2);
-      background: var(--c-accent);
-      color: var(--c-accent-t);
-      font-family: var(--f-display);
-      font-weight: 600;
-      font-size: .9rem;
-      padding: 12px 22px;
-      border-radius: var(--r-sm);
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background var(--dur) var(--ease-out);
-    }
-
-    .btn-p:hover {
-      background: var(--c-accent-h);
-    }
-
-    .btn-p:focus-visible {
-      outline: 2px solid var(--c-accent);
-      outline-offset: 3px;
-    }
-
-    .btn-p:active {
-      background: var(--c-accent-h);
-    }
-
-    .btn-s {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--sp2);
-      color: var(--c-ink2);
-      font-family: var(--f-display);
-      font-weight: 600;
-      font-size: .9rem;
-      padding: 12px 20px;
-      border-radius: var(--r-sm);
-      text-decoration: none;
-      background: var(--c-paper2);
-      border: 1px solid var(--c-rule);
-      cursor: pointer;
-      transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
-    }
-
-    .btn-s:hover {
-      background: var(--c-paper3);
-      color: var(--c-ink);
-    }
-
-    .btn-s:focus-visible {
-      outline: 2px solid var(--c-accent);
-      outline-offset: 3px;
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      color: var(--c-ink3);
-      font-size: .7rem;
-      font-family: var(--f-display);
-      letter-spacing: .07em;
-      text-transform: uppercase;
-    }
-
-    /* ── VALUE STRIP ──────────────────────────────────────────────── */
-    .v-strip {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0;
-      padding: 0 24px;
-      margin-bottom: var(--sp20);
-    }
-
-    .v-item {
-      display: flex;
-      align-items: center;
-      gap: var(--sp2);
-      padding: 10px 22px;
-      color: var(--c-ink2);
-      font-size: .85rem;
-      font-weight: 500;
-    }
-
-    .v-item+.v-item {
-      border-left: 1px solid var(--c-rule);
-    }
-
-    .v-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--c-accent);
-      flex-shrink: 0;
-    }
-
-    /* ── FRONTPAGE LAYOUT (sidebar + categories) ─────────────────── */
-    .frontpage-layout {
-      width: min(100% - 2rem, 1280px);
-      max-width: none;
-      margin: 0 auto;
-      padding: 0 0 var(--space-3xl);
-    }
-
-    .frontpage-layout .sidebar-nav {
-      top: 72px;
-    }
-
-    .main-content-grid {
-      min-width: 0;
-      width: 100%;
-    }
-
-    .index-page-main {
-      flex: 1;
-    }
-
-    /* ── RESPONSIVE ───────────────────────────────────────────────── */
-    @media (max-width: 600px) {
-      .pill-nav {
-        width: 100%;
-        top: 0;
-      }
-
-      .frontpage-layout .sidebar-nav {
-        top: 52px;
-        z-index: 100;
-      }
-
-      .pill-nav-inner {
-        padding: 8px 12px;
-      }
-
-      .pill-logo span {
-        display: none;
-      }
-
-      .c-btn {
-        padding: 5px 10px;
-        font-size: .72rem;
-      }
-
-      .hero {
-        padding: 100px 20px 80px;
-        min-height: 68svh;
-      }
-
-      .hero-brand {
-        font-size: clamp(3rem, 16vw, 4.6rem);
-      }
-
-      .v-strip {
-        flex-direction: column;
-      }
-
-      .v-item+.v-item {
-        border-left: none;
-        border-top: 1px solid var(--c-rule);
-      }
-    }
-
-    @media (max-width: 414px) {
-      .hero-h1 {
-        font-size: 1.05rem;
-      }
-
-      .hero-sub {
-        font-size: .95rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0ms !important;
-        animation-duration: 0ms !important;
-      }
-
-      .hero-brand,
-      .hero-h1,
-      .hero-sub,
-      .hero-btns {
-        animation: none;
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -538,96 +110,88 @@
 
 <body>
 
-  <!-- ── FLOATING PILL NAV ────────────────────────────────────────── -->
-  <nav class="pill-nav" aria-label="Hauptnavigation">
-    <div class="pill-nav-inner">
-      <a href="/" class="pill-logo" aria-label="rechnify Startseite">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
         <picture>
-          <source srcset="/assets/images/logo-72.webp" type="image/webp" />
-          <img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" />
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
         </picture>
-        <span>rechnify</span>
+        <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
-      <div class="pill-country" role="group" aria-label="Land auswählen">
-        <button class="c-btn" data-c="at" id="cBtnAt" aria-pressed="false">🇦🇹 Österreich</button>
-        <button class="c-btn" data-c="de" id="cBtnDe" aria-pressed="false">🇩🇪 Deutschland</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="/" class="active">Start</a>
+        <a href="/finanzen/">Finanzen</a>
+        <a href="/arbeitszeit/">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
+      </nav>
+      <div class="header-actions">
+        <div class="country-toggle-group" id="countryToggleGroup">
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
+        </div>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
+        <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
+          <span></span><span></span><span></span>
+        </button>
       </div>
-      <div class="pill-actions">
-        <button class="dark-btn" id="darkBtn" aria-label="Dunkel-/Hellmodus umschalten">🌙</button>
-      </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- ── HERO ─────────────────────────────────────────────────────── -->
-  <section class="hero" aria-label="Hero">
-    <p class="hero-brand">rechnify<span class="dot">.</span>at</p>
-    <h1 class="hero-h1">Präzisionsrechner für Österreich und Deutschland</h1>
-    <p class="hero-sub">Brutto-Netto, Überstunden, MwSt und mehr — lokal im Browser, ohne Datenweitergabe.</p>
-    <div class="hero-btns">
-      <a href="/finanzen/gehaltsrechner.html" class="btn-p" id="heroAt">🚀 Brutto-Netto Rechner 2027</a>
-      <a href="/de/finanzen/gehaltsrechner.html" class="btn-s" id="heroDe">🇩🇪 Gehaltsrechner DE</a>
-    </div>
-    <div class="quick-chips-wrap" style="margin-top: 24px; justify-content: center; max-width: 650px;">
-      <a href="/finanzen/gehaltsrechner.html" class="quick-chip">💰 Brutto-Netto AT</a>
-      <a href="/arbeitszeit/teilzeitrechner.html" class="quick-chip">⚖️ Teilzeit</a>
-      <a href="/arbeitszeit/stundenlohn-rechner.html" class="quick-chip">⏱️ Stundenlohn</a>
-      <a href="/arbeitszeit/ueberstundenrechner.html" class="quick-chip">💼 Überstunden</a>
-      <a href="/finanzen/pendlerrechner.html" class="quick-chip">🚗 Pendler</a>
-      <a href="/finanzen/kryptosteuerrechner.html" class="quick-chip">📈 Krypto</a>
-    </div>
-    <p class="hero-sub" style="margin-top:20px;font-size:0.95rem;">Neu für 2027: <a href="/finanzen/familienbonus-rechner.html">Familienbonus</a> · <a href="/finanzen/brutto-netto/">Brutto-Netto-Tabelle</a> · <a href="/arbeitszeit/brueckentage-planer.html">Fenstertage</a> · <a href="/blog/mindestlohn-oesterreich-2026.html">Mindestlöhne</a></p>
-    <div class="scroll-hint" aria-hidden="true">
-      <span>Alle 50+ Rechner</span>
-      <span>↓</span>
-    </div>
-  </section>
-
-  <!-- ── VALUE STRIP ──────────────────────────────────────────────── -->
-  <div class="v-strip" aria-label="Vorteile">
-    <div class="v-item"><span class="v-dot"></span>100 % kostenlos</div>
-    <div class="v-item"><span class="v-dot"></span>Lokal im Browser</div>
-    <div class="v-item"><span class="v-dot"></span>Über 50 Rechner</div>
-    <div class="v-item"><span class="v-dot"></span>Stand 2027</div>
-  </div>
-
-  <!-- ── TOOLS + SIDEBAR ──────────────────────────────────────────── -->
-  <main class="frontpage-layout index-page-main" id="main-content">
-
-    <aside class="sidebar-nav" aria-label="Kategorien">
-      <h3>Kategorien</h3>
-      <label class="tool-search-wrap" for="toolSearch">
-        <span class="visually-hidden">Rechner suchen</span>
-        <input type="search" id="toolSearch" class="tool-search" placeholder="Rechner suchen…" autocomplete="off" />
-      </label>
-      <a href="#finanzen"><span class="icon">💶</span> Finanzen &amp; Steuern</a>
-      <a href="#arbeitszeit"><span class="icon">⏰</span> Arbeitszeit</a>
-      <a href="#mathematik"><span class="icon">📐</span> Mathematik</a>
-      <a href="#familie"><span class="icon">👶</span> Familie</a>
-      <a href="#alltag"><span class="icon">⚖️</span> Alltag &amp; Gesundheit</a>
-      <a href="/blog/"><span class="icon">📰</span> Blog</a>
-    </aside>
-
-    <div class="main-content-grid">
+  <main class="site-main home" id="main-content">
+      <h1>Präzisionsrechner für Österreich und Deutschland</h1>
+      <p class="home-sub">Brutto-Netto, Überstunden, MwSt und mehr — lokal im Browser, ohne Datenweitergabe.</p>
+      <label for="toolSearch" class="visually-hidden">Rechner suchen</label>
+      <input type="search" id="toolSearch" placeholder="Rechner suchen, z. B. Teilzeit" autocomplete="off" />
+      <ul class="popular" data-list="at" aria-label="Beliebte Rechner">
+        <li><a href="/finanzen/gehaltsrechner.html" class="main" id="heroAt">Brutto-Netto Rechner 2027</a></li>
+        <li><a href="/finanzen/familienbonus-rechner.html">Familienbonus</a></li>
+        <li><a href="/arbeitszeit/teilzeitrechner.html">Teilzeit</a></li>
+        <li><a href="/arbeitszeit/urlaubstage-rechner.html">Urlaubstage</a></li>
+        <li><a href="/arbeitszeit/stundenlohn-rechner.html">Stundenlohn</a></li>
+        <li><a href="/arbeitszeit/ueberstundenrechner.html">Überstunden</a></li>
+        <li><a href="/finanzen/pendlerrechner.html">Pendlerpauschale</a></li>
+        <li><a href="/finanzen/kryptosteuerrechner.html">Krypto-Steuer</a></li>
+      </ul>
+      <ul class="popular" data-list="de" aria-label="Beliebte Rechner" hidden>
+        <li><a href="/de/finanzen/gehaltsrechner.html" class="main" id="heroDe">Gehaltsrechner DE</a></li>
+        <li><a href="/de/arbeitszeit/teilzeitrechner.html">Teilzeit</a></li>
+        <li><a href="/de/arbeitszeit/urlaubstage-rechner.html">Urlaubstage</a></li>
+        <li><a href="/de/arbeitszeit/stundenlohn-rechner.html">Stundenlohn</a></li>
+        <li><a href="/de/arbeitszeit/ueberstundenrechner.html">Überstunden</a></li>
+        <li><a href="/de/finanzen/pendlerrechner.html">Pendlerpauschale</a></li>
+        <li><a href="/de/finanzen/mwst-rechner.html">MwSt-Rechner</a></li>
+        <li><a href="/de/familie/elterngeld.html">Elterngeld</a></li>
+      </ul>
+      <p class="home-new">Neu für 2027: <a href="/finanzen/familienbonus-rechner.html">Familienbonus</a> · <a href="/finanzen/brutto-netto/">Brutto-Netto-Tabelle</a> · <a href="/arbeitszeit/brueckentage-planer.html">Fenstertage</a> · <a href="/blog/mindestlohn-oesterreich-2026.html">Mindestlöhne</a></p>
+      <p class="home-facts">100 % kostenlos · Lokal im Browser · Über 50 Rechner · Stand 2027</p>
+      <nav class="cat-nav" aria-label="Kategorien">
+        <a href="#finanzen">Finanzen &amp; Steuern</a>
+        <a href="#arbeitszeit">Arbeitszeit</a>
+        <a href="#mathematik">Mathematik</a>
+        <a href="#familie">Familie</a>
+        <a href="#alltag">Alltag &amp; Gesundheit</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <p class="home-empty" id="noHit" hidden>Kein Rechner gefunden. Versuch ein anderes Wort.</p>
 
       <section class="category-section" id="finanzen">
         <div class="category-header">
-          <span style="font-size:24px;">💶</span>
           <h2>Finanzen &amp; Steuern</h2>
-          <div class="category-header-line"></div>
           <a class="category-hub-link" href="/finanzen/">Alle ansehen →</a>
         </div>
         <div class="tool-grid">
           <a href="/finanzen/gehaltsrechner.html" class="tool-card">
             <span class="tool-card-badge badge-popular">⭐ Beliebt</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">💰</div>
             <div class="tool-card-title">Brutto-Netto Gehaltsrechner</div>
             <div class="tool-card-desc">Nettogehalt inkl. 13./14. Gehalt für Österreich.</div>
           </a>
           <a href="/de/finanzen/gehaltsrechner.html" class="tool-card">
             <span class="tool-card-badge badge-popular">⭐ Beliebt</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">💶</div>
             <div class="tool-card-title">Brutto-Netto Gehaltsrechner DE</div>
             <div class="tool-card-desc">Nettogehalt nach deutschem Steuerrecht.</div>
           </a>
@@ -635,96 +199,81 @@
                     <a href="/finanzen/abfertigungsrechner.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">📦</div>
             <div class="tool-card-title">Abfertigungsrechner</div>
             <div class="tool-card-desc">Abfertigung alt &amp; neu (BMSVG 1,53%).</div>
           </a>
           <a href="/arbeitszeit/kuendigungsfrist-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
-            <div class="tool-card-icon">📅</div>
             <div class="tool-card-title">Kündigungsfrist AT</div>
             <div class="tool-card-desc">AngG §20 Fristen nach Dienstjahren.</div>
           </a>
           <a href="/finanzen/jobwechsel-netto-vergleich.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
-            <div class="tool-card-icon">🔁</div>
             <div class="tool-card-title">Jobwechsel Netto</div>
             <div class="tool-card-desc">Altes vs neues Gehalt grob vergleichen.</div>
           </a>
           <a href="/finanzen/gehalt/lehrer-gehalt-netto.html" class="tool-card">
             <span class="tool-card-badge badge-popular">⭐ Beliebt</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">👩‍🏫</div>
             <div class="tool-card-title">Lehrer Gehalt 2026</div>
             <div class="tool-card-desc">Volksschule, MS &amp; AHS/BHS Schema pd Netto.</div>
           </a>
           <a href="/finanzen/gehalt/ingenieur-gehalt-netto.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">⚙️</div>
             <div class="tool-card-title">Ingenieur Gehalt 2026</div>
             <div class="tool-card-desc">AMS Einstieg (HTL &amp; Uni/FH) Netto berechnen.</div>
           </a>
           <a href="/finanzen/brutto-netto/" class="tool-card">
             <span class="tool-card-badge badge-popular">⭐ Beliebt</span>
-            <div class="tool-card-icon">📚</div>
             <div class="tool-card-title">Brutto→Netto Übersicht</div>
             <div class="tool-card-desc">Alle Beträge &amp; Berufe für AT/DE im Überblick.</div>
           </a>
           <a href="/finanzen/brutto-netto-oesterreich-vs-deutschland.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
-            <div class="tool-card-icon">⚖️</div>
             <div class="tool-card-title">Brutto-Netto AT vs DE 2026</div>
             <div class="tool-card-desc">Unterschiede Sonderzahlungen, SV und Steuer im Vergleich.</div>
           </a>
           <a href="/finanzen/familienbonus-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">👨‍👩‍👧‍👦</div>
             <div class="tool-card-title">Familienbonus Plus Rechner</div>
             <div class="tool-card-desc">Steuerersparnis für Kinder in Österreich.</div>
           </a>
           <a href="/de/finanzen/kirchensteuer-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">⛪</div>
             <div class="tool-card-title">Kirchensteuer Rechner</div>
             <div class="tool-card-desc">Kirchensteuer nach Bundesland in Deutschland.</div>
           </a>
           <a href="/finanzen/gehaltserhoehung-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">📈</div>
             <div class="tool-card-title">Gehaltserhöhung Rechner</div>
             <div class="tool-card-desc">Netto-Effekt einer Gehaltserhöhung berechnen.</div>
           </a>
           <a href="/finanzen/sachbezugsrechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🚗</div>
             <div class="tool-card-title">Sachbezugsrechner</div>
             <div class="tool-card-desc">Firmenwagen &amp; 1% Regelung versteuern (AT/DE).</div>
           </a>
           <a href="/finanzen/pendlerrechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🚗</div>
             <div class="tool-card-title">Pendlerrechner</div>
             <div class="tool-card-desc">Pendlerpauschale &amp; Entfernungspauschale berechnen (AT/DE).</div>
           </a>
           <a href="/finanzen/kryptosteuerrechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">₿</div>
             <div class="tool-card-title">Krypto-Steuerrechner</div>
             <div class="tool-card-desc">Steuern auf Kryptogewinne berechnen.</div>
           </a>
           <a href="/finanzen/mwst-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🧾</div>
             <div class="tool-card-title">MwSt-Rechner</div>
             <div class="tool-card-desc">Brutto und Netto nach Mehrwertsteuersätzen.</div>
           </a>
           <a href="/finanzen/rabattrechner.html" class="tool-card">
-            <div class="tool-card-icon">🏷️</div>
             <div class="tool-card-title">Rabattrechner</div>
             <div class="tool-card-desc">Ersparnis und Endpreis berechnen.</div>
           </a>
@@ -732,28 +281,24 @@
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">📈</div>
             <div class="tool-card-title">ETF Sparplan Rechner</div>
             <div class="tool-card-desc">Zinseszins berechnen und Vermögen visualisieren.</div>
           </a>
-          <a href="/finanzen/mietkauf-vs-miete.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-icon">🏠</div><div class="tool-card-title">Miete vs Kauf</div><div class="tool-card-desc">Miete gegen Kreditkauf vergleichen.</div></a>
+          <a href="/finanzen/mietkauf-vs-miete.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-title">Miete vs Kauf</div><div class="tool-card-desc">Miete gegen Kreditkauf vergleichen.</div></a>
           <a href="/finanzen/leasingrechner.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🚗</div>
             <div class="tool-card-title">Leasingrechner</div>
             <div class="tool-card-desc">Leasingrate & Gesamtkosten (inkl. Gebühren) berechnen.</div>
           </a>
           <a href="/finanzen/pensionsrechner.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">🏦</div>
             <div class="tool-card-title">Pensionsrechner</div>
             <div class="tool-card-desc">Voraussichtliche ASVG-Pension schätzen.</div>
           </a>
           <a href="/finanzen/zinsrechner.html" class="tool-card">
-            <div class="tool-card-icon">🏦</div>
             <div class="tool-card-title">Zinsrechner</div>
             <div class="tool-card-desc">Zinsen, Zinseszins und Endkapital.</div>
           </a>
@@ -761,7 +306,6 @@
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">💸</div>
             <div class="tool-card-title">Kreditrechner</div>
             <div class="tool-card-desc">Monatliche Rate für Annuitätendarlehen berechnen.</div>
           </a>
@@ -770,49 +314,41 @@
 
       <section class="category-section" id="arbeitszeit">
         <div class="category-header">
-          <span style="font-size:24px;">⏰</span>
           <h2>Arbeitszeit &amp; Personal</h2>
-          <div class="category-header-line"></div>
           <a class="category-hub-link" href="/arbeitszeit/">Alle ansehen →</a>
         </div>
         <div class="tool-grid">
           <a href="/arbeitszeit/kommen-gehen-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🕐</div>
             <div class="tool-card-title">Kommen-Gehen Rechner</div>
             <div class="tool-card-desc">Arbeitszeit erfassen, Pausen und Überstunden berechnen.</div>
           </a>
           <a href="/arbeitszeit/ueberstundenrechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">⏰</div>
             <div class="tool-card-title">Überstundenrechner</div>
             <div class="tool-card-desc">Zuschlag und Auszahlung nach Arbeitsrecht.</div>
           </a>
           <a href="/arbeitszeit/urlaubstage-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🏖️</div>
             <div class="tool-card-title">Urlaubstage-Rechner</div>
             <div class="tool-card-desc">Urlaubsanspruch gesetzlich berechnen.</div>
           </a>
           <a href="/arbeitszeit/stundenlohn-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">⚡</div>
             <div class="tool-card-title">Stundenlohnrechner</div>
             <div class="tool-card-desc">Monatsgehalt in Stundenlohn umrechnen.</div>
           </a>
           <a href="/de/arbeitszeit/stundenlohn-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">⚡</div>
             <div class="tool-card-title">Stundenlohnrechner DE</div>
             <div class="tool-card-desc">Brutto-Stundenlohn für Deutschland.</div>
           </a>
           <a href="/arbeitszeit/schichtplan-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">🔄</div>
             <div class="tool-card-title">Schichtplan-Rechner</div>
             <div class="tool-card-desc">Wochenschichten planen und Gesamtstunden berechnen.</div>
           </a>
@@ -820,7 +356,6 @@
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">📉</div>
             <div class="tool-card-title">Teilzeitrechner</div>
             <div class="tool-card-desc">Gehalt bei Stundenreduzierung (Teilzeit) berechnen.</div>
           </a>
@@ -828,7 +363,6 @@
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">📅</div>
             <div class="tool-card-title">Arbeitstage-Rechner</div>
             <div class="tool-card-desc">Werktage inkl. Feiertage berechnen.</div>
           </a>
@@ -836,7 +370,6 @@
             <span class="tool-card-badge badge-new">✦ Neu</span>
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🏝️</div>
             <div class="tool-card-title">Brückentage-Planer</div>
             <div class="tool-card-desc">Hol das Maximum aus deinem Urlaub raus.</div>
           </a>
@@ -845,24 +378,19 @@
 
       <section class="category-section" id="mathematik">
         <div class="category-header">
-          <span style="font-size:24px;">📐</span>
           <h2>Mathematik</h2>
-          <div class="category-header-line"></div>
           <a class="category-hub-link" href="/mathematik/">Alle ansehen →</a>
         </div>
         <div class="tool-grid">
           <a href="/mathematik/prozentrechner.html" class="tool-card">
-            <div class="tool-card-icon">📐</div>
             <div class="tool-card-title">Prozentrechner</div>
             <div class="tool-card-desc">Prozente, Prozentwert und Grundwert.</div>
           </a>
           <a href="/mathematik/dreisatzrechner.html" class="tool-card">
-            <div class="tool-card-icon">✖️</div>
             <div class="tool-card-title">Dreisatzrechner</div>
             <div class="tool-card-desc">Verhältnisse einfach berechnen.</div>
           </a>
           <a href="/mathematik/taschenrechner.html" class="tool-card">
-            <div class="tool-card-icon">🔢</div>
             <div class="tool-card-title">Taschenrechner</div>
             <div class="tool-card-desc">Online-Taschenrechner mit Verlauf.</div>
           </a>
@@ -871,27 +399,22 @@
 
       <section class="category-section" id="familie">
         <div class="category-header">
-          <span style="font-size:24px;">👶</span>
           <h2>Familie &amp; Leben</h2>
-          <div class="category-header-line"></div>
           <a class="category-hub-link" href="/familie/">Alle ansehen →</a>
         </div>
         <div class="tool-grid">
           <a href="/familie/schwangerschaftsrechner.html" class="tool-card">
-            <div class="tool-card-icon">🤰</div>
             <div class="tool-card-title">Schwangerschaftsrechner</div>
             <div class="tool-card-desc">SSW, Geburtstermin und Meilensteine.</div>
           </a>
-          <a href="/familie/studienbeitrag-rechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-icon">🎓</div><div class="tool-card-title">Studienbeitrag AT</div><div class="tool-card-desc">ÖH + Studienbeitrag pro Semester.</div></a>
+          <a href="/familie/studienbeitrag-rechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-title">Studienbeitrag AT</div><div class="tool-card-desc">ÖH + Studienbeitrag pro Semester.</div></a>
           <a href="/familie/kinderbetreuungsgeld.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
-            <div class="tool-card-icon">👶</div>
             <div class="tool-card-title">Kinderbetreuungsgeld</div>
             <div class="tool-card-desc">KBG-Konto und eaKBG für Österreich.</div>
           </a>
           <a href="/de/familie/elterngeld.html" class="tool-card">
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">🍼</div>
             <div class="tool-card-title">Elterngeld Rechner</div>
             <div class="tool-card-desc">Basiselterngeld und ElterngeldPlus.</div>
           </a>
@@ -900,44 +423,35 @@
 
       <section class="category-section" id="alltag">
         <div class="category-header">
-          <span style="font-size:24px;">⚖️</span>
           <h2>Alltag &amp; Gesundheit</h2>
-          <div class="category-header-line"></div>
           <a class="category-hub-link" href="/alltag/">Alle ansehen →</a>
         </div>
         <div class="tool-grid">
                     <a href="/alltag/stromkosten-rechner.html" class="tool-card">
             <span class="tool-card-badge badge-new">✦ Neu</span>
-            <div class="tool-card-icon">⚡</div>
             <div class="tool-card-title">Stromkostenrechner</div>
             <div class="tool-card-desc">kWh × Preis + Grundgebühr.</div>
           </a>
-          <a href="/alltag/kalorienrechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-icon">🔥</div><div class="tool-card-title">Kalorienrechner</div><div class="tool-card-desc">Täglicher Kalorienbedarf (TDEE) und Makros.</div></a><a href="/alltag/bmi-rechner.html" class="tool-card">
-            <div class="tool-card-icon">⚖️</div>
+          <a href="/alltag/kalorienrechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-title">Kalorienrechner</div><div class="tool-card-desc">Täglicher Kalorienbedarf (TDEE) und Makros.</div></a><a href="/alltag/bmi-rechner.html" class="tool-card">
             <div class="tool-card-title">BMI-Rechner</div>
             <div class="tool-card-desc">Body-Mass-Index und Normalgewicht.</div>
           </a>
           <a href="/alltag/kaufkraftrechner.html" class="tool-card">
             <span class="tool-card-badge badge-at">🇦🇹 AT</span>
             <span class="tool-card-badge badge-de">🇩🇪 DE</span>
-            <div class="tool-card-icon">💸</div>
             <div class="tool-card-title">Kaufkraftrechner</div>
             <div class="tool-card-desc">Kaufkraftverlust und Inflation.</div>
           </a>
-          <a href="/alltag/schulnotenrechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-icon">📝</div><div class="tool-card-title">Schulnotenrechner</div><div class="tool-card-desc">Notendurchschnitt und Zeugnisnote berechnen.</div></a><a href="/alltag/einheitenrechner.html" class="tool-card">
-            <div class="tool-card-icon">📏</div>
+          <a href="/alltag/schulnotenrechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-title">Schulnotenrechner</div><div class="tool-card-desc">Notendurchschnitt und Zeugnisnote berechnen.</div></a><a href="/alltag/einheitenrechner.html" class="tool-card">
             <div class="tool-card-title">Einheitenrechner</div>
             <div class="tool-card-desc">Längen, Gewichte, Temperaturen umrechnen.</div>
           </a>
-          <a href="/alltag/waehrungsumrechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-icon">💱</div><div class="tool-card-title">Währungsumrechner</div><div class="tool-card-desc">Live Wechselkurse: EUR, USD, CHF und mehr.</div></a><a href="/alltag/altersrechner.html" class="tool-card">
-            <div class="tool-card-icon">🎂</div>
+          <a href="/alltag/waehrungsumrechner.html" class="tool-card"><span class="tool-card-badge badge-new">✦ Neu</span><div class="tool-card-title">Währungsumrechner</div><div class="tool-card-desc">Live Wechselkurse: EUR, USD, CHF und mehr.</div></a><a href="/alltag/altersrechner.html" class="tool-card">
             <div class="tool-card-title">Altersrechner</div>
             <div class="tool-card-desc">Exaktes Alter in Tagen und Monaten.</div>
           </a>
         </div>
       </section>
-
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -946,11 +460,11 @@
         <div class="footer-brand">
           <span class="site-logo-text">rechnify<span>.at</span></span>
           <p>Kostenlose Online-Rechner für Österreich &amp; Deutschland. Alle Berechnungen laufen lokal im Browser.</p>
-          <span class="footer-privacy-badge">🔒 100% Datenschutz</span>
+          <span class="footer-privacy-badge">100% Datenschutz</span>
           <p style="margin-top:12px; font-size:0.85rem; color:var(--color-ink-3);">Stand 2027 · Über 50 Rechner · Keine Registrierung</p>
         </div>
         <div class="footer-col">
-          <h3>💶 Finanzen</h3>
+          <h3>Finanzen</h3>
           <ul>
             <li><a href="/finanzen/gehaltsrechner.html">Gehaltsrechner AT</a></li>
             <li><a href="/de/finanzen/gehaltsrechner.html">Gehaltsrechner DE</a></li>
@@ -960,7 +474,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>📚 Übersichten</h3>
+          <h3>Übersichten</h3>
           <ul>
             <li><a href="/finanzen/gehalt/">Gehalt nach Beruf AT</a></li>
             <li><a href="/de/finanzen/gehalt/">Gehalt nach Beruf DE</a></li>
@@ -970,7 +484,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>⏰ Arbeitszeit</h3>
+          <h3>Arbeitszeit</h3>
           <ul>
             <li><a href="/arbeitszeit/stundenlohn-rechner.html">Stundenlohn</a></li>
             <li><a href="/arbeitszeit/ueberstundenrechner.html">Überstunden</a></li>
@@ -980,7 +494,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>📰 Blog & Guides</h3>
+          <h3>Blog & Guides</h3>
           <ul>
             <li><a href="/blog/mindestlohn-oesterreich-2026.html">Mindestlohn AT 2027</a></li>
             <li><a href="/blog/brutto-netto-tabelle-oesterreich-2026.html">Brutto-Netto Tabelle</a></li>
@@ -1006,29 +520,15 @@
     </div>
   </footer>
 
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script>
-    /* ── Dark mode (light default, synced with global.js key) ─────── */
-    const DARK_MODE_KEY = 'rechnify.darkMode';
-    const darkBtn = document.getElementById('darkBtn');
-
-    function applyTheme(dark) {
-      document.body.classList.toggle('dark', dark);
-      darkBtn.textContent = dark ? '☀️' : '🌙';
-      darkBtn.setAttribute('aria-label', dark ? 'Hellmodus aktivieren' : 'Dunkelmodus aktivieren');
-    }
-
-    localStorage.removeItem('theme');
-    applyTheme(localStorage.getItem(DARK_MODE_KEY) === 'true');
-
-    darkBtn.addEventListener('click', () => {
-      const dark = !document.body.classList.contains('dark');
-      applyTheme(dark);
-      localStorage.setItem(DARK_MODE_KEY, dark ? 'true' : 'false');
-    });
+    initDarkMode();
+    initMobileNav();
+    document.getElementById('darkModeToggle').addEventListener('click', toggleDarkMode);
 
     /* ── Country detection + toggle ───────────────────────────────── */
-    const btnAt = document.getElementById('cBtnAt');
-    const btnDe = document.getElementById('cBtnDe');
+    const btnAt = document.querySelector('.country-pill[data-country="at"]');
+    const btnDe = document.querySelector('.country-pill[data-country="de"]');
     const COUNTRY_KEY = 'rechnify.country';
 
     const TOOL_MAPPING = {
@@ -1073,6 +573,8 @@
         const any = [...sec.querySelectorAll('.tool-card')].some((c) => c.style.display !== 'none');
         sec.style.display = !q || any ? '' : 'none';
       });
+      document.getElementById('main-content').classList.toggle('searching', !!q);
+      document.getElementById('noHit').hidden = !q || [...document.querySelectorAll('.category-section')].some((sec) => sec.style.display !== 'none');
       if (typeof organizeGrids === 'function') organizeGrids();
     }
 
@@ -1118,6 +620,8 @@
         } catch (e) { }
       });
 
+      document.querySelectorAll('.popular').forEach((ul) => { ul.hidden = ul.dataset.list !== c; });
+      document.querySelector('.home-new').hidden = c !== 'at';
       organizeGrids();
     }
 
@@ -1158,7 +662,7 @@
     if (!country) {
       try {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        country = tz.includes('Vienna') ? 'at' : 'de';
+        country = tz === 'Europe/Berlin' ? 'de' : 'at';
       } catch (e) { country = 'at'; }
     }
 
@@ -1177,37 +681,6 @@
 
     document.getElementById('heroAt')?.addEventListener('click', () => setCountry('at', true));
     document.getElementById('heroDe')?.addEventListener('click', () => setCountry('de', true));
-
-    /* ── Sticky sidebar: active category on scroll ─────────────────── */
-    const sections = document.querySelectorAll('.category-section');
-    const navLinks = document.querySelectorAll('.sidebar-nav a');
-    const nav = document.querySelector('.sidebar-nav');
-
-    if (sections.length && navLinks.length) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const activeId = entry.target.id;
-          navLinks.forEach((link) => {
-            const href = link.getAttribute('href').slice(1);
-            const isActive = href === activeId;
-            link.classList.toggle('active', isActive);
-            if (isActive && window.innerWidth <= 1150 && nav) {
-              const x = link.offsetLeft - nav.offsetWidth / 2 + link.offsetWidth / 2;
-              nav.scrollTo({ left: x, behavior: 'smooth' });
-            }
-          });
-        });
-      }, { root: null, rootMargin: '-100px 0px -55% 0px', threshold: 0 });
-
-      sections.forEach((section) => observer.observe(section));
-
-      window.addEventListener('scroll', () => {
-        if (window.scrollY < 80) {
-          navLinks.forEach((link, idx) => link.classList.toggle('active', idx === 0));
-        }
-      }, { passive: true });
-    }
   </script>
   <script>
     /* Third-party after first paint — AdSense + SW */
