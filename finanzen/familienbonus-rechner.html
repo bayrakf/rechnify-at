@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Familienbonus Plus 2027 Rechner: Netto mit Kind | rechnify.at</title>
   <meta name="description" content="Familienbonus Plus 2027 berechnen: 2.000,16 € pro Kind, neue 75/25-Aufteilung ab 4 Jahren und dein Netto mit und ohne Bonus. Gratis." />
@@ -27,42 +29,43 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
   <meta name="theme-color" content="#1858C7" />
-  <link rel="stylesheet" href="/tokens.css?v=1.2" />
-  <link rel="stylesheet" href="/assets/css/global.css?v=3.1" />
-  <link rel="stylesheet" href="/assets/css/ux-enhancements.css?v=1.0" />
-  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.0" />
+  <link rel="stylesheet" href="/tokens.css?v=1.3" />
+  <link rel="stylesheet" href="/assets/css/global.css?v=3.2" />
+  <link rel="stylesheet" href="/assets/css/ux-enhancements.css?v=1.1" />
+  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
 
-  <style>
-    .fb-note { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 0.86rem; line-height: 1.48; text-align: left; }
-    .fb-note-info { background: var(--color-paper-2, #f8fafc); border: 1px solid var(--color-rule, #e2e8f0); color: var(--color-ink-2, #334155); }
-    .fb-note-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
-    .fb-note-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
-    .input-hint { display: block; font-size: 0.78rem; color: var(--color-ink-3, #64748b); margin-top: 4px; line-height: 1.35; }
-  </style>
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Familienbonus Plus Rechner Österreich 2027", "description": "Familienbonus Plus 2027 berechnen: 2.000,16 € pro Kind, neue 75/25-Aufteilung ab 4 Jahren und dein Netto mit und ohne Bonus. Gratis.", "url": "https://rechnify.at/finanzen/familienbonus-rechner.html", "operatingSystem": "All", "applicationCategory": "FinanceApplication", "browserRequirements": "Requires JavaScript. Requires HTML5.", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "EUR"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://rechnify.at/"}, {"@type": "ListItem", "position": 2, "name": "Finanzen", "item": "https://rechnify.at/finanzen/"}, {"@type": "ListItem", "position": 3, "name": "Familienbonus Plus Rechner", "item": "https://rechnify.at/finanzen/familienbonus-rechner.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ändert sich beim Familienbonus Plus ab 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Die Beträge bleiben gleich (2.000,16 € pro Kind und Jahr unter 18, 700,08 € ab 18). Neu ist die Aufteilung: Bei zwei Anspruchsberechtigten ist für Kinder ab 4 Jahren nur noch 75/25 oder 50/50 möglich. 100 % an eine Person gibt es weiterhin für Kinder unter 4 Jahren, bei erhöhter Familienbeihilfe oder wenn nur eine Person anspruchsberechtigt ist."}}, {"@type": "Question", "name": "Wie viel mehr netto bringt der Familienbonus pro Monat?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 166,68 € netto pro Monat für jedes Kind unter 18, ab 18 mit Familienbeihilfe bis zu 58,34 €. Voraussetzung ist, dass so viel Lohnsteuer anfällt."}}, {"@type": "Question", "name": "Bekomme ich monatlich 166,68 € und zusätzlich jährlich 2.000,16 €?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, es ist derselbe Betrag auf zwei Wegen: entweder jeden Monat über die Lohnverrechnung des Arbeitgebers oder gesamt beim Steuerausgleich (Formular L1k)."}}, {"@type": "Question", "name": "Was passiert, wenn ich wenig Lohnsteuer zahle?", "acceptedAnswer": {"@type": "Answer", "text": "Der Familienbonus Plus senkt die Steuer höchstens auf 0 € und wird nicht bar ausbezahlt. Für Alleinerziehende und Alleinverdiener mit niedrigem Einkommen kommt der Kindermehrbetrag in Frage."}}]}</script>
 </head>
-<body>
+<body class="v2">
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="site-logo">
-        <picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture>
+      <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
         <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
       <nav class="site-nav" id="siteNav">
-        <a href="/">🏠 Start</a>
-        <a href="/finanzen/" class="active">💶 Finanzen</a>
-        <a href="/arbeitszeit/">⏰ Arbeitszeit</a>
-        <a href="/familie/">👶 Familie</a>
+        <a href="/">Start</a>
+        <a href="/finanzen/" class="active">Finanzen</a>
+        <a href="/arbeitszeit/">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
       <div class="header-actions">
         <div class="country-toggle-group" id="countryToggleGroup">
-          <button class="country-pill active" data-country="at" type="button">🇦🇹 AT</button>
-          <button class="country-pill" data-country="de" type="button">🇩🇪 DE</button>
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
         </div>
-        <button class="btn-icon" id="darkModeToggle" type="button">🌙</button>
-        <button class="btn-icon hamburger" id="hamburger" type="button"><span></span><span></span><span></span></button>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
+        <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -78,136 +81,110 @@
       <div class="calculator-card">
         
         <div class="cockpit-header">
-          <div class="cockpit-header-main">
-            <span style="font-size: 1.6rem; line-height: 1;">👨‍👩‍👧‍👦</span>
-            <div>
-              <h1>Familienbonus Plus Rechner 2027</h1>
-              <p>Dein Netto mit Kind: Steuerersparnis mit der Aufteilung 2027 (50/50 oder 75/25). Auch für 2026.</p>
-            </div>
-          </div>
+          <h1>Familienbonus Plus Rechner 2027</h1>
+          <p>Dein Netto mit Kind, für 2027 und 2026.</p>
         </div>
 
         <div class="cockpit-grid">
-          <!-- LEFT COLUMN: EINGABEN -->
           <div class="cockpit-left">
-            <div class="input-group">
-              <label for="fbYear">Regelwerk / Jahr</label>
-              <select id="fbYear">
-                <option value="2026">2026 (100 % oder 50/50)</option>
-                <option value="2027" selected>2027 (neu: 75/25 oder 50/50)</option>
-              </select>
-            </div>
+            <fieldset class="field">
+              <legend>Jahr</legend>
+              <div class="segmented"><label><input type="radio" name="fbYear" value="2027" checked><span>2027</span></label><label><input type="radio" name="fbYear" value="2026"><span>2026</span></label></div>
+            </fieldset>
 
-            <div class="input-group">
-              <label for="kidsUnder18">Kinder unter 18 Jahren (volles Jahr)</label>
-              <input type="number" id="kidsUnder18" placeholder="z.B. 1" min="0" value="1" inputmode="numeric">
-              <div class="quick-chips-wrap">
-                <span class="quick-chip-label">Schnellwahl:</span>
-                <button type="button" class="quick-chip" data-target="kidsUnder18" data-val="0">0 Kinder</button>
-                <button type="button" class="quick-chip active" data-target="kidsUnder18" data-val="1">1 Kind (2.000 €)</button>
-                <button type="button" class="quick-chip" data-target="kidsUnder18" data-val="2">2 Kinder (4.000 €)</button>
-                <button type="button" class="quick-chip" data-target="kidsUnder18" data-val="3">3 Kinder (6.000 €)</button>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="kidsOver18">Kinder ab 18 Jahren (mit Familienbeihilfe)</label>
-              <input type="number" id="kidsOver18" placeholder="z.B. 0" min="0" value="0" inputmode="numeric">
-              <div class="quick-chips-wrap">
-                <span class="quick-chip-label">Schnellwahl:</span>
-                <button type="button" class="quick-chip active" data-target="kidsOver18" data-val="0">0</button>
-                <button type="button" class="quick-chip" data-target="kidsOver18" data-val="1">1 Kind (700 €)</button>
-                <button type="button" class="quick-chip" data-target="kidsOver18" data-val="2">2 Kinder (1.400 €)</button>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="newbornMonth">Zusätzlich: Kind in diesem Jahr geboren</label>
-              <select id="newbornMonth">
-                <option value="0">Kein Neugeborenes im laufenden Jahr</option>
-                <option value="1">Jänner (12 Monate Anspruch)</option>
-                <option value="2">Februar (11 Monate Anspruch)</option>
-                <option value="3">März (10 Monate Anspruch)</option>
-                <option value="4">April (9 Monate Anspruch)</option>
-                <option value="5">Mai (8 Monate Anspruch)</option>
-                <option value="6">Juni (7 Monate Anspruch)</option>
-                <option value="7">Juli (6 Monate Anspruch)</option>
-                <option value="8">August (5 Monate Anspruch)</option>
-                <option value="9">September (4 Monate Anspruch)</option>
-                <option value="10">Oktober (3 Monate Anspruch)</option>
-                <option value="11">November (2 Monate Anspruch)</option>
-                <option value="12">Dezember (1 Monat Anspruch)</option>
-              </select>
-              <span class="input-hint">Wird zusätzlich zu „Kinder unter 18“ gezählt (voller Monatsbonus ab Geburtsmonat).</span>
-            </div>
-
-            <div class="input-group">
-              <label for="splitMode">Aufteilung zwischen Partnern</label>
-              <select id="splitMode">
-                <option value="100">100 % alleine (2026, Kind &lt; 4 J. oder nur 1 Anspruch)</option>
-                <option value="75">75 % du / 25 % Partner (neu ab 2027 für Kinder ab 4 J.)</option>
-                <option value="50" selected>50 % du / 50 % Partner (gleiche Teilung)</option>
-              </select>
-              <span class="input-hint" id="splitHint">Ab 2027 bei zwei Anspruchsberechtigten und Kindern ab 4 Jahren: 75/25 oder 50/50. 100 % nur, wenn das Kind (oder ein anderes Kind im Haushalt) unter 4 ist, erhöhte Familienbeihilfe bezogen wird oder es nur einen Anspruch gibt.</span>
-            </div>
-
-            <div class="input-group" style="margin-bottom: 0;">
-              <label for="grossCheck">Dein Monatsbrutto (für Netto mit Familienbonus)</label>
+            <div class="field">
+              <label for="grossCheck">Dein Monatsbrutto</label>
               <div class="input-with-suffix">
-                <input type="number" id="grossCheck" placeholder="z. B. 3000" min="0" step="100" inputmode="numeric">
+                <input type="number" id="grossCheck" value="3000" min="0" step="100" inputmode="numeric">
                 <span class="suffix">€</span>
               </div>
-              <span class="input-hint">Prüft automatisch, ob deine Lohnsteuer (14×) für den vollen Bonus ausreicht.</span>
             </div>
+
+            <div class="field">
+              <label for="kidsUnder18">Kinder unter 18 Jahren</label>
+              <div class="stepper">
+                <button type="button" data-stepper="-1" aria-label="Weniger Kinder unter 18">−</button>
+                <input type="number" id="kidsUnder18" min="0" max="20" value="1" inputmode="numeric">
+                <button type="button" data-stepper="1" aria-label="Mehr Kinder unter 18">+</button>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Dein Anteil am Bonus</legend>
+              <div class="segmented"><label><input type="radio" name="splitMode" value="100"><span>100 %</span></label><label><input type="radio" name="splitMode" value="75"><span>75 %</span></label><label><input type="radio" name="splitMode" value="50" checked><span>50 %</span></label></div>
+              <span class="hint" id="splitHint"></span>
+            </fieldset>
+
+            <details class="more">
+              <summary>Weitere Angaben</summary>
+              <div class="more-body">
+                <div class="field">
+                  <label for="kidsOver18">Kinder ab 18 (mit Familienbeihilfe)</label>
+                  <div class="stepper">
+                <button type="button" data-stepper="-1" aria-label="Weniger Kinder ab 18">−</button>
+                <input type="number" id="kidsOver18" min="0" max="20" value="0" inputmode="numeric">
+                <button type="button" data-stepper="1" aria-label="Mehr Kinder ab 18">+</button>
+              </div>
+                </div>
+                <div class="field">
+                  <label for="newbornMonth">Zusätzlich: Kind in diesem Jahr geboren</label>
+                  <select id="newbornMonth">
+                    <option value="0">Kein Neugeborenes im laufenden Jahr</option>
+                    <option value="1">Jänner (12 Monate Anspruch)</option>
+                    <option value="2">Februar (11 Monate Anspruch)</option>
+                    <option value="3">März (10 Monate Anspruch)</option>
+                    <option value="4">April (9 Monate Anspruch)</option>
+                    <option value="5">Mai (8 Monate Anspruch)</option>
+                    <option value="6">Juni (7 Monate Anspruch)</option>
+                    <option value="7">Juli (6 Monate Anspruch)</option>
+                    <option value="8">August (5 Monate Anspruch)</option>
+                    <option value="9">September (4 Monate Anspruch)</option>
+                    <option value="10">Oktober (3 Monate Anspruch)</option>
+                    <option value="11">November (2 Monate Anspruch)</option>
+                    <option value="12">Dezember (1 Monat Anspruch)</option>
+                  </select>
+                  <span class="hint">Wird zusätzlich zu „Kinder unter 18“ gezählt (voller Monatsbonus ab Geburtsmonat).</span>
+                </div>
+              </div>
+            </details>
           </div>
 
-          <!-- RIGHT COLUMN: COCKPIT RESULTS -->
           <div class="cockpit-right">
             <div id="result">
               <div class="hero-net-card">
-                <span class="hero-net-label" id="resHeroLabel">Dein möglicher Steuerabzug (pro Jahr)</span>
-                <div class="hero-net-val" id="resYearly">-- €</div>
-                <div class="hero-net-sub" id="resMonthly">Entspricht Ø -- € weniger Lohnsteuer pro Monat</div>
+                <span class="hero-net-label" id="resHeroLabel">Mehr netto pro Monat</span>
+                <div class="hero-net-val" id="resBig" aria-live="polite">-- €</div>
+                <div class="hero-net-sub" id="resSub"></div>
               </div>
-
-              <div class="sub-cards-grid">
-                <div class="sub-net-card">
-                  <div class="label">Entweder: Monatlich am Lohnzettel</div>
-                  <div class="val" id="resMonthSplit" style="color: var(--primary);">-- €</div>
-                  <div class="desc">Über Arbeitgeber (Formular E 33 ab 2027)</div>
-                </div>
-                <div class="sub-net-card">
-                  <div class="label">Oder: Einmalig per Steuerausgleich</div>
-                  <div class="val" id="resYearSplit" style="color: var(--color-success, #16a34a);">-- €</div>
-                  <div class="desc">Gesamtbetrag mit Formular L1k</div>
-                </div>
-              </div>
-
-              <div id="nettoBox" class="fb-note fb-note-ok" style="display:none;"></div>
-              <div id="taxLimitBox" class="fb-note fb-note-info"></div>
-              <div id="partnerSplit" class="fb-note fb-note-info" style="display:none;"></div>
-              
-              <div style="margin-top: 12px; font-size: 0.88rem; text-align: left; background: var(--color-paper, #fff); padding: 12px 14px; border-radius: 8px; border: 1px solid var(--color-rule, #e2e8f0);">
-                <strong>Aufschlüsselung:</strong>
-                <ul style="margin: 6px 0 0 0; padding-left: 20px; color: var(--color-ink, #0f172a);">
+            </div>
+            <div id="taxLimitBox" class="note note-info"></div>
+            <p class="result-line" id="resHow"></p>
+            <details class="more">
+              <summary>So setzt sich der Betrag zusammen</summary>
+              <div class="more-body">
+                <ul>
                   <li id="breakdownUnder18"></li>
                   <li id="breakdownOver18"></li>
                   <li id="breakdownNewborn"></li>
                 </ul>
+                <p id="partnerSplit"></p>
               </div>
-            </div>
+            </details>
           </div>
         </div>
 
-        <div class="help" style="margin: 0 28px 24px;">
-          <h3 style="margin-top: 0;">Einfach erklärt: Regeln 2026 &amp; Änderungen ab 2027</h3>
+        <details class="more" style="margin: 0 var(--space-md);">
+          <summary>Regeln 2026 und Änderungen ab 2027</summary>
+          <div class="more-body help">
+            <h3 style="margin-top: 0;">Einfach erklärt: Regeln 2026 &amp; Änderungen ab 2027</h3>
           <strong>1. Entweder monatlich ODER jährlich (nicht doppelt):</strong><br/>
           Du bekommst pro Kind unter 18 Jahren maximal <strong>2.000,16 € pro Jahr</strong> (= 166,68 €/Monat; über 18 mit Familienbeihilfe <strong>700,08 €/Jahr</strong> = 58,34 €/Monat). Entweder reduziert dein Arbeitgeber jeden Monat deine Lohnsteuer (Formular E 30 bzw. ab 2027 neu <strong>E 33</strong>) oder du holst den gesamten Jahresbetrag einmalig über das Formular <strong>L1k</strong> beim Steuerausgleich.<br/><br/>
           <strong>2. Neu ab 01.01.2027 (Aufteilung für Kinder ab 4 Jahren):</strong><br/>
           Bei zwei Anspruchsberechtigten gibt es für Kinder ab 4 Jahren nur noch <strong>75/25</strong> oder <strong>50/50</strong>. 100 % an eine Person geht weiterhin, wenn das Kind unter 4 ist, erhöhte Familienbeihilfe bezogen wird oder es nur einen Anspruchsberechtigten gibt. Ohne Unterhaltsabsetzbetrag reicht auch ein anderes Kind unter 4 im Haushalt (§ 33 Abs. 3a EStG).<br/><br/>
           <strong>3. Voraussetzung Steuerlast:</strong><br/>
           Der Familienbonus Plus zieht deine berechnete Lohnsteuer direkt ab – er zahlt aber keine Steuer unter 0 € aus. Zahlst du unter 2.000 € Steuer, schöpfst du nur den bezahlten Steuerteil aus (für Alleinerziehende und Alleinverdiener greift darunter ggf. der <strong>Kindermehrbetrag</strong> bis 700 € pro Kind). Geburtsmonat: Wird dein Baby im Mai geboren, zählt ab Mai der volle Monat (= 8 Monate im Jahr).
-        </div>
+          </div>
+        </details>
 
       </div>
 
@@ -236,24 +213,25 @@
       <!-- TABELLE:END -->
 
       <h2>Häufige Fragen zum Familienbonus 2027</h2>
-      <details style="margin-bottom:10px;"><summary style="cursor:pointer;font-weight:600;">Was ändert sich beim Familienbonus Plus ab 2027?</summary><p>Die Beträge bleiben gleich (2.000,16 € pro Kind und Jahr unter 18, 700,08 € ab 18). Neu ist die Aufteilung: Bei zwei Anspruchsberechtigten ist für Kinder ab 4 Jahren nur noch 75/25 oder 50/50 möglich. 100 % an eine Person gibt es weiterhin für Kinder unter 4 Jahren, bei erhöhter Familienbeihilfe oder wenn nur eine Person anspruchsberechtigt ist.</p></details>
-      <details style="margin-bottom:10px;"><summary style="cursor:pointer;font-weight:600;">Wie viel mehr netto bringt der Familienbonus pro Monat?</summary><p>Bis zu 166,68 € netto pro Monat für jedes Kind unter 18, ab 18 mit Familienbeihilfe bis zu 58,34 €. Voraussetzung ist, dass so viel Lohnsteuer anfällt.</p></details>
-      <details style="margin-bottom:10px;"><summary style="cursor:pointer;font-weight:600;">Bekomme ich monatlich 166,68 € und zusätzlich jährlich 2.000,16 €?</summary><p>Nein, es ist derselbe Betrag auf zwei Wegen: entweder jeden Monat über die Lohnverrechnung des Arbeitgebers oder gesamt beim Steuerausgleich (Formular L1k).</p></details>
-      <details style="margin-bottom:10px;"><summary style="cursor:pointer;font-weight:600;">Was passiert, wenn ich wenig Lohnsteuer zahle?</summary><p>Der Familienbonus Plus senkt die Steuer höchstens auf 0 € und wird nicht bar ausbezahlt. Für Alleinerziehende und Alleinverdiener mit niedrigem Einkommen kommt der Kindermehrbetrag in Frage.</p></details>
+      <details class="more"><summary>Was ändert sich beim Familienbonus Plus ab 2027?</summary><div class="more-body"><p>Die Beträge bleiben gleich (2.000,16 € pro Kind und Jahr unter 18, 700,08 € ab 18). Neu ist die Aufteilung: Bei zwei Anspruchsberechtigten ist für Kinder ab 4 Jahren nur noch 75/25 oder 50/50 möglich. 100 % an eine Person gibt es weiterhin für Kinder unter 4 Jahren, bei erhöhter Familienbeihilfe oder wenn nur eine Person anspruchsberechtigt ist.</p></div></details>
+      <details class="more"><summary>Wie viel mehr netto bringt der Familienbonus pro Monat?</summary><div class="more-body"><p>Bis zu 166,68 € netto pro Monat für jedes Kind unter 18, ab 18 mit Familienbeihilfe bis zu 58,34 €. Voraussetzung ist, dass so viel Lohnsteuer anfällt.</p></div></details>
+      <details class="more"><summary>Bekomme ich monatlich 166,68 € und zusätzlich jährlich 2.000,16 €?</summary><div class="more-body"><p>Nein, es ist derselbe Betrag auf zwei Wegen: entweder jeden Monat über die Lohnverrechnung des Arbeitgebers oder gesamt beim Steuerausgleich (Formular L1k).</p></div></details>
+      <details class="more"><summary>Was passiert, wenn ich wenig Lohnsteuer zahle?</summary><div class="more-body"><p>Der Familienbonus Plus senkt die Steuer höchstens auf 0 € und wird nicht bar ausbezahlt. Für Alleinerziehende und Alleinverdiener mit niedrigem Einkommen kommt der Kindermehrbetrag in Frage.</p></div></details>
     </section>
 
-      <!-- Passende Rechner -->
-      <div class="related-tools" style="margin-top: 32px; padding: 24px; background: white; border-radius: 12px; border: 1px solid var(--border);">
-        <h3 style="margin-top: 0;">🔗 Passende Rechner</h3>
-        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
-          <li><a href="/finanzen/gehaltsrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Brutto-Netto Gehaltsrechner AT (inkl. Lohnsteuer-Prüfung)</a></li>
-          <li><a href="/familie/kinderbetreuungsgeld.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Kinderbetreuungsgeld Rechner Österreich</a></li>
-          <li><a href="/arbeitszeit/ueberstundenrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Überstundenrechner (2026 &amp; 2027)</a></li>
-          <li><a href="/finanzen/pendlerrechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">➔ Pendlerrechner Österreich (6 €/km Pendlereuro)</a></li>
+      <nav class="related calculator-card" aria-labelledby="relatedH">
+        <h2 id="relatedH">Passende Rechner</h2>
+        <ul>
+          <li><a href="/finanzen/gehaltsrechner.html">Brutto-Netto Gehaltsrechner AT (inkl. Lohnsteuer-Prüfung)<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="/familie/kinderbetreuungsgeld.html">Kinderbetreuungsgeld Rechner Österreich<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="/arbeitszeit/ueberstundenrechner.html">Überstundenrechner (2026 &amp; 2027)<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
+          <li><a href="/finanzen/pendlerrechner.html">Pendlerrechner Österreich (6 €/km Pendlereuro)<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a></li>
         </ul>
-      </div>
+      </nav>
 </div>
   </main>
+
+  <a class="net-bar" href="#result" data-mirror="resBig">Mehr netto/Monat <strong>-- €</strong><span class="net-bar-cta">Details<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></span></a>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -269,19 +247,23 @@
 
   <script src="/assets/js/ux-enhancements.js?v=1.0" defer></script>
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
-  <script src="/assets/js/core.js?v=3.1"></script>
+  <script src="/assets/js/core.js?v=3.2"></script>
   <script src="/assets/js/at-engine.js?v=1"></script>
   <script>
     'use strict';
 
     function calcBonus() {
-      const year = document.getElementById('fbYear').value;
+      const year = document.querySelector('input[name="fbYear"]:checked').value;
+      // 75/25 gibt es erst ab 2027
+      const split75 = document.querySelector('input[name="splitMode"][value="75"]');
+      split75.disabled = year === '2026';
+      if (split75.disabled && split75.checked) document.querySelector('input[name="splitMode"][value="50"]').checked = true;
       const u18 = Math.max(0, parseInt(document.getElementById('kidsUnder18').value, 10) || 0);
       const o18 = Math.max(0, parseInt(document.getElementById('kidsOver18').value, 10) || 0);
       const newbornMonth = parseInt(document.getElementById('newbornMonth').value, 10) || 0;
-      const splitPct = parseInt(document.getElementById('splitMode').value, 10) || 100;
+      const splitPct = parseInt(document.querySelector('input[name="splitMode"]:checked').value, 10);
       const grossInput = parseFloat(document.getElementById('grossCheck').value);
 
       const yearlyU18 = u18 * 2000.16;
@@ -301,51 +283,39 @@
       const taxBox = document.getElementById('taxLimitBox');
       const fmtEur = (n) => n.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
-      if (!isNaN(grossInput) && grossInput > 0) {
-        const yearMode = year === '2027' ? '2027-bestand' : '2026';
-        const pay = calcTaxes(grossInput, true, yearMode);
+      const hasGross = !isNaN(grossInput) && grossInput > 0;
+      const pay = hasGross ? calcTaxes(grossInput, true, year === '2027' ? '2027-bestand' : '2026') : null;
+      taxBox.className = 'note note-info';
+      taxBox.textContent = '';
+      if (yourYearlyMax === 0) {
+        taxBox.textContent = 'Gib mindestens ein Kind ein.';
+      } else if (!hasGross) {
+        taxBox.textContent = 'Trag dein Monatsbrutto ein. Der Bonus wirkt höchstens bis zur Höhe deiner Lohnsteuer.';
+      } else {
         const paidTaxYearly = pay.taxMonthly * 12;
         yourEffectiveYearly = Math.min(yourYearlyMax, paidTaxYearly);
-        if (yourYearlyMax === 0) {
-          taxBox.className = 'fb-note fb-note-info';
-          taxBox.innerHTML = 'Gib oben mindestens 1 Kind ein, um den Anspruch zu berechnen.';
-        } else if (paidTaxYearly >= yourYearlyMax) {
-          taxBox.className = 'fb-note fb-note-ok';
-          taxBox.innerHTML = `✅ <strong>Voller Bonus nutzbar:</strong> Bei ${fmtEur(grossInput)} Brutto zahlst du rund <strong>${fmtEur(paidTaxYearly)}</strong> laufende Lohnsteuer im Jahr (${year}) – dein Anteil wird zu 100 % ausgeschöpft.`;
-        } else if (paidTaxYearly > 0) {
-          taxBox.className = 'fb-note fb-note-warn';
-          taxBox.innerHTML = `⚠️ <strong>Steuerbremse greift:</strong> Dein Maximalanteil wäre ${fmtEur(yourYearlyMax)}, aber bei ${fmtEur(grossInput)} Brutto zahlst du nur rund <strong>${fmtEur(paidTaxYearly)}</strong> Lohnsteuer (${year}). Prüfe, ob eine Aufteilung (75/25 oder 50/50) beim besserverdienenden Partner oder der Kindermehrbetrag günstiger ist.`;
-        } else {
-          taxBox.className = 'fb-note fb-note-warn';
-          taxBox.innerHTML = `⚠️ <strong>Keine Lohnsteuer fällig:</strong> Bei ${fmtEur(grossInput)} Brutto fällt keine Lohnsteuer an. Ohne Lohnsteuer wirkt der Familienbonus nicht direkt (ggf. Kindermehrbetrag bis 700 €/Kind für Alleinverdiener/Alleinerziehende prüfen).`;
+        if (paidTaxYearly <= 0) {
+          taxBox.className = 'note note-warn';
+          taxBox.innerHTML = `<strong>Keine Lohnsteuer fällig:</strong> Bei ${fmtEur(grossInput)} brutto wirkt der Familienbonus nicht. Als Alleinverdiener oder Alleinerziehende den Kindermehrbetrag prüfen (bis 700 € pro Kind).`;
+        } else if (paidTaxYearly < yourYearlyMax) {
+          taxBox.className = 'note note-warn';
+          taxBox.innerHTML = `<strong>Deine Lohnsteuer reicht nicht ganz:</strong> Dein Anteil wäre ${fmtEur(yourYearlyMax)}, du zahlst aber nur rund ${fmtEur(paidTaxYearly)} im Jahr. Prüfe eine andere Aufteilung oder den Kindermehrbetrag.`;
         }
-      } else {
-        taxBox.className = 'fb-note fb-note-info';
-        taxBox.innerHTML = 'ℹ️ <strong>Steuerabsetzbetrag:</strong> Senkt nur tatsächlich gezahlte Lohnsteuer (nicht zusätzlich bar auszahlbar). Trag optional links dein Monatsbrutto ein, um deinen echten Betrag zu prüfen.';
       }
 
       const yourMonthly = yourEffectiveYearly / 12;
-
-      const nettoBox = document.getElementById('nettoBox');
-      if (!isNaN(grossInput) && grossInput > 0 && yourYearlyMax > 0) {
-        const pay = calcTaxes(grossInput, true, year === '2027' ? '2027-bestand' : '2026');
-        const withBonus = pay.netMonthly + Math.min(pay.taxMonthly, yourYearlyMax / 12);
-        nettoBox.style.display = 'block';
-        nettoBox.innerHTML = `💶 <strong>Netto pro Monat ${year}:</strong> ohne Familienbonus ${fmtEur(pay.netMonthly)}, mit deinem Anteil <strong>${fmtEur(withBonus)}</strong>.`;
-      } else {
-        nettoBox.style.display = 'none';
-      }
-      document.getElementById('resHeroLabel').textContent = splitPct === 100 ? 'Dein maximaler Steuerabzug (pro Jahr)' : `Dein ${splitPct}-%-Anteil pro Jahr`;
-      document.getElementById('resYearly').textContent = fmtEur(yourEffectiveYearly);
-      document.getElementById('resMonthly').textContent = `Entspricht Ø ${fmtEur(yourMonthly)} weniger Lohnsteuer pro Monat`;
-      document.getElementById('resMonthSplit').textContent = fmtEur(yourMonthly);
-      document.getElementById('resYearSplit').textContent = fmtEur(yourEffectiveYearly);
+      document.getElementById('resHeroLabel').textContent = newbornMonth > 0 ? 'Mehr netto pro Monat (im Schnitt)' : 'Mehr netto pro Monat';
+      document.getElementById('resBig').textContent = '+' + fmtEur(yourMonthly);
+      document.getElementById('resSub').textContent = (hasGross ? `Netto ${fmtEur(pay.netMonthly + yourMonthly)} statt ${fmtEur(pay.netMonthly)} · ` : '') + `${fmtEur(yourEffectiveYearly)} im Jahr`;
+      document.getElementById('resHow').textContent = yourYearlyMax > 0
+        ? `Entweder jeden Monat über deinen Arbeitgeber (Formular ${year === '2027' ? 'E 33' : 'E 30'}) oder einmal im Jahr beim Steuerausgleich (Formular L1k).`
+        : '';
 
       const splitHint = document.getElementById('splitHint');
       if (year === '2027' && splitPct === 100) {
-        splitHint.innerHTML = '⚠️ <strong>Hinweis ab 2027:</strong> 100 % alleine geht nur, wenn das Kind (oder ein anderes Kind im Haushalt) unter 4 ist, erhöhte Familienbeihilfe bezogen wird oder es nur einen Anspruch gibt. Sonst 75/25 oder 50/50 wählen.';
+        splitHint.innerHTML = '<strong>Hinweis ab 2027:</strong> 100 % alleine geht nur, wenn das Kind (oder ein anderes Kind im Haushalt) unter 4 ist, erhöhte Familienbeihilfe bezogen wird oder es nur einen Anspruch gibt. Sonst 75/25 oder 50/50 wählen.';
       } else {
-        splitHint.innerHTML = 'Ab 2027 bei zwei Anspruchsberechtigten und Kindern ab 4 Jahren: 75/25 oder 50/50. 100 % nur, wenn das Kind (oder ein anderes Kind im Haushalt) unter 4 ist, erhöhte Familienbeihilfe bezogen wird oder es nur einen Anspruch gibt.';
+        splitHint.textContent = year === '2027' ? 'Ab 2027 bei zwei Anspruchsberechtigten und Kindern ab 4: nur 75/25 oder 50/50.' : '2026 geht nur 100 % oder 50/50.';
       }
 
       const partnerEl = document.getElementById('partnerSplit');
@@ -353,7 +323,7 @@
         const partnerPct = 100 - splitPct;
         const partnerYearly = fullFamilyYearly * (partnerPct / 100);
         partnerEl.style.display = 'block';
-        partnerEl.innerHTML = `👥 <strong>Aufteilung (${splitPct}/${partnerPct} · ${year}):</strong> Dein Anteil max. <strong>${fmtEur(yourYearlyMax)}/Jahr</strong> · Zweiter Elternteil (${partnerPct} %) max. <strong>${fmtEur(partnerYearly)}/Jahr</strong> (zusammen ${fmtEur(fullFamilyYearly)}).`;
+        partnerEl.innerHTML = `<strong>Aufteilung (${splitPct}/${partnerPct} · ${year}):</strong> Dein Anteil max. <strong>${fmtEur(yourYearlyMax)}/Jahr</strong> · Zweiter Elternteil (${partnerPct} %) max. <strong>${fmtEur(partnerYearly)}/Jahr</strong> (zusammen ${fmtEur(fullFamilyYearly)}).`;
       } else {
         partnerEl.style.display = 'none';
       }
@@ -375,20 +345,7 @@
     ['kidsUnder18', 'kidsOver18', 'grossCheck'].forEach((id) => {
       document.getElementById(id).addEventListener('input', calcBonus);
     });
-    ['fbYear', 'newbornMonth', 'splitMode'].forEach((id) => {
-      document.getElementById(id).addEventListener('change', calcBonus);
-    });
-
-    document.querySelectorAll('.quick-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const input = document.getElementById(chip.dataset.target);
-        if (!input) return;
-        input.value = chip.dataset.val;
-        chip.parentElement.querySelectorAll('.quick-chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        calcBonus();
-      });
-    });
+    document.querySelectorAll('input[type="radio"], #newbornMonth').forEach((el) => el.addEventListener('change', calcBonus));
 
     document.addEventListener('DOMContentLoaded', calcBonus);
     calcBonus();

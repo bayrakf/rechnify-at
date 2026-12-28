@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teilzeitrechner Österreich 2027: Netto | rechnify.at</title>
   <meta name="description" content="Wie viel netto bleibt bei 30, 25, 20 oder 15 Stunden? Teilzeitrechner Österreich 2027 mit Lohnsteuer, SV und 13./14. Gehalt. Gratis." />
@@ -54,26 +56,33 @@
   <link rel="stylesheet" href="/assets/css/global.css?v=3.1" />
   <link rel="stylesheet" href="/assets/css/ux-enhancements.css?v=1.0" />
   <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.1" />
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
 </head>
-<body>
+<body class="v2">
 
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
-        <picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture>
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
         <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
       <nav class="site-nav" id="siteNav">
         <a href="/">Start</a>
-        <a href="/#finanzen">Finanzen</a>
-        <a href="/#arbeitszeit" class="active">Arbeitszeit</a>
+        <a href="/finanzen/">Finanzen</a>
+        <a href="/arbeitszeit/" class="active">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
       <div class="header-actions">
         <div class="country-toggle-group" id="countryToggleGroup">
-          <button class="country-pill active" data-country="at" title="Österreich" type="button">🇦🇹 AT</button>
-          <button class="country-pill " data-country="de" title="Deutschland" type="button">🇩🇪 DE</button>
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
         </div>
-        <button class="btn-icon" id="darkModeToggle" aria-label="Dunkelmodus aktivieren" type="button">🌙</button>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
         <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -96,7 +105,6 @@
         
         <div class="cockpit-header">
           <div class="cockpit-header-main">
-            <span style="font-size: 1.6rem; line-height: 1;">⏰</span>
             <div>
               <h1>Teilzeitrechner Österreich 2027</h1>
               <p>Wie viel Gehalt bleibt dir bei Teilzeit? Berechne dein neues Netto und den echten Stundenverlust.</p>
@@ -176,8 +184,8 @@
             </div>
 
             <div class="seo-crosslink" style="margin-top: 4px; padding: 14px 16px; text-align: center;">
-              <p style="margin: 0 0 6px; font-size: 0.88rem; color: var(--color-ink-2);">💡 <strong>Tipp:</strong> Exakte Lohnsteuer- &amp; SV-Abzüge für dein neues Gehalt berechnen? <a href="/finanzen/gehaltsrechner.html" style="font-weight: 600; color: var(--color-accent);">Zum Gehaltsrechner ➔</a></p>
-              <p style="margin: 0; font-size: 0.82rem; color: var(--color-ink-3);">Oder Stundenlohn berechnen: <a href="/arbeitszeit/stundenlohn-rechner.html" style="color: var(--color-accent);">Zum Stundenlohnrechner ➔</a></p>
+              <p style="margin: 0 0 6px; font-size: 0.88rem; color: var(--color-ink-2);"><strong>Tipp:</strong> Exakte Lohnsteuer- &amp; SV-Abzüge für dein neues Gehalt berechnen? <a href="/finanzen/gehaltsrechner.html" style="font-weight: 600; color: var(--color-accent);">Zum Gehaltsrechner</a></p>
+              <p style="margin: 0; font-size: 0.82rem; color: var(--color-ink-3);">Oder Stundenlohn berechnen: <a href="/arbeitszeit/stundenlohn-rechner.html" style="color: var(--color-accent);">Zum Stundenlohnrechner</a></p>
             </div>
           </div>
         </div>
@@ -242,6 +250,8 @@
 
   </main>
 
+  <a class="net-bar" href="#resNettoNeu" data-mirror="resNettoNeu">Neues Netto <strong>--</strong><span class="net-bar-cta">Details<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></span></a>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-bottom">
@@ -255,7 +265,7 @@
   </footer>
 
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
   <script src="/assets/js/at-engine.js?v=1"></script>

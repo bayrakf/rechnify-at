@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leasingrechner Österreich 2026 – Rate | rechnify.at</title>
   <meta name="description" content="Kostenloser Leasingrechner für Österreich. Berechne deine monatliche Leasingrate, Gesamtkosten und Zinsen für dein neues Auto." />
@@ -89,26 +91,34 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
   }
   </script>
+  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
 </head>
-<body>
+<body class="v2">
 
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
-        <picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture>
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
         <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
       <nav class="site-nav" id="siteNav">
-        <a href="/">🏠 Start</a>
-        <a href="/arbeitszeit/">⏰ Arbeitszeit</a>
-        <a href="/finanzen/gehaltsrechner.html">💰 Finanzen</a>
+        <a href="/">Start</a>
+        <a href="/finanzen/" class="active">Finanzen</a>
+        <a href="/arbeitszeit/">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
       <div class="header-actions">
         <div class="country-toggle-group" id="countryToggleGroup">
-          <button class="country-pill active" data-country="at" title="Österreich" type="button">🇦🇹 AT</button>
-          <button class="country-pill " data-country="de" title="Deutschland" type="button">🇩🇪 DE</button>
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
         </div>
-        <button class="btn-icon" id="darkModeToggle" aria-label="Dunkelmodus aktivieren" type="button">🌙</button>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
         <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -180,7 +190,7 @@
               <p class="compare-blurb">Du zahlst den vollen Preis sofort. Keine Zinsen — aber viel Geld auf einmal weg. Auto gehört dir.</p>
               <div class="compare-row"><span>Zahlung jetzt</span><strong id="barTotal">—</strong></div>
               <div class="compare-row"><span>Monatliche Rate</span><span id="barMonat">0 €</span></div>
-              <div class="compare-row"><span>Am Ende</span><span id="barEnd">Eigentum ✓</span></div>
+              <div class="compare-row"><span>Am Ende</span><span id="barEnd">Eigentum</span></div>
             </div>
             <div class="compare-col" id="colKred">
               <h4>Kreditkauf</h4>
@@ -188,7 +198,7 @@
               <div class="compare-row"><span>Kreditbetrag</span><span id="kredSumme">—</span></div>
               <div class="compare-row"><span>bei <span id="kredZinsLabel">—</span> % p.a.</span><strong id="kredMonat">—</strong></div>
               <div class="compare-row"><span>Gesamt (Anz. + Raten)</span><strong id="kredTotal">—</strong></div>
-              <div class="compare-row"><span>Am Ende</span><span id="kredEnd">Eigentum ✓</span></div>
+              <div class="compare-row"><span>Am Ende</span><span id="kredEnd">Eigentum</span></div>
             </div>
             <div class="compare-col" id="colLease">
               <h4>Leasing</h4>
@@ -209,7 +219,7 @@
         </div>
 
         <div class="seo-crosslink" style="margin-top: 20px; padding: 15px; background: var(--color-paper-2); border-radius: 10px; border: 1px dashed var(--color-primary); text-align: center;">
-            <p style="margin: 0;">💡 <strong>Tipp:</strong> <a id="kreditDeepLink" href="/finanzen/kreditrechner.html" style="font-weight: bold; color: var(--color-primary);">Diesen Kreditkauf im Kreditrechner mit Tilgungsplan öffnen ➔</a></p>
+            <p style="margin: 0;"><strong>Tipp:</strong> <a id="kreditDeepLink" href="/finanzen/kreditrechner.html" style="font-weight: bold; color: var(--color-primary);">Diesen Kreditkauf im Kreditrechner mit Tilgungsplan öffnen</a></p>
         </div>
 
 </div>
@@ -240,7 +250,7 @@
       <div class="footer-bottom">
         <span class="footer-copy">© 2026 rechnify.at</span>
         <nav class="footer-legal-links">
-          <a href="/impressum.html">Impressum</a>
+          <a href="/finanzen/gehaltsrechner.html">Gehaltsrechner</a><a href="/impressum.html">Impressum</a>
           <a href="/datenschutz.html">Datenschutzerklärung</a>
         </nav>
       </div>
@@ -248,7 +258,7 @@
   </footer>
 
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
   <script src="/assets/js/calc-tools.js"></script>

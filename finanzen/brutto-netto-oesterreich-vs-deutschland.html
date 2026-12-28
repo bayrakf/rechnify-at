@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brutto-Netto Österreich vs Deutschland 2026 | rechnify.at</title>
   <meta name="description" content="Brutto-Netto Vergleich Österreich vs Deutschland 2026: 13./14. Gehalt, Sozialversicherung, Lohnsteuer und Netto-Unterschiede im Überblick." />
@@ -69,19 +71,37 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
 </head>
-<body>
+<body class="v2">
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
-        <picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture>
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
         <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
-      <nav class="site-nav" id="siteNav" aria-label="Hauptnavigation">
-        <a href="/#finanzen">Finanzen</a>
-        <a href="/#arbeitszeit">Arbeitszeit</a>
+      <nav class="site-nav" id="siteNav">
+        <a href="/">Start</a>
+        <a href="/finanzen/" class="active">Finanzen</a>
+        <a href="/arbeitszeit/">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
-      <button class="btn-icon" id="darkModeToggle" aria-label="Dunkelmodus umschalten">🌙</button>
+      <div class="header-actions">
+        <div class="country-toggle-group" id="countryToggleGroup">
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
+        </div>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
+        <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -156,7 +176,7 @@
   </footer>
   <script src="/assets/js/site-config.js"></script>
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
 </body>

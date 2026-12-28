@@ -2,6 +2,8 @@
 <html lang="de-AT">
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fenstertage 2027 Österreich: Urlaub planen | rechnify.at</title>
   <meta name="description" content="Alle Feiertage und Fenstertage 2027 in Österreich mit Wochentag: So holst du mit wenigen Urlaubstagen lange Wochenenden. Mit ICS-Export." />
@@ -79,34 +81,42 @@
     .bridge-overview { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-rule); }
     .bridge-overview h3 { margin: 0 0 12px; color: var(--color-primary); font-size: 1rem; }
     .bridge-date-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .bridge-date-chip { font-size: 0.85rem; padding: 4px 10px; border-radius: 6px; background: #fee2e2; border: 1px solid #fecaca; }
-    .bridge-date-chip.holiday { background: #dbeafe; border-color: #93c5fd; }
+    .bridge-date-chip { font-size: 0.85rem; padding: 4px 10px; border-radius: 6px; background: var(--color-danger-bg); border: 1px solid var(--color-danger); }
+    .bridge-date-chip.holiday { background: var(--color-info-bg); border-color: #93c5fd; }
     .month-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
     .month-cell { font-size: 0.75rem; border: 1px solid var(--color-rule); border-radius: 8px; padding: 8px; }
     .month-cell strong { display: block; margin-bottom: 4px; font-size: 0.8rem; }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fenstertage-Planer", "description": "Nutze Fenstertage clever! Finde heraus, wie du in (Österreich) mit minimalen Urlaubstagen die meiste freie Zeit herausholst.", "url": "https://rechnify.at/arbeitszeit/brueckentage-planer.html", "operatingSystem": "All", "applicationCategory": "BusinessApplication", "browserRequirements": "Requires JavaScript. Requires HTML5.", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "EUR"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://rechnify.at/"}, {"@type": "ListItem", "position": 2, "name": "Arbeitszeit", "item": "https://rechnify.at/arbeitszeit/"}, {"@type": "ListItem", "position": 3, "name": "Fenstertage-Planer", "item": "https://rechnify.at/arbeitszeit/brueckentage-planer.html"}]}</script>
+  <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
+  <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
 </head>
-<body>
+<body class="v2">
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="site-logo">
-        <picture><source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg" alt="rechnify Logo" width="36" height="36" decoding="async" /></picture>
+      <a href="/" class="site-logo" aria-label="rechnify.at – Startseite">
+        <picture>
+          <source srcset="/assets/images/logo-72.webp" type="image/webp" /><img src="/assets/images/logo-72.jpg"
+            alt="rechnify Logo" width="36" height="36" decoding="async" />
+        </picture>
         <span class="site-logo-text">rechnify<span>.at</span></span>
       </a>
       <nav class="site-nav" id="siteNav">
-        <a href="/">🏠 Start</a>
-        <a href="/arbeitszeit/">⏰ Arbeitszeit</a>
-        <a href="/finanzen/gehaltsrechner.html">💰 Finanzen</a>
+        <a href="/">Start</a>
+        <a href="/finanzen/">Finanzen</a>
+        <a href="/arbeitszeit/" class="active">Arbeitszeit</a>
+        <a href="/familie/">Familie</a>
+        <a href="/mathematik/">Mathematik</a>
+        <a href="/alltag/">Alltag</a>
       </nav>
       <div class="header-actions">
         <div class="country-toggle-group" id="countryToggleGroup">
-          <button class="country-pill active" data-country="at" title="Österreich" type="button">🇦🇹 AT</button>
-          <button class="country-pill " data-country="de" title="Deutschland" type="button">🇩🇪 DE</button>
+          <button class="country-pill active" data-country="at" title="Österreich" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-at"/></svg>AT</button>
+          <button class="country-pill" data-country="de" title="Deutschland" type="button"><svg class="flag" width="18" height="12" aria-hidden="true"><use href="/assets/icons.svg#flag-de"/></svg>DE</button>
         </div>
-        <button class="btn-icon" id="darkModeToggle" aria-label="Dunkelmodus aktivieren" type="button">🌙</button>
+        <button class="btn-icon" id="darkModeToggle" type="button"><span class="if-light"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-moon"/></svg><span class="visually-hidden">Dunkles Design</span></span><span class="if-dark"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#i-sun"/></svg><span class="visually-hidden">Helles Design</span></span></button>
         <button class="btn-icon hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false" type="button">
           <span></span><span></span><span></span>
         </button>
@@ -193,7 +203,7 @@
       <div class="footer-bottom">
         <span class="footer-copy">© 2026 rechnify.at</span>
         <nav class="footer-legal-links">
-          <a href="/impressum.html">Impressum</a>
+          <a href="/finanzen/gehaltsrechner.html">Gehaltsrechner</a><a href="/impressum.html">Impressum</a>
           <a href="/datenschutz.html">Datenschutzerklärung</a>
         </nav>
       </div>
@@ -201,7 +211,7 @@
   </footer>
 
   <script src="/assets/js/analytics.js?v=3.1"></script>
-  <script src="/assets/js/ui.js?v=3.1"></script>
+  <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
   <script src="/assets/js/calc-tools.js"></script>
@@ -302,16 +312,16 @@
                     <div class="bridge-card">
                         <h3>Langes Wochenende: ${h.name}</h3>
                         <div class="bridge-stats">
-                            <div class="bridge-stat-box" style="border-color:#fca5a5; background: #fee2e2;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-danger); background: var(--color-danger-bg);">
                                 ${0} Urlaubstage <span>einreichen</span>
                             </div>
-                            <div class="bridge-stat-box" style="border-color:#86efac; background: #dcfce7;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-success); background: var(--color-success-bg);">
                                 ${3} freie Tage <span>am Stück genießen</span>
                             </div>
                         </div>
                         <div class="bridge-dates">
-                            🏝️ Frei von <strong>${formatD(freeStart)} bis ${formatD(freeEnd)}</strong><br>
-                            👉 Feiertag fällt auf einen ${dayOfWeek === 1 ? 'Montag' : 'Freitag'}!
+                            Frei von <strong>${formatD(freeStart)} bis ${formatD(freeEnd)}</strong><br>
+                            Feiertag fällt auf einen ${dayOfWeek === 1 ? 'Montag' : 'Freitag'}!
                         </div>
                     </div>`;
                 }
@@ -327,16 +337,16 @@
                     <div class="bridge-card">
                         <h3>Klassischer Fenstertag: ${h.name}</h3>
                         <div class="bridge-stats">
-                            <div class="bridge-stat-box" style="border-color:#fca5a5; background: #fee2e2;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-danger); background: var(--color-danger-bg);">
                                 ${1} Urlaubstag <span>einreichen</span>
                             </div>
-                            <div class="bridge-stat-box" style="border-color:#86efac; background: #dcfce7;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-success); background: var(--color-success-bg);">
                                 ${4} freie Tage <span>am Stück genießen</span>
                             </div>
                         </div>
                         <div class="bridge-dates">
-                            🏝️ Frei von <strong>${formatD(freeStart)} bis ${formatD(freeEnd)}</strong><br>
-                            👉 Nimm frei am: ${formatD(takeOffDate)}
+                            Frei von <strong>${formatD(freeStart)} bis ${formatD(freeEnd)}</strong><br>
+                            Nimm frei am: ${formatD(takeOffDate)}
                         </div>
                     </div>`;
                 }
@@ -350,16 +360,16 @@
                     <div class="bridge-card">
                         <h3>Wochenmitte-Hack: ${h.name}</h3>
                         <div class="bridge-stats">
-                            <div class="bridge-stat-box" style="border-color:#fca5a5; background: #fee2e2;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-danger); background: var(--color-danger-bg);">
                                 ${2} Urlaubstage <span>einreichen</span>
                             </div>
-                            <div class="bridge-stat-box" style="border-color:#86efac; background: #dcfce7;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-success); background: var(--color-success-bg);">
                                 ${5} freie Tage <span>am Stück genießen</span>
                             </div>
                         </div>
                         <div class="bridge-dates">
-                            🏝️ Frei von <strong>${formatD(addDays(h.date, -2))} bis ${formatD(addDays(h.date, 2))}</strong> (inkl. ein Wochenende)<br>
-                            👉 Nimm 2 Tage frei: Mo+Di <strong>oder</strong> Do+Fr
+                            Frei von <strong>${formatD(addDays(h.date, -2))} bis ${formatD(addDays(h.date, 2))}</strong> (inkl. ein Wochenende)<br>
+                            Nimm 2 Tage frei: Mo+Di <strong>oder</strong> Do+Fr
                         </div>
                     </div>`;
                 }
@@ -371,16 +381,16 @@
                     <div class="bridge-card">
                         <h3>Oster-Spezial</h3>
                         <div class="bridge-stats">
-                            <div class="bridge-stat-box" style="border-color:#fca5a5; background: #fee2e2;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-danger); background: var(--color-danger-bg);">
                                 ${4} Urlaubstage <span>einreichen</span>
                             </div>
-                            <div class="bridge-stat-box" style="border-color:#86efac; background: #dcfce7;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-success); background: var(--color-success-bg);">
                                 ${9} freie Tage <span>am Stück genießen</span>
                             </div>
                         </div>
                         <div class="bridge-dates">
-                            🏝️ Frei von Samstag bis Sonntag der Folgewoche.<br>
-                            👉 Nimm frei: Di-Fr nach Ostermontag
+                            Frei von Samstag bis Sonntag der Folgewoche.<br>
+                            Nimm frei: Di-Fr nach Ostermontag
                         </div>
                     </div>`;
                 }
@@ -391,10 +401,10 @@
                     <div class="bridge-card">
                         <h3>Weihnachten & Silvester</h3>
                         <div class="bridge-stats">
-                            <div class="bridge-stat-box" style="border-color:#fca5a5; background: #fee2e2;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-danger); background: var(--color-danger-bg);">
                                 Urlaub <span>rund um die Feiertage</span>
                             </div>
-                            <div class="bridge-stat-box" style="border-color:#86efac; background: #dcfce7;">
+                            <div class="bridge-stat-box" style="border-color:var(--color-success); background: var(--color-success-bg);">
                                 Max. Ausbeute <span>mit wenig Tagen</span>
                             </div>
                         </div>
