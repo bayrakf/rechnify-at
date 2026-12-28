@@ -1,0 +1,77 @@
+/* Rechner-Vorlage v2: greift nur auf Seiten mit <body class="v2">. */
+
+.v2 .site-main { padding-top: var(--space-sm); }
+.v2 .calculator-container.cockpit-layout { margin: 0 auto var(--space-lg); }
+.v2 .cockpit-header { display: block; padding: var(--space-sm) var(--space-md); }
+.v2 .cockpit-header h1 { font-size: 1.3rem; line-height: 1.25; }
+.v2 .cockpit-grid { padding: var(--space-md); gap: var(--space-md); }
+@media (min-width: 960px) { .v2 .cockpit-grid { grid-template-columns: 340px 1fr; gap: var(--space-lg); } }
+
+/* ── Felder ── */
+.v2 .field { border: 0; margin: 0 0 var(--space-xs); padding: 0; min-width: 0; }
+.v2 .field > label, .v2 .field > legend {
+  display: block; padding: 0; margin: 0 0 6px;
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-ink);
+}
+.v2 .field input[type="number"], .v2 .field select { min-height: 48px; font-size: 1rem; }
+.v2 .field .input-with-suffix input { font-size: 1.15rem; font-weight: 600; }
+.v2 .hint { display: block; margin-top: 6px; font-size: 0.8rem; line-height: 1.4; color: var(--color-ink-2); }
+
+/* Auswahl mit 2 bis 4 Optionen: native Radios, als Leiste gestaltet */
+.v2 .segmented {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  padding: 4px; border-radius: var(--radius-xl); background: var(--color-paper-3);
+}
+.v2 .segmented label { position: relative; margin: 0; cursor: pointer; }
+.v2 .segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.v2 .segmented span {
+  display: flex; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: var(--radius-md); font-size: var(--text-base); font-weight: 600; color: var(--color-ink-2);
+}
+.v2 .segmented input:checked + span { background: var(--color-paper); color: var(--color-accent); box-shadow: var(--shadow-sm); }
+.v2 .segmented input:disabled + span { opacity: 0.4; cursor: not-allowed; }
+.v2 .segmented input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+
+/* Zähler: − Zahl + */
+.v2 .stepper { display: grid; grid-template-columns: 48px 1fr 48px; gap: 8px; }
+.v2 .stepper input { text-align: center; font-weight: 600; appearance: textfield; }
+.v2 .stepper input::-webkit-inner-spin-button { display: none; }
+.v2 .stepper button {
+  min-height: 48px; padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-input);
+  background: var(--color-paper); color: var(--color-accent); font-size: 1.4rem; line-height: 1;
+}
+.v2 .stepper button:hover { background: var(--color-accent-s); color: var(--color-accent); }
+
+/* Aufklapper für seltene Angaben und Erklärungen */
+.v2 .more { border-top: 1px solid var(--color-rule); }
+.v2 .more > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xs);
+  min-height: 48px; padding: 8px 0; cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent);
+  list-style: none;
+}
+.v2 .more > summary::-webkit-details-marker { display: none; }
+.v2 .more > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 4px; }
+.v2 .more[open] > summary::after { transform: rotate(-135deg); }
+.v2 .more-body { padding: 0 0 var(--space-sm); font-size: var(--text-sm); }
+.v2 .more-body ul { margin: 0; padding-left: 1.2rem; }
+
+/* von tools.js eingefügtes "Wie gerechnet?" wie die anderen Aufklapper */
+.v2 .calc-explain { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--color-rule); border-radius: 0; background: none; }
+.v2 .calc-explain summary { min-height: 48px; display: flex; align-items: center; font-size: var(--text-sm); color: var(--color-accent); }
+.v2 .calc-explain p { font-size: var(--text-sm); }
+
+/* ── Ergebnis ── */
+.v2 .hero-net-card { margin: 0; }
+.v2 .result-line { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+.v2 .note { padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-md); font-size: var(--text-sm); line-height: 1.45; }
+.v2 .note-info { background: var(--color-paper-2); border: 1px solid var(--color-rule); color: var(--color-ink-2); }
+.v2 .note-warn { background: var(--color-warning-bg); border: 1px solid var(--color-warning); color: var(--color-ink); }
+.v2 .note:empty { display: none; }
+
+/* ── Text unter dem Rechner ── */
+.v2 .content-section { max-width: 1040px; margin: var(--space-md) auto 0; }
+.v2 .content-section th[scope="row"] { position: sticky; left: 0; background: var(--color-paper-2); }
+.v2 .related { max-width: 1040px; margin: var(--space-md) auto 0; padding: var(--space-sm) var(--space-md); }
+.v2 .related h2 { font-size: var(--text-md); margin-bottom: var(--space-2xs); }
+.v2 .related ul { list-style: none; margin: 0; padding: 0; }
+.v2 .related a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; border-top: 1px solid var(--color-rule); text-decoration: none; font-weight: 500; }

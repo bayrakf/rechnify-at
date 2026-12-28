@@ -97,8 +97,17 @@ function initNetBar() {
   const sync = () => { out.textContent = src.textContent; };
   sync();
   new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
-  new IntersectionObserver(([e]) => bar.classList.toggle('is-visible', !e.isIntersecting)).observe(card);
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-visible', e.intersectionRatio < 0.6), { threshold: 0.6 }).observe(card);
 }
+
+// Zähler (− Zahl +): natives stepUp/stepDown, meldet sich wie eine Eingabe.
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-stepper]');
+  if (!btn) return;
+  const input = btn.parentElement.querySelector('input');
+  if (btn.dataset.stepper === '1') input.stepUp(); else input.stepDown();
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
 
 function initMobileNav() {
   const hamburger = document.getElementById('hamburger');
