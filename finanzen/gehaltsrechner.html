@@ -6,21 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
-  <title>Brutto Netto Rechner Österreich 2026 | rechnify.at</title>
+  <title>Brutto Netto Rechner 2027 Österreich | rechnify.at</title>
   <meta name="description"
-    content="Brutto-Netto-Rechner für Österreich. Berechne dein Nettoeinkommen, Sozialversicherung und Lohnsteuer für Angestellte und Arbeiter (inkl. 13./14. Gehalt)." />
+    content="Brutto-Netto-Rechner Österreich 2027: Netto nach neuem Lohnsteuertarif und SV-Werten, inkl. 13./14. Gehalt und Vergleich zu 2026. Gratis." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Brutto-Netto-Rechner Österreich – Gehaltsrechner | rechnify.at" />
+  <meta property="og:title" content="Brutto Netto Rechner 2027 Österreich | rechnify.at" />
   <meta property="og:description"
-    content="Brutto-Netto-Rechner für Österreich. Berechne dein Nettoeinkommen, Sozialversicherung und Lohnsteuer für Angestellte und Arbeiter (inkl. 13./14. Gehalt)." />
+    content="Brutto-Netto-Rechner Österreich 2027: Netto nach neuem Lohnsteuertarif und SV-Werten, inkl. 13./14. Gehalt und Vergleich zu 2026. Gratis." />
   <meta property="og:url" content="https://rechnify.at/finanzen/gehaltsrechner.html" />
   <meta property="og:locale" content="de_AT" />
   <meta property="og:locale:alternate" content="de_DE" />
   <meta property="og:site_name" content="rechnify.at" />
 
   <meta property="og:image" content="https://rechnify.at/assets/images/og/gehaltsrechner-at.png" />
-  <meta property="og:image:alt" content="Brutto-Netto-Rechner Österreich 2026" />
+  <meta property="og:image:alt" content="Brutto-Netto-Rechner Österreich 2027" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://rechnify.at/assets/images/og/gehaltsrechner-at.png" />
   <link rel="canonical" href="https://rechnify.at/finanzen/gehaltsrechner.html" />
@@ -93,14 +93,14 @@
       "name": "Wie hoch ist der Sozialversicherungsbeitrag für Arbeitnehmer in Österreich?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der reguläre Sozialversicherungsbeitrag für Angestellte und Arbeiter beträgt 18,07% des Bruttogehalts, gedeckelt bis zur Höchstbeitragsgrundlage (6.930 € pro Monat im Jahr 2026). Bis 2.630 € Monatsbrutto ist er niedriger, weil der Anteil zur Arbeitslosenversicherung gestaffelt ist (0 bis 2,95 %)."
+        "text": "Der reguläre Sozialversicherungsbeitrag für Angestellte und Arbeiter beträgt 18,07% des Bruttogehalts, gedeckelt bis zur Höchstbeitragsgrundlage (2027: 7.410 € pro Monat, 2026: 6.930 €). Bis 2.751 € Monatsbrutto (bestehendes Dienstverhältnis 2027; 2026: 2.630 €) ist er niedriger, weil der Anteil zur Arbeitslosenversicherung gestaffelt ist (0 bis 2,95 %)."
       }
     }, {
       "@type": "Question",
       "name": "Wie hoch ist die Höchstbeitragsgrundlage in Österreich?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Im Jahr 2026 liegt die Höchstbeitragsgrundlage bei 6.930 € monatlich (83.160 € jährlich). Einkommensanteile über dieser Grenze sind beitragsfrei in der Sozialversicherung."
+        "text": "Im Jahr 2027 liegt die Höchstbeitragsgrundlage bei 7.410 € monatlich (2026: 6.930 €). Einkommensanteile über dieser Grenze sind beitragsfrei in der Sozialversicherung."
       }
     }, {
       "@type": "Question",
@@ -191,7 +191,7 @@
           <div class="cockpit-header-main">
             <span class="cockpit-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#i-wallet"/></svg></span>
             <div>
-              <h1>Brutto Netto Rechner Österreich 2026</h1>
+              <h1>Brutto Netto Rechner Österreich 2027</h1>
               <p>Berechne dein exaktes Netto-Gehalt (Angestellte &amp; Arbeiter) inkl. 13. &amp; 14. Gehalt für Österreich.</p>
             </div>
           </div>
@@ -236,9 +236,9 @@
             <div class="input-field">
               <label class="input-label" for="calcYear">Tarifjahr</label>
               <select id="calcYear">
-                <option value="2026" selected>2026 (aktuell)</option>
-                <option value="2027-bestand">2027 (ab 01.01. – bestehendes Dienstverhältnis)</option>
-                <option value="2027-neu">2027 (ab 01.01. – Neueintritt ab 2027)</option>
+                <option value="2027-bestand" selected>2027 (bestehendes Dienstverhältnis)</option>
+                <option value="2027-neu">2027 (Neueintritt ab 01.01.2027)</option>
+                <option value="2026">2026</option>
               </select>
             </div>
 
@@ -396,7 +396,7 @@
               <div id="shareToast" class="share-toast" role="status" hidden>Link kopiert!</div>
               <div class="sub-link-wrap">
                 Arbeitszeit reduzieren? <a href="/arbeitszeit/teilzeitrechner.html">Teilzeitrechner nutzen<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a><br>
-                Verdienst du genug? <a href="/blog/mindestlohn-oesterreich-2026.html">KV-Mindestlohn 2026<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> · <a href="/finanzen/gehaltserhoehung-rechner.html">Gehaltserhöhung<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> · <a href="/finanzen/pensionsrechner.html">Pension AT<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> · <a href="/finanzen/abfertigungsrechner.html">Abfertigung<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+                Verdienst du genug? <a href="/blog/mindestlohn-oesterreich-2026.html">KV-Mindestlohn 2027<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> · <a href="/finanzen/gehaltserhoehung-rechner.html">Gehaltserhöhung<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> · <a href="/finanzen/pensionsrechner.html">Pension AT<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a> · <a href="/finanzen/abfertigungsrechner.html">Abfertigung<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
               </div>
             </div>
 
@@ -405,7 +405,7 @@
 
         <!-- 4. Collapsible Legal Footnote Drawer -->
         <details class="calc-legal-drawer">
-          <summary><svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-scale"/></svg>Berechnungsgrundlagen &amp; gesetzliche Werte 2026 anzeigen</summary>
+          <summary><svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-scale"/></svg>Berechnungsgrundlagen &amp; gesetzliche Werte 2027 &amp; 2026 anzeigen</summary>
           <div class="legal-drawer-content">
             Dieser Rechner nutzt die offiziellen Lohnsteuertarife und SV-Sätze für <strong>2026</strong> (VAB 496 €, HBGL 6.930 €) sowie <strong>2027</strong> (Tarifstufen +2,27 %, VAB 508 €, HBGL 7.410 €, AV-Staffelung mit Übergangsregelung Bestand vs. Neueintritt). Geringfügigkeitsgrenze bleibt 551,10 €. Sonderfälle (Pendlerpauschale, Familienbonus Plus) bleiben unberücksichtigt.
           </div>
@@ -504,168 +504,9 @@
   <script src="/assets/js/ui.js?v=3.2"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.2"></script>
+  <script src="/assets/js/at-engine.js?v=1"></script>
   <script>
     'use strict';
-
-    /* ═══════════════════════════════════════════════════════════════
-       Brutto-Netto Österreich 2026
-       Amtliche Quellen:
-        - SV-Werte + AV-Staffelung: sozialversicherung.gv.at (Stand 01.01.2026)
-        - Tarifstufen / VAB: BMF, Paragraf 33 EStG
-        - Sonderzahlungen (Freibetrag 620, Freigrenze 2.615): WKO, Paragraf 67 EStG
-       ═══════════════════════════════════════════════════════════════ */
-    const AT2026 = {
-      bbgMonthly: 6930,      // Hoechstbeitragsgrundlage monatlich
-      vabYearly: 496,       // Verkehrsabsetzbetrag
-      szFreibetrag: 620,       // Paragraf 67 Abs 1 Freibetrag
-      szFreigrenze: 2615,      // Paragraf 67 Abs 1 Freigrenze (Bagatellgrenze) 2026
-      // Versichertenanteile ohne Arbeitslosenversicherung:
-      svLaufendBase: 0.1512,   // KV 3,87 + PV 10,25 + AK 0,50 + WF 0,50
-      svSonderBase: 0.1412,   // KV 3,87 + PV 10,25 (AK + WF entfallen bei SZ)
-      // Progressiver Tarif: [Obergrenze, Satz]
-      brackets: [
-        [13539, 0.00],
-        [21992, 0.20],
-        [36458, 0.30],
-        [70365, 0.40],
-        [104859, 0.48],
-        [1000000, 0.50],
-        [Infinity, 0.55]
-      ],
-      // Feste Saetze fuer sonstige Bezuege innerhalb des Jahressechstels
-      szBrackets: [
-        [24380, 0.06],
-        [25000, 0.27],
-        [33333, 0.3575]
-      ]
-    };
-
-    const AT2027 = {
-      bbgMonthly: 7410,      // Hoechstbeitragsgrundlage 2027 (inkl. Sonderanhebung)
-      vabYearly: 508,        // Verkehrsabsetzbetrag 2027
-      szFreibetrag: 620,
-      szFreigrenze: 2615,
-      svLaufendBase: 0.1512,
-      svSonderBase: 0.1412,
-      brackets: [
-        [13846, 0.00],
-        [22491, 0.20],
-        [37285, 0.30],
-        [71960, 0.40],
-        [107236, 0.48],
-        [1000000, 0.50],
-        [Infinity, 0.55]
-      ],
-      szBrackets: AT2026.szBrackets
-    };
-
-    /* Versichertenanteil am AV-Beitrag ist bei geringem Einkommen gestaffelt.
-       2027 greift die neue schrittweise Abschaffung (Bestand vs. Neueintritt). */
-    function avRate(monthlyBase, yearMode = '2026') {
-      if (yearMode === '2027-neu') {
-        if (monthlyBase <= 2327) return 0.0100;
-        if (monthlyBase <= 2539) return 0.0200;
-        return 0.0295;
-      }
-      if (yearMode === '2027-bestand') {
-        if (monthlyBase <= 2327) return 0.0050;
-        if (monthlyBase <= 2539) return 0.0150;
-        if (monthlyBase <= 2751) return 0.0250;
-        return 0.0295;
-      }
-      if (monthlyBase <= 2225) return 0.0000;
-      if (monthlyBase <= 2427) return 0.0100;
-      if (monthlyBase <= 2630) return 0.0200;
-      return 0.0295;
-    }
-
-    /* Progressive Steuer auf ein Jahreseinkommen */
-    function tariffTax(taxableYearly, C = AT2026) {
-      if (taxableYearly <= 0) return 0;
-      let tax = 0, lower = 0;
-      for (const [upper, rate] of C.brackets) {
-        if (taxableYearly <= lower) break;
-        const slice = Math.min(taxableYearly, upper) - lower;
-        if (slice > 0) tax += slice * rate;
-        lower = upper;
-      }
-      return tax;
-    }
-
-    function calcTaxes(grossMonthly, hasSonder, yearMode = '2026') {
-      const C = (yearMode === '2027-bestand' || yearMode === '2027-neu') ? AT2027 : AT2026;
-      grossMonthly = Math.max(0, grossMonthly || 0);
-
-      const av = avRate(grossMonthly, yearMode);
-      const isGf = grossMonthly <= 551.10;
-      const svRateLaufend = isGf ? 0 : (C.svLaufendBase + av);
-      const svRateSonder = isGf ? 0 : (C.svSonderBase + av);
-
-      // ── Laufende Bezuege ────────────────────────────────────────
-      const svBase = Math.min(grossMonthly, C.bbgMonthly);
-      const svMonthly = svBase * svRateLaufend;
-
-      // § 16 Abs. 3 EStG: Pauschbetrag für Werbungskosten 132 € jährlich
-      const taxBaseYearly = Math.max(0, (grossMonthly - svMonthly) * 12 - 132);
-      let taxMonthly = (tariffTax(taxBaseYearly, C) - C.vabYearly) / 12;
-      if (taxMonthly < 0) taxMonthly = 0;
-
-      const netMonthly = grossMonthly - svMonthly - taxMonthly;
-
-      // ── Sonderzahlungen (13./14.) ───────────────────────────────
-      let grossSonder = 0, svSonder = 0, taxSonder = 0, netSonder = 0;
-
-      if (hasSonder) {
-        grossSonder = grossMonthly;
-        svSonder = Math.min(grossSonder, C.bbgMonthly) * svRateSonder;
-
-        // Jahressechstel = zwei durchschnittliche Monatsbezuege
-        const jahressechstel = grossMonthly * 2;
-
-        // Bagatellregelung: liegt das Jahressechstel unter der Freigrenze,
-        // unterbleibt die Besteuerung der sonstigen Bezuege zur Gaenze.
-        if (jahressechstel > C.szFreigrenze) {
-          let base = (grossSonder - svSonder) * 2 - C.szFreibetrag;
-          let taxYear = 0;
-          for (const [width, rate] of C.szBrackets) {
-            if (base <= 0) break;
-            const slice = Math.min(base, width);
-            taxYear += slice * rate;
-            base -= slice;
-          }
-          if (base > 0) taxYear += base * 0.50; // Rest nach Tarif (Naeherung)
-          taxSonder = Math.max(0, taxYear / 2);
-        }
-
-        netSonder = grossSonder - svSonder - taxSonder;
-      }
-
-      // ── Jahreswerte ─────────────────────────────────────────────
-      const totalGrossYear = (grossMonthly * 12) + (grossSonder * 2);
-      const totalSvYear = (svMonthly * 12) + (svSonder * 2);
-      const totalTaxYear = (taxMonthly * 12) + (taxSonder * 2);
-      const totalNetYear = totalGrossYear - totalSvYear - totalTaxYear;
-
-      // ── Dienstgeberkosten (Naeherung) ───────────────────────────
-      const svDgMonthly = Math.min(grossMonthly, C.bbgMonthly) * 0.2103;
-      const otherLnkMonthly = grossMonthly * 0.0859;
-      const totalLnkMonthly = svDgMonthly + otherLnkMonthly;
-
-      let totalLnkSonder = 0;
-      if (hasSonder) {
-        const svDgSonder = Math.min(grossMonthly, C.bbgMonthly) * 0.2053;
-        totalLnkSonder = (svDgSonder + grossMonthly * 0.0859) * 2;
-      }
-
-      const lnkYearly = (totalLnkMonthly * 12) + totalLnkSonder;
-      const totalCostYearly = totalGrossYear + lnkYearly;
-
-      return {
-        netMonthly, netSonder, svMonthly, taxMonthly, svRateLaufend,
-        totalGrossYear, totalSvYear, totalTaxYear, totalNetYear,
-        lnkYearly, totalCostYearly
-      };
-    }
 
     document.getElementById('simulatePartTime').addEventListener('change', (e) => {
       document.getElementById('partTimeInputs').style.display = e.target.checked ? 'grid' : 'none';
@@ -687,7 +528,7 @@
       const rawGross = parseFloat(document.getElementById('grossMonthly').value) || 0;
       const salaryMode = document.getElementById('salaryMode') ? document.getElementById('salaryMode').value : 'monat';
       const hasSonder = document.getElementById('hasSonderzahlungen').value === 'ja';
-      const yearMode = document.getElementById('calcYear') ? document.getElementById('calcYear').value : '2026';
+      const yearMode = document.getElementById('calcYear') ? document.getElementById('calcYear').value : '2027-bestand';
       const isPartTime = document.getElementById('simulatePartTime').checked;
 
       // Base gross converted to standard monthly gross for tax calculations
@@ -851,8 +692,9 @@
           const hasSonder = document.getElementById('hasSonderzahlungen').value === 'ja';
           if (currentGross <= 0 || raise <= 0) return;
 
-          const resOld = calcTaxes(currentGross, hasSonder);
-          const resNew = calcTaxes(currentGross + raise, hasSonder);
+          const yearMode = document.getElementById('calcYear')?.value || '2027-bestand';
+          const resOld = calcTaxes(currentGross, hasSonder, yearMode);
+          const resNew = calcTaxes(currentGross + raise, hasSonder, yearMode);
           const netMonthlyDiff = resNew.netMonthly - resOld.netMonthly;
           const netYearDiff = resNew.totalNetYear - resOld.totalNetYear;
 
@@ -961,7 +803,7 @@
           const hNew = parseFloat(document.getElementById('hoursTarget')?.value) || 32;
           const calcGross = isPt ? (grossNum / hOld) * hNew : grossNum;
 
-          const yearMode = document.getElementById('calcYear')?.value || '2026';
+          const yearMode = document.getElementById('calcYear')?.value || '2027-bestand';
           const res = calcTaxes(calcGross, hasSonder, yearMode);
           const fmt = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
           const date = new Date().toLocaleDateString('de-AT');
@@ -979,7 +821,7 @@
             '.brand a{color:#1858C7;text-decoration:none;font-weight:600;}' +
             '@media print{body{padding:20px;}}' +
             '</style></head><body>' +
-            '<h1>Gehaltsberechnung Österreich 2026</h1>' +
+            '<h1>Gehaltsberechnung Österreich ' + yearMode.slice(0, 4) + '</h1>' +
             '<p class="meta">Erstellt am ' + date + ' mit rechnify.at · Keine Steuerberatung</p>' +
             (isPt ? '<p class="meta">Teilzeit: ' + hOld + 'h → ' + hNew + 'h (Vollzeit-Äquivalent: ' + fmt(grossNum) + ')</p>' : '') +
             '<div class="result">' +

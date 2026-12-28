@@ -75,6 +75,8 @@ RE_AMOUNT = re.compile(r"(\d+)-brutto-in-netto\.html$")
 
 # Betragsseiten: nur runde 500er-Schritte sind eigenstaendig genug.
 AMOUNT_STEP = 500
+# AT-Betraege mit nachweisbarer Nachfrage (Search Console, Sep-Dez 2026), Test seit 12/2026.
+AT_AMOUNT_EXTRA = {1900, 2200, 2300, 2400, 2800, 4800}
 
 
 def all_pages() -> list[str]:
@@ -98,7 +100,10 @@ def should_index(rel: str) -> bool:
 
     amount = RE_AMOUNT.search(rel)
     if amount:
-        return int(amount.group(1)) % AMOUNT_STEP == 0
+        value = int(amount.group(1))
+        if rel.startswith("finanzen/") and value in AT_AMOUNT_EXTRA:
+            return True
+        return value % AMOUNT_STEP == 0
 
     return True
 
