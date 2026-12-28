@@ -92,6 +92,11 @@
 .v2 .content-section { overflow-x: auto; }
 
 /* ── Gemeinsames ── */
+/* Beschriftungen kleben nicht am Feld darueber, Schnellwahl ueberlappt keine Felder */
+.v2 .site-main :is(.input-group, .input-field, .input-row) { margin: 0 0 var(--space-xs); }
+.v2 .site-main .input-row { row-gap: var(--space-xs); }
+.v2 .site-main .input-row > :is(.input-group, .input-field) { margin-bottom: 0; }
+.v2 .cockpit-left .quick-chips-wrap { margin: 0 0 var(--space-xs) !important; }
 .v2 .net-bar strong { white-space: nowrap; }
 .v2 .site-main :where(input:not([type="radio"], [type="checkbox"], [type="range"]), select) { min-height: 44px; }
 .v2 .result-actions .btn, .v2 .share-actions .btn {
