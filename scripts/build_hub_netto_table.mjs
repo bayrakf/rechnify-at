@@ -6,20 +6,18 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const file = (p) => new URL(`../${p}`, import.meta.url);
-const gr = readFileSync(file('finanzen/gehaltsrechner.html'), 'utf8');
-const a = gr.indexOf('const AT2026');
-const e = gr.indexOf('return {', a);
-const at = new Function(gr.slice(a, gr.indexOf('\n    }', e) + 6) + '; return calcTaxes;')();
+const at = new Function(readFileSync(file('assets/js/at-engine.js'), 'utf8') + '; return calcTaxes;')();
 
-const AMOUNTS = [1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000, 8000, 9000, 10000];
+const AMOUNTS = [1500, 1900, 2000, 2200, 2300, 2400, 2500, 2800, 3000, 3500, 4000, 4500, 4800, 5000, 5500, 6000, 6500, 7000, 8000, 9000, 10000];
 const eur = (n) => Math.round(n).toLocaleString('de-DE') + ' €';
 const pct = (n) => n.toFixed(1).replace('.', ',') + ' %';
 const rows = AMOUNTS.map((g) => ({ g, r: at(g, true) }));
 const r3 = rows.find((x) => x.g === 3000).r;
-assert.ok(Math.abs(r3.netMonthly - 2174.08) < 0.01, 'Engine drift: AT 3000 netto');
+assert.ok(Math.abs(r3.netMonthly - 2184.36) < 0.01, 'Engine drift: AT 3000 netto');
+const prev = at(3000, true, '2026');
 
 const table = `<h2>Netto pro Monat nach Bruttogehalt</h2>
-      <p>So viel Netto bleibt 2026 von deinem Bruttogehalt: für Angestellte und Arbeiter mit 14 Gehältern, nach Lohnsteuertarif und Sozialversicherung 2026 inklusive Verkehrsabsetzbetrag. Klicke auf einen Betrag für die genaue Aufschlüsselung.</p>
+      <p>So viel Netto bleibt 2027 von deinem Bruttogehalt: für Angestellte und Arbeiter mit 14 Gehältern, nach Lohnsteuertarif und Sozialversicherung 2027 inklusive Verkehrsabsetzbetrag. Klicke auf einen Betrag für die genaue Aufschlüsselung.</p>
       <div class="hub-table-wrap">
       <table class="hub-table">
         <thead><tr><th>Brutto pro Monat</th><th>Netto pro Monat (12×)</th><th>13. und 14. Gehalt netto (je)</th><th>Netto pro Jahr</th><th>Abzüge gesamt</th></tr></thead>
@@ -34,7 +32,9 @@ ${rows
 
 const faq = [
   ['Wie viel Netto bleibt von 3.000 € brutto in Österreich?',
-   `Bei 14 Gehältern bleiben 2026 rund ${eur(r3.netMonthly)} netto pro Monat (12-mal) plus je rund ${eur(r3.netSonder)} netto für das 13. und 14. Gehalt. Das sind etwa ${eur(r3.totalNetYear)} netto im Jahr, die Abzüge betragen rund ${pct((1 - r3.totalNetYear / r3.totalGrossYear) * 100)}.`],
+   `Bei 14 Gehältern bleiben 2027 rund ${eur(r3.netMonthly)} netto pro Monat (12-mal) plus je rund ${eur(r3.netSonder)} netto für das 13. und 14. Gehalt. Das sind etwa ${eur(r3.totalNetYear)} netto im Jahr, die Abzüge betragen rund ${pct((1 - r3.totalNetYear / r3.totalGrossYear) * 100)}.`],
+  ['Was ändert sich 2027 beim Netto gegenüber 2026?',
+   `Die Tarifstufen der Lohnsteuer werden angehoben, der Verkehrsabsetzbetrag steigt auf 508 € und die Höchstbeitragsgrundlage auf 7.410 €. Bei 3.000 € brutto sind das ${eur(r3.totalNetYear)} netto im Jahr statt ${eur(prev.totalNetYear)} im Jahr 2026.`],
   ['Warum bleibt vom 13. und 14. Gehalt mehr netto übrig?',
    'Sonderzahlungen wie Urlaubs- und Weihnachtsgeld werden im Rahmen des Jahressechstels begünstigt besteuert. Deshalb bleibt davon prozentual mehr netto übrig als vom laufenden Monatsgehalt.'],
   ['Warum weicht mein Netto von der Tabelle ab?',

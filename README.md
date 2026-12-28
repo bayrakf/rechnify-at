@@ -51,6 +51,18 @@ rechnify.at/
 └── robots.txt              # Crawl-Regeln
 ```
 
+## 🔧 AT-Steuerwerte ändern
+
+Alle AT-Netto-Rechner nutzen `assets/js/at-engine.js`. Nach einer Änderung:
+
+```bash
+node scripts/check_engines.mjs
+node scripts/build_amount_pages.mjs
+node scripts/build_hub_netto_table.mjs
+node scripts/build_content_tables.mjs
+python3 scripts/build_sitemap.py && python3 scripts/seo_audit.py
+```
+
 ## 🚀 Erste Schritte
 
 ### Voraussetzungen
