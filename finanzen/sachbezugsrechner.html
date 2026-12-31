@@ -5,12 +5,12 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Firmenwagenrechner & Sachbezug Österreich | rechnify.at</title>
-  <meta name="description" content="Berechne den Sachbezug für deinen Dienstwagen in Österreich (E-Auto, Verbrenner, Dienstrad) nach den aktuellen Regeln für 2026." />
+  <title>Sachbezugsrechner Österreich 2027 – E-Auto und Firmenwagen</title>
+  <meta name="description" content="Was kostet das E-Auto als Firmenwagen 2027? Berechne den monatlichen Sachbezug mit 0,375 % bis 180 € oder vergleiche ihn mit einem Verbrenner." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sachbezugsrechner Österreich – Firmenwagen berechnen | rechnify.at" />
-  <meta property="og:description" content="Berechne den Sachbezug für deinen Dienstwagen in Österreich (E-Auto, Verbrenner, Dienstrad) nach den aktuellen Regeln für 2026." />
+  <meta property="og:title" content="Sachbezugsrechner Österreich 2027 – E-Auto und Firmenwagen" />
+  <meta property="og:description" content="Was kostet das E-Auto als Firmenwagen 2027? Berechne den monatlichen Sachbezug mit 0,375 % bis 180 € oder vergleiche ihn mit einem Verbrenner." />
   <meta property="og:url" content="https://rechnify.at/finanzen/sachbezugsrechner.html" />
   <meta property="og:locale" content="de_AT" />
   <meta property="og:locale:alternate" content="de_DE" />
@@ -102,7 +102,7 @@
         <div class="cockpit-header">
           <div class="cockpit-header-main">
             <div>
-              <h1>Firmenwagenrechner &amp; Sachbezug Österreich 2026</h1>
+              <h1>Firmenwagenrechner &amp; Sachbezug Österreich 2027</h1>
               <p>Berechne die steuerlichen Auswirkungen deines Firmenwagens (Dienstwagens).</p>
             </div>
           </div>
@@ -141,8 +141,8 @@
             <div class="input-group" id="co2Group">
               <label for="co2Limits">CO2-Ausstoß (WLTP-Grenzwert)</label>
               <select id="co2Limits" onchange="calculate()">
-                <option value="low">Bis CO2-Grenzwert, Erstzulassung 2025/2026: 126 g/km (1,5% Sachbezug)</option>
-                <option value="high">Über CO2-Grenzwert, Erstzulassung 2025/2026: 126 g/km (2,0% Sachbezug)</option>
+                <option value="low">Bis CO2-Grenzwert, Erstzulassung ab 2025: 126 g/km (1,5% Sachbezug)</option>
+                <option value="high">Über CO2-Grenzwert, Erstzulassung ab 2025: 126 g/km (2,0% Sachbezug)</option>
               </select>
             </div>
 
@@ -192,21 +192,21 @@
           <details style="margin-bottom: 12px;">
             <summary style="cursor:pointer; font-weight:600; font-size:var(--text-sm); padding: 10px 0;">Wie hoch ist der Sachbezug für Elektroautos in Österreich?</summary>
             <p style="font-size:var(--text-sm); color:var(--muted); padding: 10px 0 4px;">
-              Für reine Elektroautos (CO2-Ausstoß = 0 g/km) fällt in Österreich **kein Sachbezug** (0%) an. Auch für Dienstfahrräder und E-Bikes gilt die 0%-Regelung.
+              Für reine Elektroautos gilt ab Jänner 2027 ein monatlicher Sachbezug von <strong>0,375 % der Anschaffungskosten, höchstens 180 €</strong>. Bei 42.000 € sind das 157,50 € im Monat. Bis Ende 2026 waren es 0 €. Für Dienstfahrräder und E-Bikes bleibt es bei 0 €. <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280684/NOR40280684.html">§ 4 Sachbezugswerteverordnung</a>
             </p>
           </details>
 
           <details style="margin-bottom: 12px;">
             <summary style="cursor:pointer; font-weight:600; font-size:var(--text-sm); padding: 10px 0;">Wann gilt der halbe Sachbezug (bis 6.000 km)?</summary>
             <p style="font-size:var(--text-sm); color:var(--muted); padding: 10px 0 4px;">
-              Fährst du nachweislich (z.B. mittels lückenlosem Fahrtenbuch) weniger als 6.000 Kilometer pro Jahr (durchschnittlich 500 km im Monat) privat mit dem Dienstwagen, halbiert sich der Sachbezug auf 0,75% (max. 360 €) bzw. 1,0% (max. 480 €).
+              Fährst du nachweislich (z.B. mittels lückenlosem Fahrtenbuch) höchstens 6.000 Kilometer pro Jahr (durchschnittlich 500 km im Monat) privat mit dem Dienstwagen, halbiert sich der Sachbezug auf 0,75% (max. 360 €) bzw. 1,0% (max. 480 €). Für E-Autos sind es dann 0,1875 % (max. 90 €).
             </p>
           </details>
 
           <details>
             <summary style="cursor:pointer; font-weight:600; font-size:var(--text-sm); padding: 10px 0;">Wie hoch ist der maximale Sachbezugswert?</summary>
             <p style="font-size:var(--text-sm); color:var(--muted); padding: 10px 0 4px;">
-              Der maximale Sachbezug bei Verbrennern liegt bei <strong>960 € im Monat</strong> (2 % bei CO2 über dem Grenzwert) bzw. <strong>720 € im Monat</strong> (1,5 % bis zum Grenzwert). Maßgeblich ist der Grenzwert im Jahr der Erstzulassung: 2024 129 g/km, 2025 und 2026 126 g/km.
+              Der maximale Sachbezug bei Verbrennern liegt bei <strong>960 € im Monat</strong> (2 % bei CO2 über dem Grenzwert) bzw. <strong>720 € im Monat</strong> (1,5 % bis zum Grenzwert). Maßgeblich ist der Grenzwert im Jahr der Erstzulassung: 2024 129 g/km, ab 2025 126 g/km.
             </p>
           </details>
         </div>
@@ -263,7 +263,7 @@
       const type = document.getElementById('carType').value;
       const showPrice = type === 'verbrenner' || type === 'elektro';
       const showCO2 = type === 'verbrenner';
-      const showKm = type === 'verbrenner';
+      const showKm = showPrice;
 
       document.getElementById('priceGroup').style.display = showPrice ? '' : 'none';
       document.getElementById('co2Group').style.display = showCO2 ? '' : 'none';
@@ -291,26 +291,15 @@
         return;
       }
 
-      if (type === 'elektro') {
-        resBox.style.display = '';
-        resVal.textContent = '0,00 €';
-        resRate.textContent = '0,00 %';
-        info.innerHTML = 'reine Elektroautos (CO2 = 0 g/km) sind in Österreich komplett befreit vom Sachbezug.';
-        return;
-      }
-
-      if (!price) {
+      if (price <= 0) {
         resBox.style.display = 'none';
+        resVal.textContent = '–';
         return;
       }
 
-      let rate = 0.02; // 2.0%
-      let maxVal = 960;
-
-      if (co2 === 'low') {
-        rate = 0.015; // 1.5%
-        maxVal = 720;
-      }
+      const electric = type === 'elektro';
+      let rate = electric ? 0.00375 : co2 === 'low' ? 0.015 : 0.02;
+      let maxVal = electric ? 180 : co2 === 'low' ? 720 : 960;
 
       if (km === 'half') {
         rate = rate / 2;
@@ -324,19 +313,9 @@
 
       resBox.style.display = '';
       resVal.textContent = value.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-      resRate.textContent = (rate * 100).toFixed(2).replace('.', ',') + ' %';
+      resRate.textContent = (rate * 100).toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 4}) + ' %';
 
-      let htmlContent = `Dieser Sachbezugswert von <strong>${value.toLocaleString('de-AT', { maximumFractionDigits: 2 })} €</strong> wird monatlich deinem Bruttogehalt zugeschlagen und erhöht die Lohnsteuer-Bemessungsgrundlage.`;
-      
-      // Premium Feature: E-Auto Netto-Booster
-      if (type === 'verbrenner') {
-        const yearlyGross = value * 12;
-        const approxNetLoss = yearlyGross * 0.42; // assume ~42% marginal tax rate
-        htmlContent += `<div style="margin-top: 16px; padding: 12px; background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 8px; color: #1b5e20;">
-          <strong>E-Auto Netto-Booster (Premium Info)</strong><br/>
-          Hättest du stattdessen ein E-Auto für denselben Preis gewählt (0% Sachbezug), hättest du im Jahr ca. <strong>${approxNetLoss.toLocaleString('de-AT', { maximumFractionDigits: 0 })} € mehr netto</strong> auf deinem Konto!
-        </div>`;
-      }
+      const htmlContent = 'Der Sachbezug erhöht dein steuerpflichtiges Brutto. Die tatsächliche Nettobelastung hängt von deinem Einkommen ab. Monatliche Obergrenze für deine Auswahl: ' + maxVal + ' €.';
       info.innerHTML = htmlContent;
     }
 

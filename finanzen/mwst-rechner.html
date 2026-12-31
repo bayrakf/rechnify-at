@@ -6,7 +6,7 @@
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mehrwertsteuer-Rechner Österreich | rechnify.at</title>
-  <meta name="description" content="Kostenloser Mehrwertsteuer-Rechner für Österreich. Berechne blitzschnell Brutto, Netto und die Umsatzsteuer (20%, 13%, 10%)." />
+  <meta name="description" content="Kostenloser Mehrwertsteuer-Rechner für Österreich. Berechne blitzschnell Brutto, Netto und die Umsatzsteuer (20 %, 13 %, 10 % und 4,9 %)." />
   <link rel="canonical" href="https://rechnify.at/finanzen/mwst-rechner.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="alternate" hreflang="de-AT" href="https://rechnify.at/finanzen/mwst-rechner.html" />
@@ -16,7 +16,7 @@
   
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MwSt-Rechner Österreich | rechnify.at" />
-  <meta property="og:description" content="Mehrwertsteuer berechnen leicht gemacht. Für 20%, 13% und 10% USt in Österreich." />
+  <meta property="og:description" content="Mehrwertsteuer berechnen leicht gemacht. Für 20 %, 13 %, 10 % und 4,9 % USt in Österreich." />
   <meta property="og:url" content="https://rechnify.at/finanzen/mwst-rechner.html" />
   <meta property="og:image" content="https://rechnify.at/assets/images/og-share.png" />
   <meta property="og:image:alt" content="rechnify.at Logo" />
@@ -108,7 +108,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "MwSt-Rechner Österreich",
-    "description": "Berechnung von Brutto, Netto und Mehrwertsteuer (Umsatzsteuer) für Österreich (20%, 13%, 10%).",
+    "description": "Berechnung von Brutto, Netto und Mehrwertsteuer (Umsatzsteuer) für Österreich (20 %, 13 %, 10 % und 4,9 %).",
     "url": "https://rechnify.at/finanzen/mwst-rechner.html",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
@@ -166,8 +166,8 @@
         <div class="cockpit-header">
           <div class="cockpit-header-main">
             <div>
-              <h1>Mehrwertsteuer-Rechner Österreich 2026</h1>
-              <p>Berechne Brutto, Netto und Mehrwertsteuer mit offiziellen Sätzen (20 %, 13 %, 10 %).</p>
+              <h1>Mehrwertsteuer-Rechner Österreich 2027</h1>
+              <p>Berechne Brutto, Netto und Mehrwertsteuer mit offiziellen Sätzen (20 %, 13 %, 10 % und 4,9 %).</p>
             </div>
           </div>
         </div>
@@ -224,11 +224,12 @@
       <p>Die Mehrwertsteuer (in Österreich offiziell als Umsatzsteuer bzw. USt bezeichnet) ist eine Steuer, die auf den Austausch von Waren und Dienstleistungen erhoben wird. Unternehmen schlagen diese Steuer auf ihren Nettopreis auf, der Endverbraucher bezahlt den Bruttobetrag.</p>
       
       <h3>Die österreichischen Steuersätze</h3>
-      <p>In Österreich gelten aktuell (Stand 2026) hauptsächlich drei Steuersätze:</p>
+      <p>Der Rechner berücksichtigt die vier <a href="https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html">österreichischen Umsatzsteuersätze</a> für 2027.</p>
       <ul>
         <li><strong>20 % Normalsteuersatz:</strong> Gilt für die meisten Waren und Dienstleistungen (z.B. Kleidung, Elektronik, Handwerkerleistungen, Möbel).</li>
-        <li><strong>10 % Ermäßigter Steuersatz:</strong> Gilt unter anderem für Lebensmittel, Mieten (für Wohnzwecke), Bücher, Medikamente und Personenbeförderung.</li>
-        <li><strong>13 % Ermäßigter Steuersatz:</strong> Gilt für Eintrittskarten (Kino, Theater), lebende Tiere, Tierfutter, Pflanzen, sowie Beherbergungen (Hotels).</li>
+        <li><strong>10 % Ermäßigter Steuersatz:</strong> Gilt unter anderem für viele Lebensmittel, Hotelübernachtungen, Mieten (für Wohnzwecke), Bücher, Medikamente und Personenbeförderung.</li>
+        <li><strong>13 % Ermäßigter Steuersatz:</strong> Gilt für Eintrittskarten (Kino, Theater), lebende Tiere, Tierfutter, Pflanzen.</li>
+        <li><strong>4,9 %:</strong> Seit 1. Juli 2026 für ausgewählte Lebensmittel nach Anlage 3 UStG, etwa bestimmte Brotsorten, Milch und Eier. Aus 100 € netto werden 104,90 € brutto.</li>
       </ul>
 
       <h3>Wie berechnet man die Mehrwertsteuer? (Formeln)</h3>
@@ -322,7 +323,8 @@
       const rateOptions = `
         <option value="20">20 %</option>
         <option value="13">13 %</option>
-        <option value="10">10 %</option>`;
+        <option value="10">10 %</option>
+        <option value="4.9">4,9 %</option>`;
 
       const formatEuro = (num) => CalcTools.euro(num, 'de-AT');
 

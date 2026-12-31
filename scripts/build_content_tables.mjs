@@ -1,5 +1,5 @@
 // Schreibt die festen Ergebnistabellen (zwischen <!-- TABELLE:START --> und <!-- TABELLE:END -->)
-// von Familienbonus-, Teilzeit- und Stundenlohnrechner aus assets/js/at-engine.js.
+// für Familienbonus, Teilzeit, Stundenlohn und Lehrergehalt aus assets/js/at-engine.js.
 // Nach jeder Aenderung der AT-Steuerwerte neu ausfuehren: node scripts/build_content_tables.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -27,7 +27,9 @@ function write(path, html) {
   const re = /(<!-- TABELLE:START -->)[\s\S]*?(<!-- TABELLE:END -->)/;
   const s = readFileSync(file(path), 'utf8');
   assert.ok(re.test(s), `${path}: Marker TABELLE fehlt`);
-  writeFileSync(file(path), s.replace(re, (_, a, b) => `${a}\n      ${html}\n      ${b}`));
+  const updated = s.replace(re, (_, a, b) => `${a}\n      ${html}\n      ${b}`);
+  if (s === updated) return;
+  writeFileSync(file(path), updated);
   console.log('geschrieben:', path);
 }
 
@@ -47,14 +49,16 @@ function write(path, html) {
       <p class="help">Netto pro Monat (12×, ohne 13./14. Gehalt) für Angestellte und Arbeiter in einem bestehenden Dienstverhältnis, Kinder unter 18 Jahren, ohne Pendlerpauschale. Der Bonus wirkt höchstens bis zur Höhe deiner Lohnsteuer. Beim Steuerausgleich kann das Ergebnis bei kleinen Einkommen abweichen. Orientierungswerte, keine Steuerberatung.</p>`);
 }
 
+const basis = 'Berechnet mit dem <a href="https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_260/BGBLA_2026_II_260.pdfsig">Lohnsteuertarif 2027</a> und den <a href="https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.912177">SV-Richtwerten</a> für einen bestehenden Job.';
 // ── Teilzeit ─────────────────────────────────────────────────
 {
   const FULL = 38.5;
+  const gross25 = Math.round(3500 * 25 / FULL * 100) / 100;
   const salaries = [2500, 3000, 3500, 4000, 5000];
   const hours = [15, 20, 25, 30, 32, FULL];
   const rows = hours.map((h) => [
     h === FULL ? `${num(h, 1)} h (Vollzeit)` : `${h} h`,
-    ...salaries.map((g) => eur(at((g / FULL) * h, true).netMonthly)),
+    ...salaries.map((g) => eur(at(Math.round(g * h / FULL * 100) / 100, true).netMonthly)),
   ]);
   const full = at(3500, true), part = at(2800, true);
   const gross40 = 3200, to30 = (gross40 / 40) * 30, a = at(gross40, true), b = at(to30, true);
@@ -62,16 +66,16 @@ function write(path, html) {
   write('arbeitszeit/teilzeitrechner.html', `<h2>Teilzeit-Netto ${YEAR} nach Stunden</h2>
       <p>Wie viel netto pro Monat bleibt bei 15, 20, 25, 30 oder 32 Wochenstunden? Die Spalten zeigen dein <strong>Vollzeit-Brutto bei 38,5 Stunden</strong>.</p>
       ${table(['Wochenstunden', ...salaries.map((g) => `${eur(g)} brutto`)], rows)}
-      <p class="help">Netto pro Monat (12×); 13. und 14. Gehalt kommen dazu. Lohnsteuer und Sozialversicherung ${YEAR}, bestehendes Dienstverhältnis, ohne Familienbonus Plus und Pendlerpauschale. Orientierungswerte.</p>
+      <p class="help">Netto pro regulärem Monat. Das 13. und 14. Gehalt kommen dazu. ${basis} Familienbonus Plus und Pendlerpauschale sind nicht eingerechnet.</p>
 
       <h2>Von 40 auf 30 Stunden: ein Beispiel</h2>
       <p>Wer bei ${eur(gross40)} brutto von 40 auf 30 Stunden reduziert, verdient ${eur(to30)} brutto. Netto sinkt der Monatsbezug ${YEAR} von <strong>${eur(a.netMonthly)}</strong> auf <strong>${eur(b.netMonthly)}</strong>, also um ${pct((1 - b.netMonthly / a.netMonthly) * 100)} bei 25 % weniger Arbeitszeit.</p>
 
       <h2>Lohnt sich Teilzeit?</h2>
-      <p>Wer Stunden reduziert, verliert weniger Netto als Brutto. Der Grund ist der progressive Lohnsteuertarif in Österreich: Mit dem niedrigeren Gehalt fällt der Teil weg, der am höchsten besteuert wird.</p>
+      <p>Das neue Brutto ergibt sich aus bisherigem Monatsbrutto × neuen Wochenstunden ÷ bisherigen Wochenstunden. Bei 3.500 € und 38,5 Stunden sind das für 25 Stunden ${eur(gross25, 2)} brutto und rund ${eur(at(gross25, true).netMonthly)} netto. Wie stark sich das Netto ändert, hängt von der Steuerstufe und den Sozialversicherungsbeiträgen ab.</p>
 
       <h3>Beispiel: von 100 % auf 80 %</h3>
-      <p>Bei 3.500 € brutto im Monat (Vollzeit) bleiben ${YEAR} rund <strong>${eur(full.netMonthly, 2)} netto</strong>. Reduzierst du auf 80 % (2.800 € brutto), sind es <strong>${eur(part.netMonthly, 2)} netto</strong> (${PREV}: ${eur(old.netMonthly, 2)}). Das Brutto sinkt um 20 %, das Netto nur um <strong>${pct((1 - part.netMonthly / full.netMonthly) * 100)}</strong>. Aufs Jahr gerechnet, inklusive 13. und 14. Gehalt, sinkt dein Netto von ${eur(full.totalNetYear)} auf ${eur(part.totalNetYear)} (−${pct((1 - part.totalNetYear / full.totalNetYear) * 100)}). Dafür hast du einen Tag pro Woche frei.</p>`);
+      <p>Bei 3.500 € brutto im Monat (Vollzeit) bleiben ${YEAR} rund <strong>${eur(full.netMonthly, 2)} netto</strong>. Reduzierst du auf 80 % (2.800 € brutto), sind es <strong>${eur(part.netMonthly, 2)} netto</strong> (${PREV}: ${eur(old.netMonthly, 2)}). Das Brutto sinkt um 20 %, das Netto nur um <strong>${pct((1 - part.netMonthly / full.netMonthly) * 100)}</strong>. Aufs Jahr gerechnet, inklusive 13. und 14. Gehalt, sinkt dein Netto von ${eur(full.totalNetYear)} auf ${eur(part.totalNetYear)} (−${pct((1 - part.totalNetYear / full.totalNetYear) * 100)}). Bei gleich langen Arbeitstagen kannst du zum Beispiel von fünf auf vier Tage wechseln.</p>`);
 }
 
 // ── Stundenlohn ──────────────────────────────────────────────
@@ -93,8 +97,21 @@ function write(path, html) {
 
       <h2>Stundenlohn in Monatsgehalt umrechnen (${YEAR})</h2>
       ${table(['Stundenlohn brutto', 'Brutto/Monat (38,5 h)', 'Netto/Monat (38,5 h)', 'Brutto/Monat (30 h)', 'Brutto/Monat (20 h)'], rateRows)}
-      <p class="help">Netto pro Monat (12×) bei 14 Gehältern, Lohnsteuer und Sozialversicherung ${YEAR}, bestehendes Dienstverhältnis. Orientierungswerte.</p>
+      <p class="help">Netto eines regulären Monats bei 14 Gehältern. ${basis}</p>
 
       <h2>Monatsgehalt in Stundenlohn umrechnen</h2>
+      <p>Bei 3.000 € brutto und 38,5 Wochenstunden sind es ${eur(3000 / month(38.5), 2)} pro Stunde ohne Sonderzahlungen. Mit zwei zusätzlichen Monatsgehältern steigt der Jahresdurchschnitt auf ${eur(3000 * 14 / (38.5 * 52), 2)} pro Stunde. Die Tabelle zeigt den Grundlohn ohne Sonderzahlungen.</p>
       ${table(['Brutto/Monat', 'Stundenlohn (38,5 h)', 'Stundenlohn (40 h)', 'Stundenlohn (30 h)'], salaryRows)}`);
+}
+
+// § 46 VBG / § 18 LVG, pädagogischer Dienst, 01.07.2026 bis 31.07.2027.
+{
+  const pd = [3636.4, 4138.2, 4641.2, 5144.3, 5647.6, 6150.9, 6461.6];
+  const monthly = g => eur(at(g, true).netMonthly, 2);
+  assert.equal(monthly(pd[0]), '2.549,34 €');
+  write('finanzen/gehalt/lehrer-gehalt-netto.html', `<h2>Volksschullehrer in Österreich: Wie viel bleibt netto?</h2>
+      <p>Bei Vollzeit in Stufe 1 sind es von Jänner bis Juli 2027 <strong>${eur(pd[0], 2)} brutto</strong> und im Standardmodell etwa <strong>${monthly(pd[0])} netto</strong> pro regulärem Monat. Bei 75 % Beschäftigung sind es ${eur(pd[0] * .75, 2)} brutto und rund ${monthly(pd[0] * .75)} netto.</p>
+      <h3>Lehrergehalt 2027 nach Stufe (Schema pd)</h3>
+      ${table(['Stufe', 'Brutto/Monat', 'Netto ca.'], pd.map((g,i) => [i+1, eur(g,2), monthly(g)]))}
+      <p class="help">Ohne Zulagen, Pendlerpauschale und Familienbonus. Die Nettobeträge sind ASVG-Schätzungen für einen bestehenden Job, keine individuelle Abrechnung nach Dienstrecht.</p>`);
 }

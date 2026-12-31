@@ -1,0 +1,42 @@
+/* Neutrale Bedienelemente behalten auch bei Hover ihre eigene Hintergrundfarbe. */
+.country-toggle-group .country-pill:not(.active) {
+  color: var(--color-ink-2);
+  background: transparent;
+}
+.country-toggle-group .country-pill:not(.active):hover {
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+.country-pill.active[data-country="at"] {
+  color: light-dark(#a52332, #ffafb7);
+}
+.seg-nav .seg-btn {
+  color: var(--color-ink-2);
+  background: var(--color-paper);
+}
+.seg-nav .seg-btn[aria-selected="true"],
+.seg-nav .seg-btn:hover {
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+.result-box > h2 {
+  font: 600 var(--text-md) var(--font-body);
+  margin: 0 0 var(--space-sm);
+}
+.cockpit-header .help,
+.result-box .text-muted,
+.result-box .sub-number {
+  color: var(--color-ink-2);
+}
+.pay-note {
+  padding: 16px;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  color: var(--color-ink);
+}
+.pay-source {
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+  margin-top: 8px;
+}

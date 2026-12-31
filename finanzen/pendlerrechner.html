@@ -5,12 +5,12 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pendlerpauschale Rechner Österreich | rechnify.at</title>
-  <meta name="description" content="Berechne deine Pendlerpauschale und den Pendlereuro für Österreich nach den aktuellen steuerlichen Richtlinien für 2026." />
+  <title>Pendlerpauschale &amp; Pendlereuro 2027 – Rechner Österreich</title>
+  <meta name="description" content="Wie viel steht dir bei 20, 40 oder 60 km zu? Berechne kleine oder große Pendlerpauschale und Pendlereuro 2027 mit deinen Pendeltagen pro Monat." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Pendlerrechner Österreich – Pendlerpauschale berechnen | rechnify.at" />
-  <meta property="og:description" content="Berechne deine Pendlerpauschale und den Pendlereuro für Österreich nach den aktuellen steuerlichen Richtlinien für 2026." />
+  <meta property="og:description" content="Wie viel steht dir bei 20, 40 oder 60 km zu? Berechne kleine oder große Pendlerpauschale und Pendlereuro 2027 mit deinen Pendeltagen pro Monat." />
   <meta property="og:url" content="https://rechnify.at/finanzen/pendlerrechner.html" />
   <meta property="og:locale" content="de_AT" />
   <meta property="og:locale:alternate" content="de_DE" />
@@ -104,7 +104,7 @@
         <div class="cockpit-header">
           <div class="cockpit-header-main">
             <div>
-              <h1>Pendlerpauschale Rechner Österreich 2026</h1>
+              <h1>Pendlerpauschale Rechner Österreich 2027</h1>
               <p>Berechne deine Pendlerpauschale und den zustehenden Pendlereuro.</p>
             </div>
           </div>
@@ -156,18 +156,13 @@
               <div class="hero-net-card">
                 <span class="hero-net-label">Pendlerpauschale (Jahr)</span>
                 <div class="hero-net-val" id="resPauschaleYear">–</div>
-                <div class="hero-net-sub">Lohnsteuerminderung pro Jahr</div>
+                <div class="hero-net-sub">Dieser Betrag mindert dein steuerpflichtiges Einkommen.</div>
 
                 <div class="sub-cards-grid">
                   <div class="sub-net-card">
                     <div class="label">Pendlereuro (Jahr)</div>
                     <div class="val" id="resEuroYear" style="color: var(--color-accent, #1858C7); font-weight:700;">–</div>
                     <div class="desc">Direkt-Abzug von LSt</div>
-                  </div>
-                  <div class="sub-net-card">
-                    <div class="label">Monatlicher Anteil</div>
-                    <div class="val" id="resMonthCombined" style="color: var(--color-ink, #0f172a); font-weight:700;">–</div>
-                    <div class="desc">Pauschale + Euro ÷ 12</div>
                   </div>
                   <div class="sub-net-card">
                     <div class="label">Pauschale (Monat)</div>
@@ -201,7 +196,7 @@
           <details style="margin-bottom: 12px;">
             <summary style="cursor:pointer; font-weight:600; font-size:var(--text-sm); padding: 10px 0;">Wie funktioniert der Pendlereuro?</summary>
             <p style="font-size:var(--text-sm); color:var(--muted); padding: 10px 0 4px;">
-              Der Pendlereuro ist ein direkter Absetzbetrag, der deine Lohnsteuer eins zu eins verringert. Er beträgt seit 2026 <strong>6 Euro pro Jahr und Kilometer</strong> der einfachen Wegstrecke (bis 2025: 2 Euro).
+              Der Pendlereuro ist ein direkter Absetzbetrag, der deine Lohnsteuer eins zu eins verringert. Er beträgt seit 2026 <strong>6 Euro pro Jahr und Kilometer</strong> der einfachen Wegstrecke (bis 2025: 2 Euro). Bei 40 km und vollem Anspruch sind das 240 € im Jahr. Die kleine Pauschale von 696 € bei genau 40 km mindert dagegen die Bemessungsgrundlage. Erst bei mehr als 40 km steigt sie auf 1.356 €.
             </p>
           </details>
 
@@ -243,7 +238,7 @@
           <li><a href="/finanzen/familienbonus-rechner.html" style="text-decoration: none; color: var(--primary); font-weight: 500;">Familienbonus Plus Rechner</a></li>
         </ul>
       </div>
-<p class="help" style="margin:24px 0"><a href="/blog/pendlerpauschale-oesterreich-2026.html">Komplett-Guide Pendlerpauschale 2026</a> · <a href="https://www.bmf.gv.at/" rel="noopener" target="_blank">BMF</a></p>
+<p class="help" style="margin:24px 0"><a href="/blog/pendlerpauschale-oesterreich-2026.html">Komplett-Guide Pendlerpauschale 2026</a> · <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/pendlerfoerderung-das-pendlerpauschale/allgemeines-zum-pendlerpauschale.html" rel="noopener" target="_blank">BMF – Entfernungsstufen</a></p>
 </main>
 
   <a class="net-bar" href="#resPauschaleYear" data-mirror="resPauschaleYear">Pendlerpauschale <strong>--</strong><span class="net-bar-cta">Details<svg class="icon" width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></span></a>
@@ -284,22 +279,22 @@
 
       if (isUnreasonable) {
         // Große Pendlerpauschale
-        if (dist >= 2 && dist < 20) {
+        if (dist >= 2 && dist <= 20) {
           pauschaleYear = 372;
-        } else if (dist >= 20 && dist < 40) {
+        } else if (dist > 20 && dist <= 40) {
           pauschaleYear = 1476;
-        } else if (dist >= 40 && dist < 60) {
+        } else if (dist > 40 && dist <= 60) {
           pauschaleYear = 2568;
-        } else if (dist >= 60) {
+        } else if (dist > 60) {
           pauschaleYear = 3672;
         }
       } else {
         // Kleine Pendlerpauschale
-        if (dist >= 20 && dist < 40) {
+        if (dist >= 20 && dist <= 40) {
           pauschaleYear = 696;
-        } else if (dist >= 40 && dist < 60) {
+        } else if (dist > 40 && dist <= 60) {
           pauschaleYear = 1356;
-        } else if (dist >= 60) {
+        } else if (dist > 60) {
           pauschaleYear = 2016;
         }
       }
@@ -325,12 +320,15 @@
       resBox.style.display = '';
       document.getElementById('resPauschaleYear').textContent = pauschaleYearAdj.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
       document.getElementById('resEuroYear').textContent = euroYearAdj.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-      document.getElementById('resMonthCombined').textContent = (pauschaleMonth + euroMonth).toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
       resPauschale.textContent = pauschaleMonth.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
       resEuro.textContent = euroMonth.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
       let text = `Jahreswerte: Pendlerpauschale <strong>${pauschaleYearAdj.toLocaleString('de-AT', { maximumFractionDigits: 2 })} €</strong> und Pendlereuro <strong>${euroYearAdj.toLocaleString('de-AT', { maximumFractionDigits: 2 })} €</strong> (${dist} km × 6 €/km). Monatlich entspricht das <strong>${pauschaleMonth.toLocaleString('de-AT', { maximumFractionDigits: 2 })} €</strong> Pauschale plus <strong>${euroMonth.toLocaleString('de-AT', { maximumFractionDigits: 2 })} €</strong> Pendlereuro.`;
-      if (multiplier < 1.0) {
+      if (!multiplier) {
+        text = 'Bei weniger als vier Pendeltagen im Monat entfallen beide Beträge.';
+      } else if (!pauschaleYear) {
+        text = 'Die Mindestentfernung für die gewählte Pauschale ist nicht erreicht.';
+      } else if (multiplier < 1.0) {
         text += ` (Aliquotiert auf ${days === 'two-thirds' ? '2/3' : '1/3'} wegen Teilanwesenheit).`;
       }
       info.innerHTML = text;

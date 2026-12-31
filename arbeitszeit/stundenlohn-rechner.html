@@ -5,12 +5,12 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stundenlohnrechner Österreich 2027 | rechnify.at</title>
-  <meta name="description" content="Stundenlohnrechner Österreich 2027: Monatsgehalt in Stundenlohn umrechnen und umgekehrt, mit Stunden pro Monat (38,5 h = 166,8) und Netto." />
+  <title>Stundenlohnrechner Österreich 2027 – brutto und netto</title>
+  <meta name="description" content="38,5 Stunden pro Woche sind im Schnitt 166,83 Stunden im Monat. Berechne deinen Stundenlohn aus dem Gehalt oder umgekehrt, mit und ohne 13. und 14. Gehalt." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Stundenlohnrechner Österreich 2027 | rechnify.at" />
-  <meta property="og:description" content="Stundenlohnrechner Österreich 2027: Monatsgehalt in Stundenlohn umrechnen und umgekehrt, mit Stunden pro Monat (38,5 h = 166,8) und Netto." />
+  <meta property="og:title" content="Stundenlohnrechner Österreich 2027 – brutto und netto" />
+  <meta property="og:description" content="38,5 Stunden pro Woche sind im Schnitt 166,83 Stunden im Monat. Berechne deinen Stundenlohn aus dem Gehalt oder umgekehrt, mit und ohne 13. und 14. Gehalt." />
   <meta property="og:url" content="https://rechnify.at/arbeitszeit/stundenlohn-rechner.html" />
   <meta property="og:locale" content="de_AT" />
   <meta property="og:locale:alternate" content="de_DE" />
@@ -82,7 +82,7 @@
       "name": "Gibt es einen gesetzlichen Mindestlohn in Österreich?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein. Österreich hat keinen gesetzlichen Mindestlohn, die Mindestlöhne regeln die Kollektivverträge (KV). Nach Angaben des Sozialministeriums sehen die meisten KV mindestens 1.700 € brutto, 14-mal im Jahr, vor. Bei 38,5 Wochenstunden sind das rund 11,90 € pro Stunde. Die 2.000-€-Marke ist eine Forderung des ÖGB, nicht überall erreicht. Die aktuellen KV-Mindestlöhne je Branche stehen im Artikel Mindestlohn Österreich 2026."
+        "text": "Nein. Österreich hat keinen gesetzlichen Mindestlohn, die Mindestlöhne regeln die Kollektivverträge (KV). Nach Angaben des Sozialministeriums sehen die meisten KV mindestens 1.700 € brutto, 14-mal im Jahr, vor. Bei 38,5 Wochenstunden sind das rund 11,90 € pro Stunde. Die 2.000-€-Marke ist eine Forderung des ÖGB, nicht überall erreicht. Die aktuellen KV-Mindestlöhne je Branche stehen im Artikel Mindestlohn Österreich 2027."
       }
     }, {
       "@type": "Question",
@@ -103,7 +103,7 @@
       "name": "Welchen Einfluss haben Urlaubs- und Weihnachtsgeld auf den Stundenlohn?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Da in Österreich in der Regel 14 Gehälter ausgezahlt werden, müssen das 13. und 14. Gehalt für den korrekten Stundenlohn einbezogen werden (Jahresgehalt geteilt durch Jahresarbeitszeit)."
+        "text": "Bei 3.000 € Monatsbrutto und 38,5 Wochenstunden beträgt der Grundlohn 17,98 € pro Stunde. Mit zwei zusätzlichen Monatsgehältern sind es im Jahresschnitt 20,98 €. Beim Jahresbrutto sind diese Zahlungen schon enthalten."
       }
     }]
   }
@@ -150,7 +150,7 @@
           <div class="cockpit-header-main">
             <div>
               <h1>Stundenlohnrechner Österreich 2027</h1>
-              <p>Berechne deinen Brutto-Stundenlohn aus Monats- oder Jahresgehalt — inkl. Netto-Schätzung.</p>
+              <p>Wie viel verdienst du pro Stunde? Vergleiche den Grundlohn mit dem Jahresdurchschnitt inklusive Sonderzahlungen.</p>
             </div>
           </div>
         </div>
@@ -164,6 +164,7 @@
               <select id="inputMode" onchange="toggleMode()">
                 <option value="monthly">Monatsgehalt (Brutto)</option>
                 <option value="annual">Jahresgehalt (Brutto)</option>
+                <option value="hourly">Stundenlohn (Brutto)</option>
               </select>
             </div>
 
@@ -186,7 +187,7 @@
 
             <!-- Jahresgehalt -->
             <div class="input-group" id="annualGroup" style="display:none;">
-              <label for="annual">Bruttojahresgehalt</label>
+              <label for="annual">Jahresbrutto inkl. Sonderzahlungen</label>
               <div class="input-suffix">
                 <input type="number" id="annual" value="55678" placeholder="z.B. 49.000" min="0" step="500" inputmode="numeric" oninput="calculate()" />
                 <span class="suffix">€</span>
@@ -199,6 +200,11 @@
                 <button type="button" class="quick-chip" data-target="annual" data-val="63000">63.000 €</button>
                 <button type="button" class="quick-chip" data-target="annual" data-val="84000">84.000 €</button>
               </div>
+            </div>
+
+            <div class="input-group" id="hourlyGroup" style="display:none;">
+              <label for="hourly">Brutto pro Stunde ohne Sonderzahlungen (€)</label>
+              <input type="number" id="hourly" value="18" min="0" step="0.01" inputmode="decimal" oninput="calculate()" />
             </div>
 
             <!-- Wochenstunden -->
@@ -278,15 +284,20 @@
           <div class="cockpit-right">
             <div id="result">
               <div class="hero-net-card">
-                <span class="hero-net-label">Brutto-Stundenlohn</span>
+                <span class="hero-net-label">Brutto pro Stunde im Jahresschnitt</span>
                 <div class="hero-net-val" id="resHourlyBrutto">–</div>
-                <div class="hero-net-sub">pro Arbeitsstunde</div>
+                <div class="hero-net-sub" id="hourlyBasis"></div>
 
                 <div class="sub-cards-grid">
                   <div class="sub-net-card">
-                    <div class="label">Netto-Stundenlohn (ca.)</div>
+                    <div class="label">Brutto pro Monat</div>
+                    <div class="val" id="monthlyPay">–</div>
+                    <div class="desc">ohne Sonderzahlungen</div>
+                  </div>
+                  <div class="sub-net-card">
+                    <div class="label">Netto pro Stunde (ca.)</div>
                     <div class="val" id="resHourlyNetto" style="color: var(--color-ink, #0f172a); font-weight:700;">–</div>
-                    <div class="desc">Schätzwert nach SV &amp; LSt</div>
+                    <div class="desc">Jahresschnitt · bestehender Job</div>
                   </div>
                   <div class="sub-net-card">
                     <div class="label">Monatsstunden</div>
@@ -345,9 +356,10 @@
           </tbody>
         </table>
         </div>
-      <p class="help">Netto pro Monat (12×) bei 14 Gehältern, Lohnsteuer und Sozialversicherung 2027, bestehendes Dienstverhältnis. Orientierungswerte.</p>
+      <p class="help">Netto eines regulären Monats bei 14 Gehältern. Berechnet mit dem <a href="https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_260/BGBLA_2026_II_260.pdfsig">Lohnsteuertarif 2027</a> und den <a href="https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.912177">SV-Richtwerten</a> für einen bestehenden Job.</p>
 
       <h2>Monatsgehalt in Stundenlohn umrechnen</h2>
+      <p>Bei 3.000 € brutto und 38,5 Wochenstunden sind es 17,98 € pro Stunde ohne Sonderzahlungen. Mit zwei zusätzlichen Monatsgehältern steigt der Jahresdurchschnitt auf 20,98 € pro Stunde. Die Tabelle zeigt den Grundlohn ohne Sonderzahlungen.</p>
       <div style="overflow-x:auto;margin:12px 0;">
         <table style="width:100%;border-collapse:collapse;font-size:0.92rem;">
           <thead><tr><th scope="col" style="padding:8px 6px;text-align:left;border-bottom:2px solid var(--border);">Brutto/Monat</th><th scope="col" style="padding:8px 6px;text-align:right;border-bottom:2px solid var(--border);">Stundenlohn (38,5 h)</th><th scope="col" style="padding:8px 6px;text-align:right;border-bottom:2px solid var(--border);">Stundenlohn (40 h)</th><th scope="col" style="padding:8px 6px;text-align:right;border-bottom:2px solid var(--border);">Stundenlohn (30 h)</th></tr></thead>
@@ -404,7 +416,7 @@
           <details style="margin-bottom: 12px;">
             <summary style="cursor:pointer; font-weight:600; font-size:var(--text-sm); padding: 10px 0;">Welchen Einfluss haben Urlaubs- und Weihnachtsgeld auf den Stundenlohn?</summary>
             <p style="font-size:var(--text-sm); color:var(--muted); padding: 10px 0 4px;">
-              Da in Österreich in der Regel 14 Gehälter ausgezahlt werden, müssen das 13. und 14. Gehalt für den korrekten Stundenlohn einbezogen werden (Jahresgehalt geteilt durch Jahresarbeitszeit), da sich dein tatsächlicher Stundenlohn sonst künstlich verringern darstellen würde.
+              Bei 3.000 € Monatsbrutto und 38,5 Wochenstunden beträgt der Grundlohn 17,98 € pro Stunde. Mit zwei zusätzlichen Monatsgehältern sind es im Jahresschnitt 20,98 €. Beim Jahresbrutto sind diese Zahlungen schon enthalten.
             </p>
           </details>
 
@@ -483,6 +495,7 @@
       const mode = document.getElementById('inputMode').value;
       document.getElementById('monthlyGroup').style.display = mode === 'monthly' ? '' : 'none';
       document.getElementById('annualGroup').style.display = mode === 'annual' ? '' : 'none';
+      document.getElementById('hourlyGroup').style.display = mode === 'hourly' ? '' : 'none';
       calculate();
     }
 
@@ -493,7 +506,7 @@
     });
 
     function fmt(n) {
-      return n.toFixed(2).replace('.', ',') + ' €';
+      return n.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
     }
 
     function calculate() {
@@ -503,27 +516,23 @@
         ? parseFloat(document.getElementById('customHours').value) || 0
         : parseFloat(weekSel);
 
-      let monthBrutto = 0;
-      if (mode === 'monthly') {
-        monthBrutto = parseFloat(document.getElementById('monthly').value) || 0;
-      } else {
-        monthBrutto = (parseFloat(document.getElementById('annual').value) || 0) / 12;
-      }
-
-      if (!monthBrutto || !weekH) {
+      const hasSonder = document.getElementById('sonder').value === 'yes';
+      const payments = hasSonder ? 14 : 12;
+      const yearH = weekH * 52;
+      const monthH = yearH / 12;
+      const amount = document.getElementById(mode).valueAsNumber;
+      const monthBrutto = mode === 'hourly' ? amount * monthH : mode === 'annual' ? amount / payments : amount;
+      if (!(monthBrutto > 0 && weekH >= 1 && weekH <= 60)) {
         document.getElementById('result').style.display = 'none';
+        document.getElementById('resHourlyBrutto').textContent = '–';
+        document.getElementById('zuschlagResult').style.display = 'none';
         return;
       }
 
-      const hasSonder = document.getElementById('sonder').value === 'yes';
-      // Jahresbrutto inkl. Sonderzahlungen
-      const yearBrutto = hasSonder ? monthBrutto * 14 : monthBrutto * 12;
-
-      const weeklyH  = weekH;
-      const yearH    = weeklyH * 52;
-      const monthH   = yearH / 12;
-
-      // Stundenlohn Brutto = Jahresbrutto / Jahresstunden
+      const yearBrutto = monthBrutto * payments;
+      const baseRate = monthBrutto / monthH;
+      document.getElementById('monthlyPay').textContent = fmt(monthBrutto);
+      document.getElementById('hourlyBasis').textContent = 'Grundlohn ' + fmt(baseRate) + ' pro Stunde · ' + payments + ' Gehälter';
       const hourlyBrutto = yearBrutto / yearH;
 
       // Netto schätzen
@@ -535,22 +544,7 @@
       document.getElementById('resMonthHours').textContent   = monthH.toFixed(1).replace('.', ',') + ' h';
       document.getElementById('resYearHours').textContent    = yearH.toFixed(0) + ' h';
 
-      const minLohn = 12.00;
-      let info = '';
-      if (hourlyBrutto < minLohn) {
-        info = `Dein Stundenlohn (${fmt(hourlyBrutto)}) liegt unter ca. ${fmt(minLohn)}. Das ist weniger, als die meisten Kollektivverträge vorsehen. Prüfe deinen KV: <a href="/blog/mindestlohn-oesterreich-2026.html">KV-Mindestlöhne 2026 nach Branche</a>.`;
-      } else {
-        info = `Dein Brutto-Stundenlohn liegt bei ${fmt(hourlyBrutto)}. Der Netto-Stundenlohn (ca. ${fmt(hourlyNetto)}) ist eine Schätzung — für eine genaue Berechnung nutze unseren <a href="/finanzen/gehaltsrechner.html">Gehaltsrechner</a>.`;
-      }
-      
-      // Premium Feature: Freelancer Check
-      const freelancerRate = hourlyBrutto * 2.2;
-      info += `<div style="margin-top: 16px; padding: 12px; background: var(--color-info-bg); border: 1px solid var(--color-rule, #e2e8f0); border-radius: 8px; color: var(--color-accent); font-size: 14px;">
-        <strong>Freelancer-Check (Premium Info)</strong><br/>
-        Um als Selbstständiger/Freelancer das gleiche Netto wie jetzt zu haben (inkl. Urlaubsanspruch, Krankenstand, 13./14. Gehalt und SVS-Risiko), müsstest du deinen Kunden mindestens <strong>${fmt(freelancerRate)} / Stunde</strong> in Rechnung stellen.
-      </div>`;
-
-      document.getElementById('infoBox').innerHTML = info;
+      document.getElementById('infoBox').innerHTML = 'Der Grundlohn basiert auf dem Monatsgehalt. Für den Jahresschnitt teilen wir das gesamte Jahresbrutto durch die Jahresstunden. Für Zuschläge kann dein Kollektivvertrag einen anderen Teiler vorsehen. <a href="/blog/mindestlohn-oesterreich-2026.html">KV-Mindestlöhne</a> · <a href="/finanzen/gehaltsrechner.html">Gehaltsrechner</a> · <a href="/arbeitszeit/teilzeitrechner.html">Teilzeit netto vergleichen</a>';
 
       // Zuschläge
       const zuschlagEl = document.getElementById('zuschlagResult');
@@ -566,14 +560,14 @@
         const h = parseFloat(document.getElementById(hId).value) || 0;
         const z = parseFloat(document.getElementById(zId).value) || 0;
         if (h > 0) {
-          const pay = h * hourlyBrutto * (1 + z / 100);
+          const pay = h * baseRate * (1 + z / 100);
           zuschlagTotal += pay;
-          zuschlagLines.push(`${label}: ${h} h × ${fmt(hourlyBrutto)} × ${(1 + z / 100).toFixed(2).replace('.', ',')} = <strong>${fmt(pay)}</strong>`);
+          zuschlagLines.push(`${label}: ${h} h × ${fmt(baseRate)} × ${(1 + z / 100).toFixed(2).replace('.', ',')} = <strong>${fmt(pay)}</strong>`);
         }
       });
       if (zuschlagLines.length) {
         zuschlagEl.style.display = 'block';
-        zuschlagEl.innerHTML = `<strong>Brutto mit Zuschlägen:</strong> ${fmt(zuschlagTotal)}<br/>${zuschlagLines.join('<br/>')}`;
+        zuschlagEl.innerHTML = `<strong>Brutto mit Zuschlägen auf den Grundlohn:</strong> ${fmt(zuschlagTotal)}<br/>${zuschlagLines.join('<br/>')}`;
       } else {
         zuschlagEl.style.display = 'none';
       }

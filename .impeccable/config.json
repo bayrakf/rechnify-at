@@ -1,0 +1,43 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-31T12:29:50.098Z",
+        "reason": "Rechnify DESIGN.md specifies Space Grotesk for headings and financial figures. The approved brand refinement keeps this face."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "de/arbeitszeit/teilzeitrechner.html",
+          "finanzen/gehalt/lehrer-gehalt-netto.html"
+        ],
+        "createdAt": "2026-12-31T12:30:41.123Z",
+        "reason": "Verified in Chromium in both themes. Neither page renders .result-live, which supplies the flagged pseudo-element in shared CSS."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "de/arbeitszeit/teilzeitrechner.html",
+          "finanzen/gehalt/lehrer-gehalt-netto.html"
+        ],
+        "createdAt": "2026-12-31T12:30:41.152Z",
+        "reason": "Verified computed shadows in Chromium. Dark mode uses neutral black shadows at 40% and 35%. The tinted token is the light theme at 5%."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "finanzen/gehalt/lehrer-gehalt-netto.html"
+        ],
+        "createdAt": "2026-12-31T12:30:41.170Z",
+        "reason": "The 46px tabs use a 2px selection underline directly on the tab row baseline. The border is intentional and the labels are vertically inset."
+      }
+    ]
+  }
+}

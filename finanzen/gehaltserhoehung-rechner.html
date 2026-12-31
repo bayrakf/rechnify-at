@@ -5,12 +5,12 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gehaltserhöhung Rechner Österreich 2026 | rechnify.at</title>
-  <meta name="description" content="Berechne kostenlos, wie viel Netto von deiner Gehaltserhöhung in Österreich übrig bleibt. Vorher-Nachher-Vergleich inkl. Lohnsteuer & SV." />
+  <title>Gehaltserhöhung 2027 – wie viel bleibt netto in Österreich? | rechnify.at</title>
+  <meta name="description" content="Wie viel bringen 100, 200 oder 500 € mehr brutto? Vergleiche dein Netto vor und nach der Gehaltserhöhung pro Monat und Jahr in Österreich 2027." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Gehaltserhöhung Rechner Österreich (Brutto/Netto) | rechnify.at" />
-  <meta property="og:description" content="Berechne kostenlos, wie viel Netto von deiner Gehaltserhöhung in Österreich übrig bleibt. Vorher-Nachher-Vergleich inkl. Lohnsteuer & SV." />
+  <meta property="og:title" content="Gehaltserhöhung 2027 – wie viel bleibt netto in Österreich? | rechnify.at" />
+  <meta property="og:description" content="Wie viel bringen 100, 200 oder 500 € mehr brutto? Vergleiche dein Netto vor und nach der Gehaltserhöhung pro Monat und Jahr in Österreich 2027." />
   <meta property="og:url" content="https://rechnify.at/finanzen/gehaltserhoehung-rechner.html" />
   <meta property="og:locale" content="de_AT" />
   <meta property="og:locale:alternate" content="de_DE" />
@@ -150,7 +150,7 @@
         <div class="cockpit-header">
           <div class="cockpit-header-main">
             <div>
-              <h1>Gehaltserhöhung Rechner Österreich 2026</h1>
+              <h1>Gehaltserhöhung 2027 – wie viel bleibt netto in Österreich?</h1>
               <p>Finde heraus, wie viel Netto-Plus dir von deiner Bruttogehaltserhöhung in Österreich wirklich bleibt.</p>
             </div>
           </div>
@@ -260,8 +260,8 @@
         </div>
 
         <div class="help">
-          <strong>Steuerliche Progression in Österreich (2026):</strong><br/>
-          In Österreich steigt der Lohnsteuersatz progressiv an (Stufen von 20% bis 55%). Eine Gehaltserhöhung wird daher oft mit einem höheren Grenzsteuersatz versteuert als dein bisheriges Einkommen. Dieser Rechner zeigt dir exakt den Grenzsteuereffekt auf deine Gehaltserhöhung.
+          <strong>Lohnsteuer und Sozialversicherung 2027</strong><br/>
+          Für den Vergleich gilt ein am 31.12.2026 bestehendes Dienstverhältnis. Nur der Gehaltsanteil oberhalb einer Tarifgrenze fällt in die höhere Steuerstufe. Bei einem neuen Arbeitgeber nutze den <a href="/finanzen/jobwechsel-netto-vergleich.html">Jobwechselrechner</a>.
         </div>
 
       </div>
@@ -311,109 +311,17 @@
   <script src="/assets/js/ui.js?v=3.4"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
+  <script src="/assets/js/at-engine.js?v=1"></script>
   <script>
     'use strict';
-
-    // Same calculation engine as AT Gehaltsrechner (2026)
-    function calculateATNet(grossMonthly, hasSonder) {
-      // AV-Versichertenanteil 2026 gestaffelt; bis zur Geringfuegigkeitsgrenze keine SV
-      const AV = grossMonthly <= 2225 ? 0 : grossMonthly <= 2427 ? 0.01 : grossMonthly <= 2630 ? 0.02 : 0.0295;
-      const SV_RATE = grossMonthly <= 551.10 ? 0 : 0.1512 + AV;
-      const SV_RATE_SONDER = grossMonthly <= 551.10 ? 0 : 0.1412 + AV;
-      const BBG_MONTHLY = 6930;
-      const VAB_MONTHLY = 496 / 12; // 41.33 €
-      
-      let svMonthly = grossMonthly * SV_RATE;
-      if (grossMonthly > BBG_MONTHLY) svMonthly = BBG_MONTHLY * SV_RATE;
-      
-      const taxBaseMonthly = grossMonthly - svMonthly;
-      const taxBaseYearly = Math.max(0, taxBaseMonthly * 12 - 132); // Werbungskostenpauschale
-      
-      let taxYearly = 0;
-      if (taxBaseYearly > 104859) {
-        taxYearly += (taxBaseYearly - 104859) * 0.50;
-        taxYearly += (104859 - 70365) * 0.48;
-        taxYearly += (70365 - 36458) * 0.40;
-        taxYearly += (36458 - 21992) * 0.30;
-        taxYearly += (21992 - 13539) * 0.20;
-      } else if (taxBaseYearly > 70365) {
-        taxYearly += (taxBaseYearly - 70365) * 0.48;
-        taxYearly += (70365 - 36458) * 0.40;
-        taxYearly += (36458 - 21992) * 0.30;
-        taxYearly += (21992 - 13539) * 0.20;
-      } else if (taxBaseYearly > 36458) {
-        taxYearly += (taxBaseYearly - 36458) * 0.40;
-        taxYearly += (36458 - 21992) * 0.30;
-        taxYearly += (21992 - 13539) * 0.20;
-      } else if (taxBaseYearly > 21992) {
-        taxYearly += (taxBaseYearly - 21992) * 0.30;
-        taxYearly += (21992 - 13539) * 0.20;
-      } else if (taxBaseYearly > 13539) {
-        taxYearly += (taxBaseYearly - 13539) * 0.20;
-      }
-
-      let taxMonthly = (taxYearly / 12) - VAB_MONTHLY;
-      if (taxMonthly < 0) taxMonthly = 0;
-
-      const netMonthly = grossMonthly - svMonthly - taxMonthly;
-      
-      let grossSonder = 0;
-      let svSonder = 0;
-      let taxSonder = 0;
-      let netSonder = 0;
-
-      if (hasSonder) {
-        grossSonder = grossMonthly;
-        svSonder = grossSonder * SV_RATE_SONDER;
-        if (grossSonder > BBG_MONTHLY) svSonder = BBG_MONTHLY * SV_RATE_SONDER;
-        
-        let sonderTaxBase = (grossSonder - svSonder) * 2;
-        let sonderTaxYearly = 0;
-        let remaining = sonderTaxBase;
-        
-        if (remaining > 620 && grossSonder * 2 > 2615) { // Freigrenze sonstige Bezuege 2026
-          let t1 = Math.min(remaining - 620, 24380);
-          sonderTaxYearly += t1 * 0.06;
-          remaining -= (620 + t1);
-          
-          if (remaining > 0) {
-            let t2 = Math.min(remaining, 25000);
-            sonderTaxYearly += t2 * 0.27;
-            remaining -= t2;
-            
-            if (remaining > 0) {
-              let t3 = Math.min(remaining, 33333);
-              sonderTaxYearly += t3 * 0.3575;
-            }
-          }
-        }
-        taxSonder = sonderTaxYearly / 2;
-        if (taxSonder < 0) taxSonder = 0;
-        netSonder = grossSonder - svSonder - taxSonder;
-      }
-
-      const totalGrossYear = (grossMonthly * 12) + (grossSonder * 2);
-      const totalSvYear = (svMonthly * 12) + (svSonder * 2);
-      const totalTaxYear = (taxMonthly * 12) + (taxSonder * 2);
-      const totalNetYear = totalGrossYear - totalSvYear - totalTaxYear;
-
-      return {
-        grossMonthly,
-        svMonthly,
-        taxMonthly,
-        netMonthly,
-        totalGrossYear,
-        totalNetYear
-      };
-    }
 
     document.getElementById('calculate').addEventListener('click', () => {
       const currentGross = parseFloat(document.getElementById('currentGross').value) || 0;
       const raiseAmount = parseFloat(document.getElementById('raiseAmount').value) || 0;
       const hasSonder = document.getElementById('hasSonderzahlungen').value === 'ja';
 
-      const oldCalc = calculateATNet(currentGross, hasSonder);
-      const newCalc = calculateATNet(currentGross + raiseAmount, hasSonder);
+      const oldCalc = calcTaxes(currentGross, hasSonder);
+      const newCalc = calcTaxes(currentGross + raiseAmount, hasSonder);
 
       const netMonthlyDiff = newCalc.netMonthly - oldCalc.netMonthly;
       const netYearlyDiff = newCalc.totalNetYear - oldCalc.totalNetYear;
@@ -425,12 +333,12 @@
       document.getElementById('resNetMonthlyDiff').textContent = '+ ' + netMonthlyDiff.toLocaleString('de-AT', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
       document.getElementById('resPercentageKeep').textContent = `Du behältst ca. ${percentageKeep.toFixed(0)}% deiner Gehaltserhöhung.`;
 
-      document.getElementById('grossOld').textContent = oldCalc.grossMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
+      document.getElementById('grossOld').textContent = currentGross.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
       document.getElementById('svOld').textContent = oldCalc.svMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
       document.getElementById('taxOld').textContent = oldCalc.taxMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
       document.getElementById('netOld').textContent = oldCalc.netMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
 
-      document.getElementById('grossNew').textContent = newCalc.grossMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
+      document.getElementById('grossNew').textContent = (currentGross + raiseAmount).toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
       document.getElementById('svNew').textContent = newCalc.svMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
       document.getElementById('taxNew').textContent = newCalc.taxMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';
       document.getElementById('netNew').textContent = newCalc.netMonthly.toLocaleString('de-AT', {maximumFractionDigits: 0}) + ' €';

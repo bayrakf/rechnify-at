@@ -185,7 +185,7 @@ def render(
     <article class="content-section">
       <h1>{h1}</h1>
       <p class="subtitle">{intro}</p>
-{body_sections}      <p class="help" style="margin-top:24px;">Alle Berechnungen sind Orientierungswerte und ersetzen keine Beratung. Stand: 2026.</p>
+{body_sections}      <p class="help" style="margin-top:24px;">Alle Berechnungen sind Orientierungswerte und ersetzen keine Beratung.</p>
     </article>
   </main>
   <footer class="site-footer">
@@ -376,7 +376,7 @@ def build() -> int:
             title="Brutto Netto & Finanz-Rechner DE 2026 | rechnify.at",
             description="Alle Rechner für Deutschland 2026: Brutto-Netto-Gehaltsrechner, Kirchensteuer, Pendlerpauschale, Arbeitszeit und Elterngeld. Kostenlos.",
             h1="Rechner für Deutschland",
-            intro="Alle Rechner nach deutschem Steuer- und Arbeitsrecht, Stand 2026. Für Österreich gibt es eigene Varianten mit AT-Regeln.",
+            intro="Die Gehaltsrechner zeigen Schätzungen für 2027. Das Berechnungsjahr steht beim jeweiligen Rechner. Für Österreich gibt es eigene Varianten mit AT-Regeln.",
             sections=[
                 (
                     "Bereiche im Überblick",
@@ -419,14 +419,14 @@ def build() -> int:
         render(
             path="finanzen/gehalt/index.html",
             lang="de-AT",
-            title="Gehalt nach Beruf & Stadt Österreich 2026 | rechnify.at",
-            description="Was verdient man in Österreich? Durchschnittsgehälter nach Beruf und Stadt, jeweils mit Brutto-Netto-Berechnung für 2026.",
+            title="Gehalt Österreich 2027 – Netto nach Beruf und Stadt | rechnify.at",
+            description="Wie viel bleibt in Österreich netto? Gehaltsrechner 2027 nach Beruf mit Beispielen, Quellen und Vergleich von Vollzeit und Teilzeit.",
             h1="Gehalt nach Beruf & Stadt in Österreich",
-            intro="Durchschnittsgehälter für Österreich, jeweils direkt mit Brutto-Netto-Berechnung inklusive 13. und 14. Gehalt.",
+            intro="Berechne dein Netto 2027 mit oder ohne Sonderzahlungen. Berufsbeispiele und Einstiegsgehälter beziehen sich auf das jeweils angegebene Quellenjahr.",
             sections=[
                 (
                     "Gehalt nach Stadt",
-                    "Regionale Gehaltsunterschiede in den größten Städten Österreichs.",
+                    "Zum Gehaltsrechner für deine Stadt.",
                     link_list(cities_at, with_desc=False),
                 ),
                 (
@@ -457,10 +457,10 @@ def build() -> int:
         render(
             path="de/finanzen/gehalt/index.html",
             lang="de-DE",
-            title="Gehalt nach Beruf & Stadt Deutschland 2026 | rechnify.at",
-            description="Was verdient man in Deutschland? Durchschnittsgehälter nach Beruf und Stadt, jeweils mit Brutto-Netto-Berechnung für 2026.",
+            title="Gehalt nach Beruf & Stadt Deutschland 2027 | rechnify.at",
+            description="Was verdient man in Deutschland? Gehaltsbeispiele nach Beruf und Stadt mit Netto-Schätzung für 2027.",
             h1="Gehalt nach Beruf & Stadt in Deutschland",
-            intro="Durchschnittsgehälter für Deutschland, jeweils direkt mit Brutto-Netto-Berechnung nach deutschem Steuerrecht.",
+            intro="Vergleiche Bruttogehälter nach Beruf und Stadt. Das Netto für 2027 basiert auf den neuen Sozialversicherungsgrenzen und vorläufig auf dem Steuertarif 2026.",
             sections=[
                 (
                     "Gehalt nach Stadt",

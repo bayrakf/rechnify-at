@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3.550 € Brutto in Netto Deutschland | rechnify.at</title>
-  <meta name="description" content="Wie viel Netto bleibt von 3.550 € Brutto in Deutschland? Berechne sofort Steuern, SV und dein Gehalt für 2026." />
+  <meta name="description" content="3.550 € brutto ergeben 2027 etwa 2.361 € netto pro Monat in Steuerklasse 1, kinderlos und ohne Kirchensteuer. Die Lohnsteuer ist vorläufig." />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="3.550 € Brutto in Netto Deutschland" />
-  <meta property="og:description" content="Wie viel Netto bleibt von 3.550 € Brutto in Deutschland? Berechne sofort Steuern, SV und dein Gehalt für 2026." />
-  <meta property="og:url" content="https://rechnify.at/de/finanzen/gehaltsrechner.html" />
+  <meta property="og:description" content="3.550 € brutto ergeben 2027 etwa 2.361 € netto pro Monat in Steuerklasse 1, kinderlos und ohne Kirchensteuer. Die Lohnsteuer ist vorläufig." />
+  <meta property="og:url" content="https://rechnify.at/de/finanzen/brutto-netto/3550-brutto-in-netto.html" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:locale:alternate" content="de_AT" />
   <meta property="og:site_name" content="rechnify.at" />
@@ -102,14 +102,14 @@
       "name": "Wie hoch sind die Sozialabgaben für Arbeitnehmer in Deutschland?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Die Sozialabgaben betragen für Arbeitnehmer ca. 21% bis 22% des Bruttogehalts. Sie setzen sich zusammen aus der Rentenversicherung (9,3%), Arbeitslosenversicherung (1,3%), Krankenversicherung (ca. 8,75% inkl. durchschnittlichem Zusatzbeitrag 2026) und Pflegeversicherung (1,8%, kinderlos ab 23 Jahren 2,4%)."
+        "text": "Die Sozialabgaben betragen für Arbeitnehmer ca. 21% bis 22% des Bruttogehalts. Sie setzen sich zusammen aus der Rentenversicherung (9,3%), Arbeitslosenversicherung (1,3%), Krankenversicherung (ca. 8,75% inkl. durchschnittlichem Zusatzbeitrag 2026/27) und Pflegeversicherung (1,8%, kinderlos ab 23 Jahren 2,4%)."
       }
     }, {
       "@type": "Question",
       "name": "Was ist der Grundfreibetrag in Deutschland?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der steuerliche Grundfreibetrag sichert das Existenzminimum ab und ist steuerfrei. Für das Jahr 2026 liegt er bei 12.348 € pro Person (bei Zusammenveranlagung in Steuerklasse 3 verdoppelt er sich auf 24.696 €)."
+        "text": "Der steuerliche Grundfreibetrag sichert das Existenzminimum ab und ist steuerfrei. Im verwendeten Tarif 2026 liegt er bei 12.348 € pro Person (bei Zusammenveranlagung in Steuerklasse 3 verdoppelt er sich auf 24.696 €)."
       }
     }, {
       "@type": "Question",
@@ -123,7 +123,7 @@
       "name": "Wie hoch ist die Beitragsbemessungsgrenze in Deutschland?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Die Beitragsbemessungsgrenze (BBG) bestimmt das maximale Einkommen, auf das Sozialabgaben gezahlt werden müssen. Für 2026 liegen die vorläufigen Grenzen bei 90.000 € bis 95.000 € jährlich in der Rentenversicherung und bei ca. 62.000 € bis 65.000 € in der Krankenversicherung."
+        "text": "Die Beitragsbemessungsgrenze deckelt das beitragspflichtige Gehalt. Monatliche Grenzen 2027 für Kranken- und Pflegeversicherung: 6.375 €, für Renten- und Arbeitslosenversicherung: 8.850 €. 2026 waren es 5.812,50 € und 8.450 €."
       }
     }, {
       "@type": "Question",
@@ -168,8 +168,8 @@
         
         <div class="calc-header">
           <div class="calc-icon">💶</div>
-          <h1 style="margin-bottom:8px;">Brutto Netto Rechner Deutschland</h1>
-          <p>Berechne dein Netto-Gehalt inklusive Sozialabgaben und Lohnsteuer für Deutschland.</p>
+          <h1 style="margin-bottom:8px;">3.550 € brutto – wie viel bleibt netto in Deutschland?</h1>
+          <p>3.550 € brutto ergeben 2027 etwa 2.361 € netto pro Monat in Steuerklasse 1, kinderlos und ohne Kirchensteuer. Die Lohnsteuer ist vorläufig.</p>
         </div>
 
         <div class="calc-body">
@@ -181,6 +181,13 @@
             </div>
           </div>
 
+          <div class="input-group">
+            <label for="taxYear">Berechnungsjahr</label>
+            <select id="taxYear" onchange="document.getElementById('calculate').click()">
+              <option value="2027" selected>2027 · Lohnsteuer vorläufig</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
           <div class="input-group">
             <label for="taxClass">Steuerklasse</label>
             <select id="taxClass">
@@ -208,14 +215,14 @@
               <div class="input-group" style="margin: 0;">
                 <label for="hoursCurrent">Aktuelle Stunden</label>
                 <div class="input-suffix">
-                  <input type="number" id="hoursCurrent" value="40" min="1" max="60">
+                  <input type="number" id="hoursCurrent" value="40" min="1" max="60" step="0.5" inputmode="decimal">
                   <span class="suffix" style="border-left: none; background: transparent; padding-left: 0;">h</span>
                 </div>
               </div>
               <div class="input-group" style="margin: 0;">
                 <label for="hoursTarget">Ziel-Stunden</label>
                 <div class="input-suffix">
-                  <input type="number" id="hoursTarget" value="32" min="1" max="60">
+                  <input type="number" id="hoursTarget" value="32" min="1" max="60" step="0.5" inputmode="decimal">
                   <span class="suffix" style="border-left: none; background: transparent; padding-left: 0;">h</span>
                 </div>
               </div>
@@ -324,8 +331,8 @@
         </div>
 
         <div class="help">
-          <strong>Grundlagen der Berechnung (Deutschland, Stand 2026):</strong><br/>
-          Dieser Schnellrechner nutzt vereinfachte Näherungswerte für Lohnsteuer und Sozialabgaben (Renten-, Kranken-, Pflege- und Arbeitslosenversicherung). Individuelle Freibeträge, Beitragsbemessungsgrenzen und kassenindividuelle Zusatzbeiträge können das tatsächliche Netto geringfügig verändern.
+          <strong>Modellrechnung für Deutschland</strong><br/>
+          2027 gelten die neuen SV-Grenzen und 633 € Minijobgrenze. Die Lohnsteuer ist nach dem Tarif 2026 geschätzt (<a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/Steuern/Steuerarten/Lohnsteuer/Programmablaufplan/2026-12-04-berechnung-ermittlung-LSt-ab-Januar-2027.html">Übergangsregelung des BMF</a>). Die Beispiele gelten für Kinderlose ab 23 Jahren außerhalb Sachsens ohne Kirchensteuer.
         </div>
 
       </div>
@@ -339,11 +346,11 @@
         <h3>So setzt sich dein Netto zusammen</h3>
         <p>Von deinen 3.550 € Brutto werden folgende Abzüge berechnet:</p>
         <ul>
-          <li><strong>Sozialversicherung (SV):</strong> ca. 772 € (21,75 % des Bruttos, kinderlos)</li>
+          <li><strong>Sozialversicherung:</strong> 2027 ca. 772 € pro Monat (Modell für Kinderlose ab 23 Jahren außerhalb Sachsens).</li>
           <li><strong>Lohnsteuer:</strong> Progressiver Steuertarif, abhängig von der Steuerklasse</li>
           <li><strong>Solidaritätszuschlag & Kirchensteuer:</strong> Soli erst ab ca. 20.350 € Lohnsteuer im Jahr, Kirchensteuer 8 bis 9 % der Lohnsteuer (nur bei Kirchenmitgliedschaft)</li>
         </ul>
-        <p>Das <strong>Netto-Gehalt</strong> ist der Betrag, der tatsächlich auf dein Konto überwiesen wird. Verwende den Rechner oben, um die exakte Summe zu sehen.</p>
+        <p>Das <strong>Netto-Gehalt</strong> ist der Betrag, der tatsächlich auf dein Konto überwiesen wird. Verwende den Rechner oben, für eine individuelle Schätzung.</p>
         
         <h3>3.550 € Brutto – Jahresübersicht</h3>
         <p>Bei 3.550 € monatlichem Brutto ergeben sich folgende Jahreswerte:</p>
@@ -390,14 +397,14 @@
           <div class="faq-item">
             <button class="faq-question" type="button">Wie hoch sind die Sozialabgaben in Deutschland?</button>
             <div class="faq-answer">
-              <p>Der Arbeitnehmeranteil an den Sozialabgaben liegt in der Regel bei rund 21% bis 22% des Bruttogehalts. Sie setzen sich zusammen aus der Rentenversicherung (9,3%), Arbeitslosenversicherung (1,3%), Krankenversicherung (ca. 8,75% inkl. durchschnittlichem Zusatzbeitrag 2026) und Pflegeversicherung (1,8%, kinderlos ab 23 Jahren 2,4%).</p>
+              <p>Der Arbeitnehmeranteil an den Sozialabgaben liegt in der Regel bei rund 21% bis 22% des Bruttogehalts. Sie setzen sich zusammen aus der Rentenversicherung (9,3%), Arbeitslosenversicherung (1,3%), Krankenversicherung (ca. 8,75% inkl. durchschnittlichem Zusatzbeitrag 2026/27) und Pflegeversicherung (1,8%, kinderlos ab 23 Jahren 2,4%).</p>
             </div>
           </div>
           
           <div class="faq-item">
             <button class="faq-question" type="button">Was ist der Grundfreibetrag?</button>
             <div class="faq-answer">
-              <p>Der steuerliche Grundfreibetrag sichert das Existenzminimum ab und bleibt komplett steuerfrei. Für das Jahr 2026 liegt er bei 12.348 € pro Person (Steuerklasse 1/4). Bei Paaren in Steuerklasse 3 verdoppelt er sich auf 24.696 €.</p>
+              <p>Der steuerliche Grundfreibetrag sichert das Existenzminimum ab und bleibt komplett steuerfrei. Im verwendeten Tarif 2026 liegt er bei 12.348 € pro Person (Steuerklasse 1/4). Bei Paaren in Steuerklasse 3 verdoppelt er sich auf 24.696 €.</p>
             </div>
           </div>
 
@@ -411,7 +418,7 @@
           <div class="faq-item">
             <button class="faq-question" type="button">Wie hoch ist die Beitragsbemessungsgrenze in Deutschland?</button>
             <div class="faq-answer">
-              <p>Die Beitragsbemessungsgrenze (BBG) bestimmt das maximale Einkommen, auf das Sozialabgaben gezahlt werden müssen. Für 2026 liegen die Grenzen bei 90.000 € bis 95.000 € jährlich in der Rentenversicherung und bei ca. 62.000 € bis 65.000 € in der Krankenversicherung.</p>
+              <p>Die Beitragsbemessungsgrenze deckelt das beitragspflichtige Gehalt. Monatliche Grenzen 2027 für Kranken- und Pflegeversicherung: 6.375 €, für Renten- und Arbeitslosenversicherung: 8.850 €. 2026 waren es 5.812,50 € und 8.450 €.</p>
             </div>
           </div>
 
@@ -474,141 +481,18 @@
   <script src="/assets/js/ui.js?v=3.1"></script>
   <script src="/assets/js/tools.js?v=3.1"></script>
   <script src="/assets/js/core.js?v=3.1"></script>
+  <script src="/assets/js/de-engine.js?v=1"></script>
   <script>
     'use strict';
-
-    function est2026(x) {
-      x = Math.floor(x);
-      if (x <= 12348) return 0;
-      if (x <= 17799) {
-        const y = (x - 12348) / 10000;
-        return Math.floor((914.51 * y + 1400) * y);
-      }
-      if (x <= 69878) {
-        const z = (x - 17799) / 10000;
-        return Math.floor((173.10 * z + 2397) * z + 1034.87);
-      }
-      if (x <= 277825) {
-        return Math.floor(0.42 * x - 11135.63);
-      }
-      return Math.floor(0.45 * x - 19470.38);
-    }
-
-    function calcTaxesDE(grossMonthly) {
-      const taxClass = document.getElementById('taxClass')?.value || '1';
-      const churchTaxInput = (document.getElementById('churchTax')?.value || 'nein') === 'ja';
-
-      grossMonthly = Math.max(0, grossMonthly || 0);
-      const grossYearly = grossMonthly * 12;
-
-      // Beitragsbemessungsgrenzen 2026
-      const kvBase = Math.min(grossMonthly, 5812.50);
-      const rvBase = Math.min(grossMonthly, 8450.00);
-      // Uebergangsbereich 603,01-2.000 EUR (Midijob): reduzierte AN-Bemessung, § 20 Abs. 2a SGB IV
-      const anBase = grossMonthly > 603 && grossMonthly < 2000 ? (grossMonthly - 603) * 2000 / 1397 : grossMonthly;
-      const kvAn = Math.min(anBase, 5812.50), rvAn = Math.min(anBase, 8450.00);
-      // Minijob bis 603 EUR: AN nur 3,6 % RV-Aufstockung, Lohnsteuer pauschal durch AG
-      const mini = grossMonthly > 0 && grossMonthly <= 603;
-
-      // AN-Sozialabgaben 2026:
-      // KV: 14,6% + 2,9% durchschn. Zusatzbeitrag (AN: 7,3% + 1,45% = 8,75%)
-      // PV: 3,6% + 0,6% Kinderlosenzuschlag ab 23 J. (AN: 1,8% + 0,6% = 2,40%)
-      // RV: 18,6% (AN: 9,30%)
-      // AV: 2,6% (AN: 1,30%)
-      const kv = mini ? 0 : kvAn * 0.0875;
-      const pv = mini ? 0 : kvAn * 0.0240;
-      const rv = mini ? grossMonthly * 0.036 : rvAn * 0.0930;
-      const av = mini ? 0 : rvAn * 0.0130;
-      const svMonthly = kv + pv + rv + av;
-
-      // Zu versteuerndes Einkommen (zvE) ermitteln
-      // Vorsorgepauschale 2026 (§ 39b Abs. 2 S. 5 Nr. 3 EStG): RV voll, KV (ermaessigt 14,0% + Zusatz) + PV,
-      // AV nur soweit KV+PV+AV 1.900 € nicht uebersteigen
-      const kvPv = (kvAn * 0.0845 + pv) * 12;
-      const vsp = (rv * 12) + kvPv + Math.max(0, Math.min(av * 12, 1900 - kvPv));
-      const anp = 1230; // Arbeitnehmer-Pauschbetrag (Werbungskosten)
-      const sap = taxClass === '3' ? 72 : 36; // Sonderausgaben-Pauschbetrag
-
-      const zve = Math.max(0, Math.floor(grossYearly - anp - sap - vsp));
-
-      // Einkommensteuer nach Steuerklasse (§ 32a EStG 2026)
-      let taxYearly = 0;
-      if (taxClass === '3') {
-        taxYearly = 2 * est2026(zve / 2);
-      } else if (taxClass === '5') {
-        taxYearly = Math.floor(est2026(zve + 12348) * 1.32);
-      } else {
-        taxYearly = est2026(zve);
-      }
-
-      // Solidaritätszuschlag (Freigrenze 20.350 € bei Kl. 1/4, 40.700 € bei Kl. 3)
-      const soliThreshold = taxClass === '3' ? 40700 : 20350;
-      let soliYearly = 0;
-      if (taxYearly > soliThreshold) {
-        soliYearly = Math.min(taxYearly * 0.055, (taxYearly - soliThreshold) * 0.119);
-      }
-
-      const taxMonthly = mini ? 0 : Math.round((taxYearly + soliYearly) / 12 * 100) / 100;
-      const churchTaxMonthly = churchTaxInput && !mini ? Math.round(taxYearly * 0.09 / 12 * 100) / 100 : 0;
-
-      const netMonthly = grossMonthly - svMonthly - taxMonthly - churchTaxMonthly;
-      const deductions = svMonthly + taxMonthly + churchTaxMonthly;
-
-      // Arbeitgeber-Kosten (AG-Anteil ca. 21% zzgl. Umlagen)
-      const agKv = kvBase * 0.0875;
-      const agPv = kvBase * 0.0180;
-      const agRv = rvBase * 0.0930;
-      const agAv = rvBase * 0.0130;
-      const agUmlagen = grossMonthly * 0.0120;
-      // AG: Minijob pauschal 13 % KV + 15 % RV + 2 % Steuer; Uebergangsbereich: 42,3 % auf Gesamt-BE (Faktor F = 28 / 42,3) minus AN-Anteil
-      const F = 28 / 42.3;
-      const agSvMonthly = agUmlagen + (mini ? grossMonthly * 0.30
-        : grossMonthly > 603 && grossMonthly < 2000 ? 0.423 * (F * 603 + (2000 / 1397 - 603 / 1397 * F) * (grossMonthly - 603)) - 0.2115 * anBase
-        : agKv + agPv + agRv + agAv);
-      const agCostMonthly = grossMonthly + agSvMonthly;
-      const agCostYear = agCostMonthly * 12;
-
-      return { netMonthly, deductions, taxMonthly, churchTaxMonthly, svMonthly, grossMonthly, agSvMonthly, agCostMonthly, agCostYear };
-    }
 
     document.getElementById('simulatePartTime').addEventListener('change', (e) => {
       document.getElementById('partTimeInputs').style.display = e.target.checked ? 'grid' : 'none';
     });
 
     document.getElementById('calculate').addEventListener('click', () => {
-      const baseGross = parseFloat(document.getElementById('grossMonthly').value) || 0;
-      if (!baseGross) {
-        document.getElementById('result').classList.add('hidden');
-        return;
-      }
-
-      const isPartTime = document.getElementById('simulatePartTime').checked;
-      const hoursOld = parseFloat(document.getElementById('hoursCurrent').value) || 40;
-      const hoursNew = parseFloat(document.getElementById('hoursTarget').value) || 32;
-      let calcGross = baseGross;
-      let partTimeHtml = '';
-
-      if (isPartTime && hoursOld > 0 && hoursNew > 0) {
-        calcGross = (baseGross / hoursOld) * hoursNew;
-        const resOld = calcTaxesDE(baseGross);
-        const resNew = calcTaxesDE(calcGross);
-        const bruttoLossPct = ((baseGross - calcGross) / baseGross) * 100;
-        const nettoLossPct = ((resOld.netMonthly - resNew.netMonthly) / resOld.netMonthly) * 100;
-        partTimeHtml = `<div style="margin-bottom: 24px; padding: 16px; background: #e0f2fe; border: 1px solid var(--color-rule, #e2e8f0); border-radius: 12px; color: #0369a1;">
-          <h4 style="margin-top: 0; color: #0284c7;">⚖️ Teilzeit-Ergebnis (${hoursNew}h statt ${hoursOld}h)</h4>
-          <p style="font-size: 14px; margin-bottom: 12px;">Brutto −${bruttoLossPct.toFixed(1)}%, Netto nur −${nettoLossPct.toFixed(1)}% (Steuerprogression).</p>
-          <div style="display:flex; justify-content:space-between; font-size: 14px; background: white; padding: 8px; border-radius: 6px; margin-bottom: 4px;">
-            <span>Neues Brutto:</span> <strong>${calcGross.toLocaleString('de-DE', {maximumFractionDigits: 2})} €</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size: 14px; background: white; padding: 8px; border-radius: 6px;">
-            <span>Neues Netto:</span> <strong style="color:var(--success);">${resNew.netMonthly.toLocaleString('de-DE', {maximumFractionDigits: 2})} €</strong>
-          </div>
-        </div>`;
-      }
-
-      const grossMonthly = calcGross;
-      const res = calcTaxesDE(grossMonthly);
-      document.getElementById('partTimeResultBox').innerHTML = partTimeHtml;
+      const res = calculateSalaryDE();
+      if (!res) return;
+      const grossMonthly = res.grossMonthly;
 
       document.getElementById('resNetMonthly').textContent = res.netMonthly.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
       document.getElementById('resDeductionsMonthly').textContent = res.deductions.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
@@ -636,7 +520,8 @@
         if (k === 0) text = `Weniger als 3 % der Vollzeitbeschäftigten in Deutschland verdienen weniger als du (Median 4.217 €, Bundesagentur für Arbeit 2025).`;
         else if (k === -1) text = `Du gehörst zu den rund 22 % der Vollzeitbeschäftigten in Deutschland mit mehr als 6.000 € brutto (Median 4.217 €, Bundesagentur für Arbeit 2025).`;
         else text = `Rund ${Math.round(B[k - 1][1] + (B[k][1] - B[k - 1][1]) * (grossMonthly - B[k - 1][0]) / 1000)} % der Vollzeitbeschäftigten in Deutschland verdienen weniger als du (Median 4.217 €, Bundesagentur für Arbeit 2025).`;
-        rankingText.innerHTML = text;
+        rankingText.textContent = document.getElementById('simulatePartTime').checked
+          ? 'Der Vergleich mit Vollzeitgehältern entfällt bei einer Teilzeitsimulation.' : text;
         rankingInsight.style.display = 'block';
       } else {
         rankingInsight.style.display = 'none';

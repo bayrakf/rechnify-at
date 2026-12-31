@@ -5,8 +5,8 @@
   <meta name="color-scheme" content="light dark" />
   <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('rechnify.theme')??(localStorage.getItem('rechnify.darkMode')==='true'?'dark':'light dark')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teilzeitrechner Österreich 2027: Netto | rechnify.at</title>
-  <meta name="description" content="Wie viel netto bleibt bei 30, 25, 20 oder 15 Stunden? Teilzeitrechner Österreich 2027 mit Lohnsteuer, SV und 13./14. Gehalt. Gratis." />
+  <title>Teilzeitrechner Österreich 2027 – Vollzeit und Teilzeit netto</title>
+  <meta name="description" content="Von 40 auf 30 Stunden oder von 38,5 auf 25? Vergleiche Brutto und Netto pro Monat und Jahr, mit oder ohne 13. und 14. Gehalt. Für Österreich 2027." />
   <link rel="canonical" href="https://rechnify.at/arbeitszeit/teilzeitrechner.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="alternate" hreflang="de-AT" href="https://rechnify.at/arbeitszeit/teilzeitrechner.html" />
@@ -38,8 +38,8 @@
   </script>
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Teilzeitrechner Österreich 2027: Netto | rechnify.at" />
-  <meta property="og:description" content="Wie viel netto bleibt bei 30, 25, 20 oder 15 Stunden? Teilzeitrechner Österreich 2027 mit Lohnsteuer, SV und 13./14. Gehalt. Gratis." />
+  <meta property="og:title" content="Teilzeitrechner Österreich 2027 – Vollzeit und Teilzeit netto" />
+  <meta property="og:description" content="Von 40 auf 30 Stunden oder von 38,5 auf 25? Vergleiche Brutto und Netto pro Monat und Jahr, mit oder ohne 13. und 14. Gehalt. Für Österreich 2027." />
   <meta property="og:url" content="https://rechnify.at/arbeitszeit/teilzeitrechner.html" />
   <meta property="og:image" content="https://rechnify.at/assets/images/og-share.png" />
   <meta property="og:locale" content="de_AT" />
@@ -107,7 +107,7 @@
           <div class="cockpit-header-main">
             <div>
               <h1>Teilzeitrechner Österreich 2027</h1>
-              <p>Wie viel Gehalt bleibt dir bei Teilzeit? Berechne dein neues Netto und den echten Stundenverlust.</p>
+              <p>Wie viel bleibt dir bei 20, 25 oder 30 Stunden? Vergleiche dein heutiges Gehalt mit deiner neuen Wochenarbeitszeit.</p>
             </div>
           </div>
         </div>
@@ -117,7 +117,7 @@
           <div class="cockpit-left">
             <div class="input-group">
               <label for="brutto">Aktuelles Bruttogehalt (€ / Monat)</label>
-              <input type="number" id="brutto" inputmode="numeric" min="0" step="50" placeholder="z. B. 3500" value="3500" />
+              <input type="number" id="brutto" inputmode="decimal" min="0" step="0.01" placeholder="z. B. 3500" value="3500" />
             </div>
             <div class="quick-chips-wrap">
               <span class="quick-chip-label">Brutto:</span>
@@ -127,20 +127,20 @@
               <button type="button" class="quick-chip" data-brutto="6000">6.000 €</button>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px;">
               <div class="input-group">
-                <label for="stunden_alt">Bisherige Stunden</label>
+                <label for="stunden_alt">Bisher (h/Woche)</label>
                 <input type="number" id="stunden_alt" inputmode="decimal" min="1" max="60" step="0.5" placeholder="z. B. 38.5" value="38.5" />
               </div>
               <div class="input-group">
-                <label for="stunden_neu">Neue Stunden (Ziel)</label>
+                <label for="stunden_neu">Neu (h/Woche)</label>
                 <input type="number" id="stunden_neu" inputmode="decimal" min="1" max="60" step="0.5" placeholder="z. B. 30" value="30" />
               </div>
             </div>
 
             <div class="quick-chips-wrap" style="margin-top: -4px;">
               <span class="quick-chip-label">Ziel:</span>
-              <button type="button" class="quick-chip" data-hours="32">32h (4-Tage)</button>
+              <button type="button" class="quick-chip" data-hours="32">32 h</button>
               <button type="button" class="quick-chip active" data-hours="30">30h</button>
               <button type="button" class="quick-chip" data-hours="25">25h</button>
               <button type="button" class="quick-chip" data-hours="20">20h</button>
@@ -149,7 +149,7 @@
             <div class="input-group">
               <label for="hasSonder">Urlaubs- &amp; Weihnachtsgeld</label>
               <select id="hasSonder">
-                <option value="ja">Ja, 13. &amp; 14. Gehalt (Standard Österreich)</option>
+                <option value="ja">Ja, 14 Gehälter</option>
                 <option value="nein">Nein, nur 12 Gehälter</option>
               </select>
             </div>
@@ -157,7 +157,8 @@
             <div class="input-group">
               <label for="calcYear">Tarifjahr</label>
               <select id="calcYear">
-                <option value="2027-bestand" selected>2027</option>
+                <option value="2027-bestand" selected>2027 · bestehender Job</option>
+                <option value="2027-neu">2027 · neuer Job ab 2027</option>
                 <option value="2026">2026</option>
               </select>
             </div>
@@ -166,25 +167,31 @@
           <!-- RIGHT COLUMN: COCKPIT RESULTS -->
           <div class="cockpit-right">
             <div class="hero-net-card">
-              <span class="hero-net-label">Neues Netto (Teilzeit)</span>
-              <div class="hero-net-val" id="resNettoNeu">-- €</div>
-              <div class="hero-net-sub">Auszahlung pro Monat bei reduzierter Arbeitszeit</div>
+              <span class="hero-net-label">Neues Netto pro Monat</span>
+              <div class="hero-net-val" id="resNettoNeu" style="scroll-margin-top: 110px;">-- €</div>
+              <div class="hero-net-sub" id="newGross"></div>
 
               <div class="sub-cards-grid">
                 <div class="sub-net-card">
-                  <div class="label">Bisheriges Netto (Vollzeit)</div>
+                  <div class="label">Bisheriges Netto</div>
                   <div class="val" id="resNettoAlt" style="color: var(--color-ink, #0f172a);">-- €</div>
-                  <div class="desc">Referenz vor Reduktion</div>
+                  <div class="desc">pro Monat</div>
                 </div>
                 <div class="sub-net-card" id="comparisonBox">
-                  <div class="label">Fazit &amp; Netto-Verlust</div>
-                  <div id="resFazit" style="font-size: 0.85rem; color: var(--color-ink-2, #334155); margin-top: 4px; line-height: 1.4;"></div>
+                  <div class="label">Netto-Differenz</div>
+                  <div id="resFazit" role="status" style="font-size: 0.85rem; color: var(--color-ink-2, #334155); margin-top: 4px; line-height: 1.4;"></div>
                 </div>
               </div>
             </div>
 
+            <div class="sub-net-card">
+              <strong>Netto im Jahr</strong>
+              <p id="annualComparison"></p>
+              <small>Vergleich zweier voller Jahre bei gleichem Bruttostundenlohn. Bei einem neuen Job ab 2027 gilt der neue Beitrag zur Arbeitslosenversicherung nur für das Zielgehalt.</small>
+            </div>
+
             <div class="seo-crosslink" style="margin-top: 4px; padding: 14px 16px; text-align: center;">
-              <p style="margin: 0 0 6px; font-size: 0.88rem; color: var(--color-ink-2);"><strong>Tipp:</strong> Exakte Lohnsteuer- &amp; SV-Abzüge für dein neues Gehalt berechnen? <a href="/finanzen/gehaltsrechner.html" style="font-weight: 600; color: var(--color-accent);">Zum Gehaltsrechner</a></p>
+              <p style="margin: 0 0 6px; font-size: 0.88rem; color: var(--color-ink-2);"><strong>Tipp:</strong> Lohnsteuer und Sozialversicherung einzeln ansehen? <a href="/finanzen/gehaltsrechner.html" style="font-weight: 600; color: var(--color-accent);">Zum Gehaltsrechner</a></p>
               <p style="margin: 0; font-size: 0.82rem; color: var(--color-ink-3);">Oder Stundenlohn berechnen: <a href="/arbeitszeit/stundenlohn-rechner.html" style="color: var(--color-accent);">Zum Stundenlohnrechner</a></p>
             </div>
           </div>
@@ -212,16 +219,16 @@
           </tbody>
         </table>
         </div>
-      <p class="help">Netto pro Monat (12×); 13. und 14. Gehalt kommen dazu. Lohnsteuer und Sozialversicherung 2027, bestehendes Dienstverhältnis, ohne Familienbonus Plus und Pendlerpauschale. Orientierungswerte.</p>
+      <p class="help">Netto pro regulärem Monat. Das 13. und 14. Gehalt kommen dazu. Berechnet mit dem <a href="https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_260/BGBLA_2026_II_260.pdfsig">Lohnsteuertarif 2027</a> und den <a href="https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.912177">SV-Richtwerten</a> für einen bestehenden Job. Familienbonus Plus und Pendlerpauschale sind nicht eingerechnet.</p>
 
       <h2>Von 40 auf 30 Stunden: ein Beispiel</h2>
       <p>Wer bei 3.200 € brutto von 40 auf 30 Stunden reduziert, verdient 2.400 € brutto. Netto sinkt der Monatsbezug 2027 von <strong>2.299 €</strong> auf <strong>1.865 €</strong>, also um 18,9 % bei 25 % weniger Arbeitszeit.</p>
 
       <h2>Lohnt sich Teilzeit?</h2>
-      <p>Wer Stunden reduziert, verliert weniger Netto als Brutto. Der Grund ist der progressive Lohnsteuertarif in Österreich: Mit dem niedrigeren Gehalt fällt der Teil weg, der am höchsten besteuert wird.</p>
+      <p>Das neue Brutto ergibt sich aus bisherigem Monatsbrutto × neuen Wochenstunden ÷ bisherigen Wochenstunden. Bei 3.500 € und 38,5 Stunden sind das für 25 Stunden 2.272,73 € brutto und rund 1.806 € netto. Wie stark sich das Netto ändert, hängt von der Steuerstufe und den Sozialversicherungsbeiträgen ab.</p>
 
       <h3>Beispiel: von 100 % auf 80 %</h3>
-      <p>Bei 3.500 € brutto im Monat (Vollzeit) bleiben 2027 rund <strong>2.471,11 € netto</strong>. Reduzierst du auf 80 % (2.800 € brutto), sind es <strong>2.069,65 € netto</strong> (2026: 2.059,38 €). Das Brutto sinkt um 20 %, das Netto nur um <strong>16,2 %</strong>. Aufs Jahr gerechnet, inklusive 13. und 14. Gehalt, sinkt dein Netto von 35.147 € auf 29.238 € (−16,8 %). Dafür hast du einen Tag pro Woche frei.</p>
+      <p>Bei 3.500 € brutto im Monat (Vollzeit) bleiben 2027 rund <strong>2.471,11 € netto</strong>. Reduzierst du auf 80 % (2.800 € brutto), sind es <strong>2.069,65 € netto</strong> (2026: 2.059,38 €). Das Brutto sinkt um 20 %, das Netto nur um <strong>16,2 %</strong>. Aufs Jahr gerechnet, inklusive 13. und 14. Gehalt, sinkt dein Netto von 35.147 € auf 29.238 € (−16,8 %). Bei gleich langen Arbeitstagen kannst du zum Beispiel von fünf auf vier Tage wechseln.</p>
       <!-- TABELLE:END -->
 
       <h2>Teilzeit in Österreich: das Wichtigste</h2>
@@ -274,46 +281,42 @@
       const bruttoIn = document.getElementById('brutto');
       const stdAltIn = document.getElementById('stunden_alt');
       const stdNeuIn = document.getElementById('stunden_neu');
-      const hasSonder = document.getElementById('hasSonder') ? document.getElementById('hasSonder').value === 'ja' : false;
-      
-      const formatEuro = (num) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(num);
-      
+      const money = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+      const signed = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', signDisplay: 'exceptZero' });
       const calculate = () => {
-        const brutto = parseFloat(bruttoIn.value) || 0;
-        const stdAlt = parseFloat(stdAltIn.value) || 0;
-        const stdNeu = parseFloat(stdNeuIn.value) || 0;
-        const sonderzahlungen = document.getElementById('hasSonder') ? document.getElementById('hasSonder').value === 'ja' : false;
-        
-        if(stdAlt <= 0 || stdNeu <= 0) return;
-
-        const neuesBrutto = (brutto / stdAlt) * stdNeu;
-        
-        
-        const yearMode = document.getElementById('calcYear').value;
-        const resAlt = calcTaxes(brutto, sonderzahlungen, yearMode);
-        const resNeu = calcTaxes(neuesBrutto, sonderzahlungen, yearMode);
-        const nettoAlt = resAlt.netMonthly;
-        const nettoNeu = resNeu.netMonthly;
-    
-
-        document.getElementById('resNettoAlt').textContent = formatEuro(nettoAlt);
-        document.getElementById('resNettoNeu').textContent = formatEuro(nettoNeu);
-        
-        const bruttoDiffPct = ((brutto - neuesBrutto) / brutto) * 100;
-        const nettoDiffPct = ((nettoAlt - nettoNeu) / nettoAlt) * 100;
-        const nettoVerlust = nettoAlt - nettoNeu;
-        const freizeitGewinn = stdAlt - stdNeu;
-        
-        const fazit = `Du verlierst <strong>${bruttoDiffPct.toFixed(1)} %</strong> deines Bruttos, aber dank Steuerprogression nur <strong>${nettoDiffPct.toFixed(1)} %</strong> deines Nettos (-${formatEuro(nettoVerlust)}). Dafür gewinnst du <strong>${freizeitGewinn} Stunden</strong> Freizeit pro Woche!`;
-        
-        document.getElementById('resFazit').innerHTML = fazit;
+        const gross = bruttoIn.valueAsNumber;
+        const before = stdAltIn.valueAsNumber;
+        const after = stdNeuIn.valueAsNumber;
+        document.querySelectorAll('[data-brutto]').forEach(btn => btn.classList.toggle('active', +btn.dataset.brutto === gross));
+        document.querySelectorAll('[data-hours]').forEach(btn => btn.classList.toggle('active', +btn.dataset.hours === after));
+        const result = document.getElementById('resFazit');
+        const annual = document.getElementById('annualComparison');
+        const newGross = document.getElementById('newGross');
+        const oldNet = document.getElementById('resNettoAlt');
+        const newNet = document.getElementById('resNettoNeu');
+        if (!(gross >= 0 && before >= 1 && before <= 60 && after >= 1 && after <= 60)) {
+          oldNet.textContent = newNet.textContent = '–';
+          annual.textContent = newGross.textContent = '';
+          result.textContent = 'Bitte Bruttogehalt und jeweils 1 bis 60 Wochenstunden eingeben.';
+          return;
+        }
+        const target = Math.round(gross * after / before * 100) / 100;
+        const bonus = document.getElementById('hasSonder').value === 'ja';
+        const mode = document.getElementById('calcYear').value;
+        const old = calcTaxes(gross, bonus, mode === '2027-neu' ? '2027-bestand' : mode);
+        const next = calcTaxes(target, bonus, mode);
+        oldNet.textContent = money.format(old.netMonthly);
+        newNet.textContent = money.format(next.netMonthly);
+        newGross.textContent = money.format(target) + ' brutto pro Monat';
+        const hours = (after - before).toLocaleString('de-DE', {signDisplay: 'exceptZero'});
+        const percent = old.netMonthly ? ((next.netMonthly / old.netMonthly) - 1).toLocaleString('de-DE', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero'}) : '';
+        result.textContent = signed.format(next.netMonthly - old.netMonthly) + ' pro Monat' + (percent ? ' (' + percent + ')' : '') + ' · ' + hours + ' h/Woche';
+        annual.textContent = money.format(old.totalNetYear) + ' → ' + money.format(next.totalNetYear) + ' (' + signed.format(next.totalNetYear - old.totalNetYear) + ') bei ' + (bonus ? 14 : 12) + ' Gehältern.';
       };
 
       // Quick Brutto chips
       document.querySelectorAll('[data-brutto]').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-brutto]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
           bruttoIn.value = btn.dataset.brutto;
           calculate();
         });
@@ -322,8 +325,6 @@
       // Quick Hours chips
       document.querySelectorAll('[data-hours]').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-hours]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
           stdNeuIn.value = btn.dataset.hours;
           calculate();
         });
