@@ -37,6 +37,34 @@
         ],
         "createdAt": "2026-12-31T12:30:41.170Z",
         "reason": "The 46px tabs use a 2px selection underline directly on the tab row baseline. The border is intentional and the labels are vertically inset."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "finanzen/gehaltserhoehung-rechner.html",
+          "finanzen/jobwechsel-netto-vergleich.html",
+          "finanzen/mwst-oesterreich-vs-deutschland.html",
+          "finanzen/mwst-rechner.html",
+          "finanzen/pendlerrechner.html",
+          "finanzen/sachbezugsrechner.html"
+        ],
+        "createdAt": "2026-12-31T12:40:29.598Z",
+        "reason": "Chromium checked in both themes. These six pages do not render .result-live. The unused ::before rule comes from shared CSS."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "finanzen/gehaltserhoehung-rechner.html",
+          "finanzen/jobwechsel-netto-vergleich.html",
+          "finanzen/mwst-oesterreich-vs-deutschland.html",
+          "finanzen/mwst-rechner.html",
+          "finanzen/pendlerrechner.html",
+          "finanzen/sachbezugsrechner.html"
+        ],
+        "createdAt": "2026-12-31T12:40:29.615Z",
+        "reason": "Chromium computed styles on these six pages show only neutral black offset shadows or no shadow in dark mode. The reported tinted value belongs to the light theme."
       }
     ]
   }

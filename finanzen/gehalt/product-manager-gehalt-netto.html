@@ -148,6 +148,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://rechnify.at/"},{"@type":"ListItem","position":2,"name":"Finanzen","item":"https://rechnify.at/finanzen/"},{"@type":"ListItem","position":3,"name":"Gehalt","item":"https://rechnify.at/finanzen/gehalt/"},{"@type":"ListItem","position":4,"name":"Gehalt Product Manager","item":"https://rechnify.at/finanzen/gehalt/product-manager-gehalt-netto.html"}]}
   </script>
+  <link rel="stylesheet" href="/assets/css/gehalt.css?v=2" />
 </head>
 
 <body>
@@ -247,7 +248,7 @@
           <div id="result" class="result-box hidden">
             <div id="partTimeResultBox"></div>
 
-            <h3>Dein Netto-Gehalt</h3>
+            <h2>Dein Netto-Gehalt</h2>
 
             <div class="result-grid">
               <div class="result-card">
@@ -255,7 +256,7 @@
                 <div class="big-number text-success" id="resNetMonthly">-- €</div>
                 <div class="sub-number">Auszahlung pro Monat</div>
               </div>
-              <div class="result-card" id="cardSonder" style="background: var(--soft-row);">
+              <div class="result-card" id="cardSonder">
                 <div class="text-sm text-muted">13. / 14. Gehalt (jeweils)</div>
                 <div class="big-number text-success" id="resNetSonder">-- €</div>
                 <div class="sub-number">Urlaubs- und Weihnachtsgeld</div>
@@ -284,41 +285,40 @@
             </div>
 
             <!-- Premium Feature: Dienstgeberkosten -->
-            <div
-              style="margin-top: 24px; padding: 16px; background: #fff8e1; border: 1px solid #ffe082; border-radius: 12px;">
-              <h4 style="margin-top: 0; color: #b08d00; display: flex; align-items: center; gap: 8px;"><span>🏢</span>
+            <div class="pay-note" style="margin-top: 24px;">
+              <h4 style="margin-top: 0; display: flex; align-items: center; gap: 8px;"><span>🏢</span>
                 Was du deinen Arbeitgeber wirklich kostest</h4>
-              <p style="font-size: 13px; color: #8f7200; margin-bottom: 12px; line-height: 1.4;">Zusätzlich zu deinem
+              <p style="font-size: 13px; margin-bottom: 12px; line-height: 1.4;">Zusätzlich zu deinem
                 Bruttogehalt zahlt dein Arbeitgeber noch hohe <strong>Lohnnebenkosten</strong> (SV-Dienstgeberanteil,
                 Kommunalsteuer, DB, DZ, Vorsorgekasse). Wichtig für Gehaltsverhandlungen!</p>
               <div style="display:flex; justify-content:space-between; font-size: 14px;">
-                <span style="color: #b08d00;">Lohnnebenkosten (pro Jahr):</span>
-                <strong id="resLnkYear" style="color: #b08d00;">-- €</strong>
+                <span>Lohnnebenkosten (pro Jahr):</span>
+                <strong id="resLnkYear">-- €</strong>
               </div>
               <div
-                style="display:flex; justify-content:space-between; font-size: 15px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #ffe082;">
-                <strong style="color: #b08d00;">Gesamtkosten für den Arbeitgeber:</strong>
-                <strong id="resTotalCostYear" style="color: #b08d00; font-size: 1.1em;">-- €</strong>
+                style="display:flex; justify-content:space-between; font-size: 15px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-rule);">
+                <strong>Gesamtkosten für den Arbeitgeber:</strong>
+                <strong id="resTotalCostYear" style="font-size: 1.1em;">-- €</strong>
               </div>
             </div>
 
             <!-- Premium Insights -->
             <div id="premiumInsights" style="margin-top: 24px; display: none; flex-direction: column; gap: 16px;">
               <!-- Ranking -->
-              <div style="padding: 16px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px;">
-                <h4 style="margin-top: 0; color: #166534; display: flex; align-items: center; gap: 8px;"><span>📊</span>
+              <div class="pay-note">
+                <h4 style="margin-top: 0; display: flex; align-items: center; gap: 8px;"><span>📊</span>
                   Gehalts-Ranking Österreich</h4>
-                <p id="rankingText" style="font-size: 14px; color: #15803d; margin: 0; line-height: 1.4;"></p>
-                <div style="font-size: 11px; color: #166534; margin-top: 8px; opacity: 0.8;">Quelle: Statistik Austria,
+                <p id="rankingText" style="font-size: 14px; margin: 0; line-height: 1.4;"></p>
+                <div class="pay-source">Quelle: Statistik Austria,
                   Lohnsteuerdaten 2024, ganzjährig Vollzeitbeschäftigte: Median 3.977 € brutto/Monat (Jahresbrutto ÷ 14)</div>
               </div>
 
               <!-- Kaufkraft -->
-              <div style="padding: 16px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px;">
-                <h4 style="margin-top: 0; color: #9f1239; display: flex; align-items: center; gap: 8px;"><span>📉</span>
+              <div class="pay-note">
+                <h4 style="margin-top: 0; display: flex; align-items: center; gap: 8px;"><span>📉</span>
                   Inflations-Schock (Kaufkraft)</h4>
-                <p id="inflationText" style="font-size: 14px; color: #be123c; margin: 0; line-height: 1.4;"></p>
-                <div style="font-size: 11px; color: #9f1239; margin-top: 8px; opacity: 0.8;">Annahme: 2,5%
+                <p id="inflationText" style="font-size: 14px; margin: 0; line-height: 1.4;"></p>
+                <div class="pay-source">Annahme: 2,5%
                   durchschnittliche Inflation pro Jahr (langfristiges EZB-Ziel)</div>
               </div>
             </div>

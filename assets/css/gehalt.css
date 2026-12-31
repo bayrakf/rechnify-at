@@ -40,3 +40,7 @@
   color: var(--color-ink-2);
   margin-top: 8px;
 }
+a.net-bar:hover,
+.net-bar .net-bar-cta {
+  color: var(--color-paper);
+}

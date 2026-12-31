@@ -58,7 +58,7 @@
 
     .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .comparison-card { background: var(--color-paper); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .comparison-card h4 { margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .comparison-card h2 { font-size: 15px; margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 
     .details-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
     .details-table td { padding: 8px 0; border-bottom: 1px dashed var(--border); }
@@ -110,6 +110,7 @@
   </script>
   <link rel="stylesheet" href="/assets/css/calculator-premium.css?v=1.2" />
   <link rel="stylesheet" href="/assets/css/rechner.css?v=2" />
+  <link rel="stylesheet" href="/assets/css/gehalt.css?v=2" />
 </head>
 <body class="v2">
 
@@ -225,7 +226,7 @@
               <div class="comparison-grid" style="margin-top: 16px;">
                 <!-- Vorher -->
                 <div class="comparison-card">
-                  <h4 class="text-muted" style="margin-bottom: 8px;">Vor der Erhöhung</h4>
+                  <h2 style="margin-bottom: 8px; color: var(--color-ink-2);">Vor der Erhöhung</h2>
                   <table class="details-table text-sm" style="width:100%;">
                     <tr><td>Brutto monatl.:</td><td class="text-right" id="grossOld">-- €</td></tr>
                     <tr><td>SV-Beitrag:</td><td class="text-right text-danger" id="svOld">-- €</td></tr>
@@ -236,7 +237,7 @@
                 
                 <!-- Nachher -->
                 <div class="comparison-card" style="border-color: var(--primary);">
-                  <h4 style="margin-bottom: 8px; color: var(--primary);">Nach der Erhöhung</h4>
+                  <h2 style="margin-bottom: 8px; color: var(--color-ink);">Nach der Erhöhung</h2>
                   <table class="details-table text-sm" style="width:100%;">
                     <tr><td>Brutto monatl.:</td><td class="text-right" id="grossNew">-- €</td></tr>
                     <tr><td>SV-Beitrag:</td><td class="text-right text-danger" id="svNew">-- €</td></tr>
